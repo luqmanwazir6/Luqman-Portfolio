@@ -18,6 +18,7 @@ import {
   GraduationCap,
   ChevronRight,
   X,
+  
   Sun,
   Moon,
   Send,
@@ -507,7 +508,7 @@ const PROJECTS = [
     ],
     tags: ['React.js', 'Vite', 'Tailwind CSS', 'REST APIs', 'Vercel'],
     github: 'https://github.com/luqmanwazir06',
-    demo: 'https://d-i-khan-health-finder.vercel.app/',
+    demo: 'https://dikhan-health-finder.vercel.app/',
   },
   {
     title: 'Clinic Management System',
