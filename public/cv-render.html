@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Muhammad Luqman — CV</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #ffffff;
+      color: #111827;
+      line-height: 1.45;
+      padding: 40px 48px;
+      font-size: 13.5px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .name {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #000000;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .headline {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0284c7;
+      margin-bottom: 10px;
+    }
+    .contact-row {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      font-size: 12.5px;
+      color: #374151;
+      margin-bottom: 4px;
+      flex-wrap: wrap;
+    }
+    .contact-row a {
+      color: #374151;
+      text-decoration: none;
+    }
+    .contact-row a:hover {
+      text-decoration: underline;
+    }
+    .section-title {
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #000000;
+      border-bottom: 1.5px solid #000000;
+      padding-bottom: 3px;
+      margin-top: 18px;
+      margin-bottom: 10px;
+    }
+    .summary-text {
+      font-size: 13px;
+      color: #374151;
+      line-height: 1.55;
+    }
+    .skills-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    .skills-table tr td {
+      padding: 3.5px 0;
+      vertical-align: top;
+    }
+    .skill-cat {
+      font-weight: 700;
+      width: 140px;
+      color: #111827;
+    }
+    .skill-vals {
+      color: #374151;
+    }
+    .exp-item, .proj-item {
+      margin-bottom: 12px;
+    }
+    .exp-header, .proj-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 2px;
+    }
+    .exp-role {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: #000000;
+    }
+    .exp-meta {
+      font-size: 11.5px;
+      color: #4b5563;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+    .proj-link {
+      color: #0284c7;
+      font-family: ui-monospace, monospace;
+      font-size: 12px;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 3px;
+    }
+    .bullets {
+      list-style-type: disc;
+      padding-left: 18px;
+      font-size: 12.5px;
+      color: #374151;
+      line-height: 1.5;
+    }
+    .edu-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 12.5px;
+    }
+    .edu-title {
+      font-weight: 700;
+      color: #000000;
+    }
+    .edu-school {
+      color: #4b5563;
+    }
+    .edu-year {
+      font-weight: 600;
+      color: #374151;
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1 class="name">Muhammad Luqman</h1>
+    <div class="headline">Web Developer | Graphic Designer | Video Editor</div>
+    <div class="contact-row">
+      <span>☎ +92 345 0541641</span>
+      <span>✉ <a href="mailto:luqmandevelper@gmail.com">luqmandevelper@gmail.com</a></span>
+      <span>📍 Dera Ismail Khan, Pakistan</span>
+    </div>
+    <div class="contact-row">
+      <span>LinkedIn: <a href="https://linkedin.com/in/luqmankhan6">linkedin.com/in/luqmankhan6</a></span>
+      <span>GitHub: <a href="https://github.com/luqmanwazir6">github.com/luqmanwazir6</a></span>
+      <span>Portfolio: <a href="https://luqman-khan.vercel.app">luqman-khan.vercel.app</a></span>
+    </div>
+  </div>
+
+  <div class="section-title">Summary</div>
+  <p class="summary-text">
+    Web Developer, Graphic Designer, and Video Editor with skills in modern web technologies, frontend development, backend development, and database integration. Experienced in building scalable web applications using React.js, Next.js, Node.js, and MongoDB, with complementary expertise in graphic design, motion visual content, and video editing.
+  </p>
+
+  <div class="section-title">Skills</div>
+  <table class="skills-table">
+    <tr>
+      <td class="skill-cat">Languages</td>
+      <td class="skill-vals">JavaScript (ES6+), TypeScript, HTML5, CSS3</td>
+    </tr>
+    <tr>
+      <td class="skill-cat">Frontend</td>
+      <td class="skill-vals">React.js, Next.js, Tailwind CSS, Material UI, Ant Design, Bootstrap, GSAP</td>
+    </tr>
+    <tr>
+      <td class="skill-cat">Backend</td>
+      <td class="skill-vals">Node.js, Express.js, REST APIs, JWT Authentication</td>
+    </tr>
+    <tr>
+      <td class="skill-cat">Databases</td>
+      <td class="skill-vals">MongoDB, Firebase, Supabase, SQLite, Prisma ORM</td>
+    </tr>
+    <tr>
+      <td class="skill-cat">Tools &amp; DevOps</td>
+      <td class="skill-vals">Git, GitHub, Postman, Docker, Vercel, Vite, npm</td>
+    </tr>
+    <tr>
+      <td class="skill-cat">Soft Skills</td>
+      <td class="skill-vals">Leadership, Mentoring, Technical Training, Agile Methodology</td>
+    </tr>
+    <tr>
+      <td class="skill-cat">Creative Skills</td>
+      <td class="skill-vals">Graphic Designing, Video Editing, UI/UX Prototyping</td>
+    </tr>
+  </table>
+
+  <div class="section-title">Work Experience</div>
+  <div class="exp-item">
+    <div class="exp-header">
+      <span class="exp-role">Web Development Trainer &amp; Developer — Saylani Mass IT Training (SMIT)</span>
+      <span class="exp-meta">2025 — Present</span>
+    </div>
+    <div class="exp-meta">Dera Ismail Khan, Pakistan</div>
+    <ul class="bullets">
+      <li>Teaching modern JavaScript, React.js, and full-stack MERN web engineering architectures to enrolled batches.</li>
+      <li>Mentoring students through live hands-on coding labs, debugging sessions, and real-world project portfolios.</li>
+    </ul>
+  </div>
+
+  <div class="exp-item">
+    <div class="exp-header">
+      <span class="exp-role">Graphic Designer — Prozila Studio</span>
+      <span class="exp-meta">February 2025 – December 2025</span>
+    </div>
+    <div class="exp-meta">Dera Ismail Khan, Pakistan</div>
+    <ul class="bullets">
+      <li>Created graphic designs, social media visual systems, and digital branding assets.</li>
+      <li>Spearheaded video editing and visual marketing content that lifted client engagement by 90%.</li>
+    </ul>
+  </div>
+
+  <div class="section-title">Project Experience</div>
+  <div class="proj-item">
+    <div class="exp-header">
+      <span class="exp-role">Cabbi World — Full-Stack Web Application (In Progress)</span>
+    </div>
+    <a class="proj-link" href="https://cabbi1.vercel.app/" target="_blank">cabbi1.vercel.app</a>
+    <ul class="bullets">
+      <li>Developing a full-stack super app with modern frontend and scalable backend architecture.</li>
+      <li>Development is actively ongoing with robust reactive interfaces.</li>
+    </ul>
+  </div>
+
+  <div class="proj-item">
+    <div class="exp-header">
+      <span class="exp-role">D-Linkify — Digital Business Card Platform</span>
+    </div>
+    <a class="proj-link" href="https://d-linkify.vercel.app/" target="_blank">d-linkify.vercel.app</a>
+    <ul class="bullets">
+      <li>Developed a full-stack digital business card platform related to Saylani Mass IT Training.</li>
+      <li>Architected dynamic profile generation and custom QR / link sharing components.</li>
+    </ul>
+  </div>
+
+  <div class="proj-item">
+    <div class="exp-header">
+      <span class="exp-role">D.I. Khan Service Finder — Full-Stack Web Application</span>
+    </div>
+    <a class="proj-link" href="https://dikhan-service-finder.vercel.app/" target="_blank">dikhan-service-finder.vercel.app</a>
+    <ul class="bullets">
+      <li>Engineered a full-stack discovery platform connecting citizens with verified local services.</li>
+      <li>Built responsive search, category filtering, and direct contact integration.</li>
+    </ul>
+  </div>
+
+  <div class="proj-item">
+    <div class="exp-header">
+      <span class="exp-role">D.I. Khan Health Finder — Full-Stack Web Application</span>
+    </div>
+    <a class="proj-link" href="https://dikhan-health-finder.vercel.app/" target="_blank">dikhan-health-finder.vercel.app</a>
+    <ul class="bullets">
+      <li>Developed a full-stack healthcare directory and emergency locator platform for Dera Ismail Khan.</li>
+      <li>Engineered doctor directories, 24/7 clinic locators, and blood donor contact integration.</li>
+    </ul>
+  </div>
+
+  <div class="section-title">Education</div>
+  <div class="edu-row">
+    <div>
+      <div class="edu-title">BS Computer Science</div>
+      <div class="edu-school">Govt. Degree College No. 1, Dera Ismail Khan</div>
+    </div>
+    <div class="edu-year">2026 – Present</div>
+  </div>
+  <div class="edu-row">
+    <div>
+      <div class="edu-title">FSc Pre-Medical</div>
+      <div class="edu-school">Ummah Children Academy</div>
+    </div>
+    <div class="edu-year">2022 – 2024</div>
+  </div>
+  <div class="edu-row">
+    <div>
+      <div class="edu-title">Matriculation</div>
+      <div class="edu-school">Punjab Group of Colleges</div>
+    </div>
+    <div class="edu-year">2020 – 2022</div>
+  </div>
+  <div class="edu-row">
+    <div>
+      <div class="edu-title">Diploma in Information Technology (DIT)</div>
+      <div class="edu-school">Damaan College of IT</div>
+    </div>
+    <div class="edu-year">Completed</div>
+  </div>
+
+  <div class="section-title">Certifications &amp; Training</div>
+  <div class="edu-row">
+    <div>
+      <div class="edu-title">Web Development — Saylani Mass IT Training (SMIT)</div>
+      <div class="edu-school">Full-Stack Web Engineering Certification</div>
+    </div>
+    <div class="edu-year">Completed: 15 October 2026</div>
+  </div>
+
+  <div class="section-title">Languages</div>
+  <p class="summary-text" style="font-weight: 500;">
+    English (Professional) · Urdu (Native) · Pashto · Saraiki
+  </p>
+</body>
+</html>

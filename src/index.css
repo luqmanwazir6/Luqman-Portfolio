@@ -1713,6 +1713,52 @@ nav.navbar {
   border-color: #ef4444;
 }
 
+.cv-page-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  background: var(--bg-surface-elevated);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.cv-page-tab-btn {
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: var(--font-mono);
+}
+
+.cv-page-tab-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--palette-primary);
+}
+
+.cv-page-tab-btn.active {
+  background: var(--palette-primary);
+  color: #ffffff;
+  border-color: var(--palette-primary);
+}
+
+.cv-page-divider {
+  text-align: center;
+  padding: 8px;
+  background: #181c18;
+  color: var(--palette-gold);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
 .cv-modal-body {
   flex: 1;
   overflow-y: auto;
@@ -2483,3 +2529,267 @@ footer.main-footer {
     scroll-behavior: auto !important;
   }
 }
+
+/* ==========================================================================
+   MOBILE APP-LIKE RESPONSIVE EXPERIENCE (NATIVE FEEL)
+   ========================================================================== */
+
+/* Modal drag handle (hidden on desktop) */
+.modal-drag-handle {
+  display: none;
+}
+
+/* Mobile App Bottom Navigation Bar (Hidden on desktop) */
+.mobile-app-bottom-bar {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  body {
+    padding-bottom: calc(76px + max(10px, env(safe-area-inset-bottom, 0px))) !important;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* App Bar Header Enhancement */
+  nav.navbar {
+    border-radius: 9999px;
+    height: 58px;
+    backdrop-filter: blur(24px) saturate(190%);
+    -webkit-backdrop-filter: blur(24px) saturate(190%);
+  }
+
+  .nav-brand .brand-badge {
+    position: relative;
+  }
+
+  .nav-brand .brand-badge::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+    border: 1.5px solid var(--bg-surface);
+    box-shadow: 0 0 6px #22c55e;
+  }
+
+  /* Hide redundant mobile drawer CV since it's the primary bottom bar action */
+  .nav-mobile-cv-item {
+    display: none !important;
+  }
+
+  /* Mobile App Bottom Navigation Bar */
+  .mobile-app-bottom-bar {
+    display: block;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 95;
+    padding: 8px 12px calc(max(10px, env(safe-area-inset-bottom, 0px)));
+    background: rgba(18, 20, 18, 0.88);
+    backdrop-filter: blur(24px) saturate(190%);
+    -webkit-backdrop-filter: blur(24px) saturate(190%);
+    border-top: 1px solid var(--border-medium);
+    box-shadow: 0 -8px 28px -4px rgba(0, 0, 0, 0.5);
+  }
+
+  [data-theme='light'] .mobile-app-bottom-bar {
+    background: rgba(255, 255, 255, 0.90);
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 -8px 28px -4px rgba(0, 0, 0, 0.08);
+  }
+
+  .mobile-bar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    max-width: 440px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .mobile-tab-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    padding: 4px 6px;
+    gap: 3px;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    -webkit-tap-highlight-color: transparent;
+    min-width: 50px;
+  }
+
+  .mobile-tab-btn:active {
+    transform: scale(0.9);
+  }
+
+  .mobile-tab-btn.active {
+    color: var(--palette-primary);
+  }
+
+  .tab-icon-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease;
+  }
+
+  .mobile-tab-btn.active .tab-icon-wrap {
+    transform: translateY(-2px);
+  }
+
+  .tab-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: -0.2px;
+  }
+
+  .tab-active-dot {
+    position: absolute;
+    bottom: -2px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--palette-primary);
+    box-shadow: 0 0 6px var(--palette-primary);
+  }
+
+  /* Center Action Button (CV) */
+  .mobile-tab-center-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    margin-top: -20px;
+    padding: 0 6px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .center-btn-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--palette-primary), var(--palette-gold));
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px -2px rgba(143, 162, 138, 0.6), 0 0 0 4px var(--bg-surface);
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .mobile-tab-center-btn:active .center-btn-icon {
+    transform: scale(0.9);
+  }
+
+  .center-btn-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--palette-primary);
+    margin-top: 3px;
+    letter-spacing: 0.3px;
+  }
+}
+
+/* App-like Horizontal Scroll Chips & Bottom Sheet Modals (<= 640px) */
+@media (max-width: 640px) {
+  /* Prevent auto-zoom on iOS */
+  .form-control, input, textarea {
+    font-size: 16px !important;
+  }
+
+  /* App-style horizontal scroll chips for filters */
+  .filter-tabs {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    padding: 4px 4px 10px !important;
+    gap: 8px !important;
+    margin-bottom: 20px !important;
+  }
+
+  .filter-tabs::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  .filter-tab {
+    flex-shrink: 0 !important;
+    border-radius: 9999px !important;
+    padding: 8px 16px !important;
+    font-size: 12.5px !important;
+    white-space: nowrap !important;
+    border: 1px solid var(--border-medium) !important;
+  }
+
+  /* Bottom sheet modal styling */
+  .modal-backdrop, .cv-modal-backdrop {
+    align-items: flex-end !important;
+    padding: 0 !important;
+  }
+
+  .modal-content, .cv-modal-content {
+    width: 100% !important;
+    max-height: 88vh !important;
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+    border-top-left-radius: 24px !important;
+    border-top-right-radius: 24px !important;
+    margin: 0 !important;
+    animation: appSheetSlideUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  }
+
+  .modal-drag-handle {
+    display: block !important;
+    width: 40px;
+    height: 5px;
+    border-radius: 9999px;
+    background: rgba(150, 150, 150, 0.4);
+    margin: 10px auto 6px;
+  }
+
+  /* Native touch card feedback */
+  .card, .project-card-clean, .mern-pillar-card, .service-card, .cert-card, .timeline-card {
+    border-radius: 20px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .card:active, .project-card-clean:active, .cert-card:active {
+    transform: scale(0.985);
+  }
+
+  .btn {
+    border-radius: 14px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .btn:active {
+    transform: scale(0.96);
+  }
+}
+
+@keyframes appSheetSlideUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
