@@ -1,5 +1,4 @@
 import React from 'react'
-import { Wrench } from 'lucide-react'
 import { SERVICES } from '../../data/services.js'
 
 export default function ServicesSection() {
@@ -7,9 +6,6 @@ export default function ServicesSection() {
     <section className="fade-section" id="services">
       <div className="wrap">
         <div className="section-head fade-item">
-          <span className="section-eyebrow">
-            <Wrench size={14} /> Engineering Capabilities
-          </span>
           <h2 className="section-title">
             Core <span className="gradient-text">Development Services</span>
           </h2>

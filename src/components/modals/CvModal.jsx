@@ -1,24 +1,99 @@
-import React, { useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { ExternalLink, Download, X, Copy, FileText } from 'lucide-react'
-import { CV_FILENAME, downloadCvPdf, getCvPdfUrl } from '../../utils/cv.js'
+import { CV_FILENAME, getCvPdfBytes, getCvPdfUrl } from '../../utils/cv.js'
 
 export default function CvModal({ isOpen, onClose, copyToClipboard, onShowToast }) {
-  const [downloading, setDownloading] = useState(false)
-
-  if (!isOpen) return null
+  const pagesContainerRef = useRef(null)
+  const [status, setStatus] = useState('idle') // 'idle' | 'loading' | 'ready' | 'fallback'
+  const [pageCount, setPageCount] = useState(0)
 
   const cvUrl = getCvPdfUrl()
 
-  const handleDownload = async (e) => {
-    e.preventDefault()
-    if (downloading) return
-    setDownloading(true)
-    try {
-      await downloadCvPdf(onShowToast)
-    } finally {
-      setDownloading(false)
+  useEffect(() => {
+    if (!isOpen) return undefined
+
+    let cancelled = false
+    let loadingTask = null
+    let pdfDoc = null
+    const container = pagesContainerRef.current
+
+    async function renderPdfPages() {
+      setStatus('loading')
+      try {
+        const bytes = getCvPdfBytes()
+        const [pdfjsLib, workerMod] = await Promise.all([
+          import('pdfjs-dist'),
+          import('pdfjs-dist/build/pdf.worker.min.mjs?url'),
+        ])
+        if (cancelled) return
+
+        pdfjsLib.GlobalWorkerOptions.workerSrc = workerMod.default
+        // Pass a fresh copy because pdf.js transfers/detaches the underlying ArrayBuffer to its worker
+        loadingTask = pdfjsLib.getDocument({ data: bytes.slice() })
+        pdfDoc = await loadingTask.promise
+        if (cancelled) {
+          if (typeof loadingTask?.destroy === 'function') {
+            Promise.resolve(loadingTask.destroy()).catch(() => {})
+          }
+          return
+        }
+
+        setPageCount(pdfDoc.numPages)
+        if (!container) return
+        container.innerHTML = ''
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
+        const availWidth = Math.max((container.clientWidth || 780) - 32, 280)
+
+        for (let pageNum = 1; pageNum <= pdfDoc.numPages; pageNum += 1) {
+          const page = await pdfDoc.getPage(pageNum)
+          if (cancelled) break
+
+          const baseViewport = page.getViewport({ scale: 1 })
+          const cssScale = Math.min(1.6, availWidth / baseViewport.width)
+          const renderViewport = page.getViewport({ scale: cssScale * dpr })
+          const displayViewport = page.getViewport({ scale: cssScale })
+
+          const pageWrap = document.createElement('div')
+          pageWrap.className = 'cv-pdf-page-card'
+
+          const canvas = document.createElement('canvas')
+          canvas.className = 'cv-pdf-page-canvas'
+          canvas.width = Math.floor(renderViewport.width)
+          canvas.height = Math.floor(renderViewport.height)
+          canvas.style.width = `${Math.floor(displayViewport.width)}px`
+          canvas.style.maxWidth = '100%'
+          canvas.style.height = 'auto'
+          canvas.setAttribute('aria-label', `CV Page ${pageNum} of ${pdfDoc.numPages}`)
+
+          const ctx = canvas.getContext('2d', { alpha: false })
+          await page.render({ canvasContext: ctx, viewport: renderViewport }).promise
+
+          pageWrap.appendChild(canvas)
+          container.appendChild(pageWrap)
+        }
+
+        if (!cancelled) setStatus('ready')
+      } catch (err) {
+        console.error('CvModal PDF render error:', err)
+        if (!cancelled) setStatus('fallback')
+      }
     }
-  }
+
+    renderPdfPages()
+
+    return () => {
+      cancelled = true
+      if (typeof loadingTask?.destroy === 'function') {
+        Promise.resolve(loadingTask.destroy()).catch(() => {})
+      } else if (typeof pdfDoc?.destroy === 'function') {
+        Promise.resolve(pdfDoc.destroy()).catch(() => {})
+      }
+      if (container) container.innerHTML = ''
+    }
+  }, [isOpen])
+
+  if (!isOpen) return null
 
   return (
     <div
@@ -38,7 +113,7 @@ export default function CvModal({ isOpen, onClose, copyToClipboard, onShowToast 
             <div>
               <h3 className="cv-modal-title">Muhammad Luqman — Curriculum Vitae</h3>
               <small className="cv-modal-subtitle">
-                Full Stack Web Developer &amp; Web Development Trainer at Saylani Mass IT
+                Full Stack Web Developer{pageCount > 0 ? ` · ${pageCount} Pages` : ''}
               </small>
             </div>
           </div>
@@ -56,12 +131,12 @@ export default function CvModal({ isOpen, onClose, copyToClipboard, onShowToast 
             <a
               href={cvUrl}
               download={CV_FILENAME}
-              onClick={handleDownload}
+              onClick={() => onShowToast?.(`Downloading ${CV_FILENAME}...`)}
               className="btn btn-secondary btn-sm"
-              title="Download Official PDF"
+              title={`Download ${CV_FILENAME}`}
             >
               <Download size={14} />
-              <span>{downloading ? 'Downloading...' : 'Download'}</span>
+              <span>Download</span>
             </a>
             <button
               type="button"
@@ -74,20 +149,15 @@ export default function CvModal({ isOpen, onClose, copyToClipboard, onShowToast 
           </div>
         </div>
 
-        <div className="cv-modal-body" style={{ padding: 0 }}>
-          <object
-            data={`${cvUrl}#toolbar=1&view=FitH`}
-            type="application/pdf"
-            aria-label="Muhammad Luqman Curriculum Vitae PDF Preview"
-            style={{
-              width: '100%',
-              height: '76vh',
-              minHeight: '460px',
-              border: 'none',
-              display: 'block',
-              background: '#ffffff',
-            }}
-          >
+        <div className="cv-modal-body">
+          {status === 'loading' && (
+            <div className="cv-pdf-loading" role="status" aria-live="polite">
+              <span className="hero-char-spinner" aria-hidden="true" />
+              <span>Rendering CV PDF…</span>
+            </div>
+          )}
+
+          {status === 'fallback' ? (
             <iframe
               src={`${cvUrl}#toolbar=1&view=FitH`}
               title="Muhammad Luqman Curriculum Vitae"
@@ -99,31 +169,10 @@ export default function CvModal({ isOpen, onClose, copyToClipboard, onShowToast 
                 display: 'block',
                 background: '#ffffff',
               }}
-            >
-              <div className="cv-embed-fallback">
-                <p>Inline PDF preview is not supported by this browser view.</p>
-                <div className="cv-footer-btns">
-                  <a
-                    href={cvUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-primary btn-sm"
-                  >
-                    <ExternalLink size={14} />
-                    <span>Open CV</span>
-                  </a>
-                  <button
-                    type="button"
-                    onClick={handleDownload}
-                    className="btn btn-secondary btn-sm"
-                  >
-                    <Download size={14} />
-                    <span>Download CV</span>
-                  </button>
-                </div>
-              </div>
-            </iframe>
-          </object>
+            />
+          ) : (
+            <div ref={pagesContainerRef} className="cv-pdf-pages" />
+          )}
         </div>
 
         <div className="cv-modal-footer">
@@ -144,11 +193,11 @@ export default function CvModal({ isOpen, onClose, copyToClipboard, onShowToast 
             <a
               href={cvUrl}
               download={CV_FILENAME}
-              onClick={handleDownload}
+              onClick={() => onShowToast?.(`Downloading ${CV_FILENAME}...`)}
               className="btn btn-primary btn-sm"
             >
               <Download size={14} />
-              <span>{downloading ? 'Downloading...' : 'Download CV'}</span>
+              <span>Download CV</span>
             </a>
           </div>
         </div>

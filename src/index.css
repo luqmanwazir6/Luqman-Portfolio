@@ -219,29 +219,6 @@ section {
   margin-bottom: 40px;
 }
 
-.section-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--blue-primary);
-  background: rgba(33, 150, 243, 0.12);
-  border: 1px solid rgba(33, 150, 243, 0.25);
-  padding: 5px 12px;
-  border-radius: var(--radius-full);
-  margin-bottom: 14px;
-}
-
-[data-theme="dark"] .section-eyebrow {
-  color: var(--blue-accent);
-  background: rgba(33, 150, 243, 0.16);
-  border-color: rgba(144, 202, 249, 0.25);
-}
-
 h2.section-title {
   font-family: var(--font-display);
   font-size: clamp(28px, 4vw, 42px);
@@ -978,6 +955,14 @@ nav.navbar.scrolled {
   border-radius: var(--radius-lg);
 }
 
+.mern-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
 .mern-real-icon-badge {
   width: 56px;
   height: 56px;
@@ -986,7 +971,7 @@ nav.navbar.scrolled {
   place-items: center;
   background: var(--bg-surface-elevated);
   border: 1.5px solid var(--border-medium);
-  margin-bottom: 16px;
+  flex-shrink: 0;
   transition: transform 0.25s ease, border-color 0.25s ease;
 }
 
@@ -998,8 +983,9 @@ nav.navbar.scrolled {
 .mern-pillar-card h3 {
   font-size: 17px;
   font-weight: 700;
-  margin-bottom: 6px;
+  margin-bottom: 0;
   color: var(--text-primary);
+  text-align: right;
 }
 
 .mern-pillar-card p {
@@ -1215,46 +1201,6 @@ nav.navbar.scrolled {
 
 .project-card-clean:hover .project-img-container img {
   transform: scale(1.04);
-}
-
-.project-live-floating-pill {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: rgba(13, 71, 161, 0.92);
-  backdrop-filter: blur(8px);
-  color: #FFFFFF;
-  padding: 5px 11px;
-  border-radius: var(--radius-full);
-  font-size: 11px;
-  font-weight: 600;
-  font-family: var(--font-mono);
-  box-shadow: 0 4px 12px rgba(13, 71, 161, 0.35);
-  transition: transform 0.2s ease, background-color 0.2s ease;
-  z-index: 2;
-}
-
-.project-live-floating-pill:hover {
-  transform: translateY(-1px);
-  background: var(--blue-secondary);
-}
-
-.live-pulse-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--blue-accent);
-  box-shadow: 0 0 0 0 rgba(144, 202, 249, 0.8);
-  animation: pulseBlue 1.8s infinite;
-}
-
-@keyframes pulseBlue {
-  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(144, 202, 249, 0.75); }
-  70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(144, 202, 249, 0); }
-  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(144, 202, 249, 0); }
 }
 
 .project-info-clean {
@@ -2003,18 +1949,44 @@ nav.navbar.scrolled {
   flex: 1;
   overflow-y: auto;
   background: var(--bg-base);
+  min-height: 360px;
 }
 
-.cv-embed-fallback {
+.cv-pdf-loading {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 14px;
-  min-height: 300px;
-  padding: 32px 20px;
-  text-align: center;
-  color: var(--text-secondary);
+  gap: 12px;
+  min-height: 340px;
+  color: var(--blue-primary);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+[data-theme="dark"] .cv-pdf-loading {
+  color: var(--blue-accent);
+}
+
+.cv-pdf-pages {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 16px;
+}
+
+.cv-pdf-page-card {
+  background: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 10px 28px rgba(13, 71, 161, 0.14);
+  max-width: 100%;
+}
+
+.cv-pdf-page-canvas {
+  display: block;
 }
 
 .cv-modal-footer {

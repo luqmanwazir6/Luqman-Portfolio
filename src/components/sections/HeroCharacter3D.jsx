@@ -534,15 +534,18 @@ export default function HeroCharacter3D() {
                 onReady={() => setIsLoaded(true)}
               />
               <StageOrbitalRing reducedMotion={reducedMotion} />
-              <ContactShadows
-                position={[0, -0.945, 0]}
-                opacity={0.42}
-                scale={3.6}
-                blur={2.2}
-                far={2.6}
-                resolution={512}
-                color="#0D47A1"
-              />
+              {isLoaded && (
+                <ContactShadows
+                  position={[0, -0.945, 0]}
+                  opacity={0.42}
+                  scale={3.6}
+                  blur={2.2}
+                  far={2.6}
+                  frames={2}
+                  resolution={256}
+                  color="#0D47A1"
+                />
+              )}
             </Suspense>
           </Canvas>
         </div>

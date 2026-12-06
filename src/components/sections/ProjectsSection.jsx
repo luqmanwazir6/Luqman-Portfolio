@@ -1,5 +1,5 @@
 import React from 'react'
-import { ExternalLink, ChevronRight, ArrowUpRight, FolderGit2 } from 'lucide-react'
+import { ExternalLink, ChevronRight, ArrowUpRight } from 'lucide-react'
 import { GithubIcon } from '../common/BrandIcons.jsx'
 import { PROJECTS } from '../../data/projects.js'
 
@@ -8,9 +8,6 @@ export default function ProjectsSection({ onShowToast }) {
     <section className="fade-section" id="work">
       <div className="wrap">
         <div className="section-head fade-item">
-          <span className="section-eyebrow">
-            <FolderGit2 size={14} /> Selected Engineering Work
-          </span>
           <h2 className="section-title">
             Featured <span className="gradient-text">Software Projects</span>
           </h2>
@@ -29,18 +26,6 @@ export default function ProjectsSection({ onShowToast }) {
                   alt={`${proj.title} — ${proj.subtitle}`}
                   loading="lazy"
                 />
-                {proj.demo && (
-                  <a
-                    href={proj.demo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="project-live-floating-pill"
-                    title={`Open live demo for ${proj.title}`}
-                  >
-                    <span className="live-pulse-dot" aria-hidden="true" />
-                    <span>Live Demo</span>
-                  </a>
-                )}
               </div>
 
               <div className="project-info-clean">

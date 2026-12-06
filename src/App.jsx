@@ -166,20 +166,48 @@ export default function App() {
         },
       })
 
-      document.querySelectorAll('.fade-section').forEach((sec) => {
-        gsap.from(sec.querySelectorAll('.fade-item'), {
-          y: 30,
-          opacity: 0,
-          duration: 0.7,
-          stagger: 0.1,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: sec,
-            start: 'top 85%',
-            once: true,
-          },
+      const fadeItems = gsap.utils.toArray('.fade-item')
+      const revealed = new WeakSet()
+      const revealEl = (el) => {
+        if (revealed.has(el)) return
+        revealed.add(el)
+        gsap.to(el, {
+          opacity: 1,
+          y: 0,
+          duration: 0.28,
+          ease: 'power2.out',
+          overwrite: 'auto',
         })
-      })
+      }
+
+      gsap.set(fadeItems, { opacity: 0, y: 12 })
+
+      const checkVisibleFadeItems = () => {
+        const thresholdY = window.innerHeight * 0.96
+        fadeItems.forEach((el) => {
+          if (!revealed.has(el) && el.getBoundingClientRect().top <= thresholdY) {
+            revealEl(el)
+          }
+        })
+      }
+
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight * 0.96) {
+              revealEl(entry.target)
+              io.unobserve(entry.target)
+            }
+          })
+        },
+        { rootMargin: '0px 0px 80px 0px', threshold: 0.01 },
+      )
+      fadeItems.forEach((el) => io.observe(el))
+      window.addEventListener('scroll', checkVisibleFadeItems, { passive: true })
+      const refreshTimer = window.setTimeout(() => {
+        checkVisibleFadeItems()
+        ScrollTrigger.refresh()
+      }, 250)
 
       document.querySelectorAll('.timeline').forEach((timelineEl) => {
         const bar = timelineEl.querySelector('.timeline-progress-bar')
@@ -225,6 +253,11 @@ export default function App() {
             }
           },
         })
+      }
+      return () => {
+        io.disconnect()
+        window.removeEventListener('scroll', checkVisibleFadeItems)
+        window.clearTimeout(refreshTimer)
       }
     })
 

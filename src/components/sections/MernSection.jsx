@@ -24,13 +24,15 @@ export default function MernSection() {
             const PillarIcon = pillar.icon
             return (
               <div className="card mern-pillar-card" key={pillar.name}>
-                <div
-                  className="mern-real-icon-badge"
-                  style={{ boxShadow: `0 6px 22px -4px ${pillar.glowColor}` }}
-                >
-                  <PillarIcon size={34} />
+                <div className="mern-card-header">
+                  <div
+                    className="mern-real-icon-badge"
+                    style={{ boxShadow: `0 6px 22px -4px ${pillar.glowColor}` }}
+                  >
+                    <PillarIcon size={34} />
+                  </div>
+                  <h3>{pillar.name}</h3>
                 </div>
-                <h3>{pillar.name}</h3>
                 <p>{pillar.description}</p>
                 <ul className="pillar-skills-list">
                   {pillar.skills.map((s) => (
