@@ -958,8 +958,8 @@ nav.navbar.scrolled {
 .mern-card-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  justify-content: flex-start;
+  gap: 10px;
   margin-bottom: 16px;
 }
 
@@ -985,7 +985,8 @@ nav.navbar.scrolled {
   font-weight: 700;
   margin-bottom: 0;
   color: var(--text-primary);
-  text-align: right;
+  text-align: left;
+  white-space: nowrap;
 }
 
 .mern-pillar-card p {
