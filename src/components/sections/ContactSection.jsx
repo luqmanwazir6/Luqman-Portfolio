@@ -6,7 +6,7 @@ import {
   X,
   Mail,
   Phone,
-  Compass,
+  MapPin,
   Copy,
 } from 'lucide-react'
 import { SOCIAL_LINKS } from '../../data/socialLinks.js'
@@ -22,11 +22,11 @@ export default function ContactSection({
       <div className="wrap">
         <div className="section-head fade-item">
           <h2 className="section-title">
-            Have a Project in Mind? <span className="gradient-text">Let's Build It</span>
+            Have a Project in Mind? <span className="gradient-text">Let&apos;s Build It</span>
           </h2>
           <p className="section-desc">
-            Whether you need a full-stack MERN application, custom REST API, offline desktop software,
-            or UI consultation, send me a message and I'll respond within 24 hours.
+            Whether you need a full-stack web application, RESTful API architecture, offline desktop
+            software, or UI consultation, send a message and I will respond promptly.
           </p>
         </div>
 
@@ -83,7 +83,7 @@ export default function ContactSection({
                 className="btn btn-secondary"
                 onClick={handleWhatsAppSend}
               >
-                <MessageCircle size={16} color="var(--palette-primary)" />
+                <MessageCircle size={16} />
                 <span>Send on WhatsApp</span>
               </button>
             </div>
@@ -91,22 +91,22 @@ export default function ContactSection({
             {contactStatus === 'ok' && (
               <div className="form-status-msg status-ok">
                 <CheckCircle2 size={16} />
-                <span>Message dispatched successfully! Thank you for reaching out.</span>
+                <span>Message dispatched successfully. Thank you for reaching out.</span>
               </div>
             )}
             {contactStatus === 'err' && (
               <div className="form-status-msg status-err">
                 <X size={16} />
-                <span>Could not send form directly. Please use WhatsApp or email directly!</span>
+                <span>Could not send form directly. Please use WhatsApp or email directly.</span>
               </div>
             )}
           </form>
 
-          {/* Direct Connect Info Cards */}
+          {/* Direct Contact Info Cards */}
           <div className="contact-info-cards">
             <div className="card info-card">
               <div className="info-card-left">
-                <div className="info-icon">
+                <div className="info-icon" aria-hidden="true">
                   <Mail size={20} />
                 </div>
                 <div>
@@ -127,10 +127,7 @@ export default function ContactSection({
 
             <div className="card info-card">
               <div className="info-card-left">
-                <div
-                  className="info-icon"
-                  style={{ color: 'var(--palette-primary)', background: 'rgba(143,162,138,0.15)' }}
-                >
+                <div className="info-icon" aria-hidden="true">
                   <Phone size={20} />
                 </div>
                 <div>
@@ -151,23 +148,17 @@ export default function ContactSection({
 
             <div className="card info-card">
               <div className="info-card-left">
-                <div
-                  className="info-icon"
-                  style={{ color: 'var(--palette-gold)', background: 'rgba(200,169,107,0.15)' }}
-                >
-                  <Compass size={20} />
+                <div className="info-icon" aria-hidden="true">
+                  <MapPin size={20} />
                 </div>
                 <div>
-                  <div className="info-label">Current Location</div>
-                  <div className="info-value">Karachi, Sindh, Pakistan</div>
+                  <div className="info-label">Location</div>
+                  <div className="info-value">Dera Ismail Khan &amp; Karachi, Pakistan</div>
                 </div>
               </div>
-              <span className="skill-item-level" style={{ fontSize: '12px' }}>
-                Open to Remote
-              </span>
+              <span className="skill-item-role">Open to Remote</span>
             </div>
 
-            {/* Social Channels */}
             <div className="social-links-grid">
               {SOCIAL_LINKS.map((soc) => {
                 const Icon = soc.icon

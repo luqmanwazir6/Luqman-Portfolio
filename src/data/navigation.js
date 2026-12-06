@@ -1,5 +1,5 @@
 export const NAV_ITEMS = [
-  { id: 'stack', label: 'MERN Stack' },
+  { id: 'stack', label: 'Skills' },
   { id: 'work', label: 'Projects' },
   { id: 'certificates', label: 'Certificates' },
   { id: 'experience', label: 'Experience' },

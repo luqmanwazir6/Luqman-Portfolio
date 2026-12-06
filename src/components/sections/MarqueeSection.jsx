@@ -7,7 +7,7 @@ export default function MarqueeSection() {
       <div className="marquee-track">
         {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
           <div className="marquee-item" key={idx}>
-            <i>✦</i>
+            <span className="marquee-dot" />
             <span>{item}</span>
           </div>
         ))}

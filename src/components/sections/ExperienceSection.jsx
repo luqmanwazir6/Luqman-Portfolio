@@ -1,38 +1,88 @@
 import React from 'react'
+import { Briefcase, GraduationCap } from 'lucide-react'
 import { JOURNEY } from '../../data/journey.js'
 
 export default function ExperienceSection() {
+  const experiences = JOURNEY.filter((item) => item.type === 'experience')
+  const education = JOURNEY.filter((item) => item.type !== 'experience')
+
   return (
     <section className="fade-section" id="experience">
       <div className="wrap">
         <div className="section-head fade-item">
           <h2 className="section-title">
-            Work Experience &amp; <span className="gradient-text">Education</span>
+            Experience &amp; <span className="gradient-text">Education</span>
           </h2>
           <p className="section-desc">
-            My professional experience in software engineering &amp; training, and academic background in Computer Science.
+            Hands-on experience in web development training, full-stack engineering, creative studio
+            production, and undergraduate Computer Science studies.
           </p>
         </div>
 
-        <div className="timeline fade-item">
-          <div className="timeline-progress-bar" />
-          {JOURNEY.map((item, idx) => {
-            const Icon = item.icon
-            return (
-              <div className="timeline-item" key={idx}>
-                <div className="timeline-dot" />
-                <div className="card timeline-card">
-                  <div className="timeline-meta">
-                    <Icon size={16} color="var(--palette-primary)" />
-                    <span className="timeline-period">{item.period}</span>
+        <div className="journey-columns fade-item">
+          {/* Professional Experience Column */}
+          <div>
+            <div className="journey-col-head">
+              <Briefcase size={20} color="var(--blue-secondary)" />
+              <h3>Professional Experience</h3>
+            </div>
+
+            <div className="timeline">
+              <div className="timeline-progress-bar" aria-hidden="true" />
+              {experiences.map((item) => {
+                const Icon = item.icon
+                return (
+                  <div className="timeline-item" key={item.role}>
+                    <div className="timeline-dot" aria-hidden="true" />
+                    <div className="card timeline-card">
+                      <div className="timeline-meta">
+                        <span className="timeline-meta-left">
+                          <Icon size={15} color="var(--blue-secondary)" />
+                          <span className="timeline-period">{item.period}</span>
+                        </span>
+                        <span className="timeline-type-badge">{item.typeLabel}</span>
+                      </div>
+                      <h4 className="timeline-role">{item.role}</h4>
+                      <div className="timeline-org">{item.org}</div>
+                      <p className="timeline-desc">{item.desc}</p>
+                    </div>
                   </div>
-                  <h3 className="timeline-role">{item.role}</h3>
-                  <div className="timeline-org">{item.org}</div>
-                  <p className="timeline-desc">{item.desc}</p>
-                </div>
-              </div>
-            )
-          })}
+                )
+              })}
+            </div>
+          </div>
+
+          {/* Education & Training Column */}
+          <div>
+            <div className="journey-col-head">
+              <GraduationCap size={20} color="var(--blue-secondary)" />
+              <h3>Education &amp; Training</h3>
+            </div>
+
+            <div className="timeline">
+              <div className="timeline-progress-bar" aria-hidden="true" />
+              {education.map((item) => {
+                const Icon = item.icon
+                return (
+                  <div className="timeline-item" key={item.role}>
+                    <div className="timeline-dot" aria-hidden="true" />
+                    <div className="card timeline-card">
+                      <div className="timeline-meta">
+                        <span className="timeline-meta-left">
+                          <Icon size={15} color="var(--blue-secondary)" />
+                          <span className="timeline-period">{item.period}</span>
+                        </span>
+                        <span className="timeline-type-badge">{item.typeLabel}</span>
+                      </div>
+                      <h4 className="timeline-role">{item.role}</h4>
+                      <div className="timeline-org">{item.org}</div>
+                      <p className="timeline-desc">{item.desc}</p>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          </div>
         </div>
       </div>
     </section>

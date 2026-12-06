@@ -1,5 +1,5 @@
 import React from 'react'
-import { Home, Briefcase, FileText, Cpu, MessageCircle } from 'lucide-react'
+import { Home, Briefcase, FileText, Layers, MessageCircle } from 'lucide-react'
 
 export default function MobileBottomNav({ activeNav, onOpenCvModal }) {
   const scrollTo = (id) => {
@@ -12,7 +12,6 @@ export default function MobileBottomNav({ activeNav, onOpenCvModal }) {
   return (
     <nav className="mobile-app-bottom-bar" aria-label="Mobile Bottom Navigation">
       <div className="mobile-bar-inner">
-        {/* Tab 1: Home */}
         <button
           type="button"
           className={`mobile-tab-btn ${activeNav === 'home' ? 'active' : ''}`}
@@ -26,7 +25,6 @@ export default function MobileBottomNav({ activeNav, onOpenCvModal }) {
           {activeNav === 'home' && <span className="tab-active-dot" />}
         </button>
 
-        {/* Tab 2: Projects */}
         <button
           type="button"
           className={`mobile-tab-btn ${activeNav === 'work' ? 'active' : ''}`}
@@ -40,7 +38,6 @@ export default function MobileBottomNav({ activeNav, onOpenCvModal }) {
           {activeNav === 'work' && <span className="tab-active-dot" />}
         </button>
 
-        {/* Center Action Button: Open CV */}
         <button
           type="button"
           className="mobile-tab-center-btn"
@@ -48,28 +45,25 @@ export default function MobileBottomNav({ activeNav, onOpenCvModal }) {
           aria-label="Open Curriculum Vitae"
           title="Open Muhammad Luqman's CV"
         >
-          <div className="center-btn-glow" />
           <div className="center-btn-icon">
-            <FileText size={22} />
+            <FileText size={21} />
           </div>
           <span className="center-btn-label">CV</span>
         </button>
 
-        {/* Tab 3: Stack */}
         <button
           type="button"
           className={`mobile-tab-btn ${activeNav === 'stack' ? 'active' : ''}`}
           onClick={() => scrollTo('stack')}
-          aria-label="Navigate to MERN Stack"
+          aria-label="Navigate to Skills"
         >
           <div className="tab-icon-wrap">
-            <Cpu size={20} />
+            <Layers size={20} />
           </div>
-          <span className="tab-label">Stack</span>
+          <span className="tab-label">Skills</span>
           {activeNav === 'stack' && <span className="tab-active-dot" />}
         </button>
 
-        {/* Tab 4: Contact */}
         <button
           type="button"
           className={`mobile-tab-btn ${activeNav === 'contact' ? 'active' : ''}`}

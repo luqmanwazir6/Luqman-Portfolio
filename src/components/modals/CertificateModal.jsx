@@ -1,8 +1,18 @@
 import React from 'react'
-import { X } from 'lucide-react'
+import { X, ExternalLink, ChevronLeft, ChevronRight, CheckCircle2 } from 'lucide-react'
 
-export default function CertificateModal({ cert, onClose }) {
+export default function CertificateModal({
+  cert,
+  certList,
+  certIndex,
+  onNavigate,
+  onClose,
+}) {
   if (!cert) return null
+
+  const hasList = Array.isArray(certList) && certList.length > 1
+  const hasPrev = hasList && certIndex > 0
+  const hasNext = hasList && certIndex < certList.length - 1
 
   return (
     <div
@@ -10,6 +20,7 @@ export default function CertificateModal({ cert, onClose }) {
       onClick={onClose}
       role="dialog"
       aria-modal="true"
+      aria-label={cert.title}
     >
       <div className="modal-content" onClick={(e) => e.stopPropagation()}>
         <div className="modal-drag-handle" aria-hidden="true" />
@@ -32,13 +43,64 @@ export default function CertificateModal({ cert, onClose }) {
         <div className="modal-body">
           <div className="cert-meta" style={{ marginBottom: '8px' }}>
             <span>{cert.categoryLabel}</span>
-            <span>{cert.year || 'Certified'}</span>
+            <span>{cert.completed || cert.duration || cert.year || 'Verified'}</span>
           </div>
+
           <h3>{cert.title}</h3>
-          <p style={{ color: 'var(--palette-primary)', fontWeight: 600, marginBottom: '10px' }}>
+          <p style={{ color: 'var(--blue-secondary)', fontWeight: 600, marginBottom: '10px', fontSize: '14px' }}>
             Issued by: {cert.issuer}
           </p>
           <p className="cert-desc">{cert.description}</p>
+
+          {cert.credentialNo && (
+            <p className="cert-credential-id" style={{ marginTop: '10px' }}>
+              Credential ID: {cert.credentialNo}
+            </p>
+          )}
+
+          {(cert.verifyUrl || hasList) && (
+            <div className="modal-actions-row">
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                {hasList && (
+                  <>
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-sm"
+                      disabled={!hasPrev}
+                      style={{ opacity: hasPrev ? 1 : 0.45 }}
+                      onClick={() => hasPrev && onNavigate(certIndex - 1)}
+                    >
+                      <ChevronLeft size={15} />
+                      <span>Previous</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-sm"
+                      disabled={!hasNext}
+                      style={{ opacity: hasNext ? 1 : 0.45 }}
+                      onClick={() => hasNext && onNavigate(certIndex + 1)}
+                    >
+                      <span>Next</span>
+                      <ChevronRight size={15} />
+                    </button>
+                  </>
+                )}
+              </div>
+
+              {cert.verifyUrl && (
+                <a
+                  href={cert.verifyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-primary btn-sm"
+                >
+                  <CheckCircle2 size={15} />
+                  <span>Verify Credential</span>
+                  <ExternalLink size={13} />
+                </a>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </div>

@@ -3,20 +3,15 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import './index.css'
 
-// Configuration & Data
 import { WEB3FORMS_KEY, WHATSAPP } from './config/config.js'
-import { PALETTES } from './data/palettes.js'
-import { NAV_ITEMS } from './data/navigation.js'
 import { WORDS } from './data/marquee.js'
 
-// Common & Layout Components
 import AmbientBackground from './components/common/AmbientBackground.jsx'
 import Toast from './components/common/Toast.jsx'
 import Navbar from './components/layout/Navbar.jsx'
 import MobileBottomNav from './components/layout/MobileBottomNav.jsx'
 import Footer from './components/layout/Footer.jsx'
 
-// Section Components
 import HeroSection from './components/sections/HeroSection.jsx'
 import MarqueeSection from './components/sections/MarqueeSection.jsx'
 import MernSection from './components/sections/MernSection.jsx'
@@ -26,82 +21,34 @@ import CertificatesSection from './components/sections/CertificatesSection.jsx'
 import ExperienceSection from './components/sections/ExperienceSection.jsx'
 import ContactSection from './components/sections/ContactSection.jsx'
 
-// Modal Components
 import CertificateModal from './components/modals/CertificateModal.jsx'
 import CvModal from './components/modals/CvModal.jsx'
 
 gsap.registerPlugin(ScrollTrigger)
 
 export default function App() {
-  // Theme defaults to 'light' (white) as requested!
   const [theme, setTheme] = useState(() => localStorage.getItem('theme') || 'light')
-  const [selectedPalette, setSelectedPalette] = useState(
-    () => localStorage.getItem('portfolio-palette') || 'sage-gold'
-  )
-  const [paletteMenuOpen, setPaletteMenuOpen] = useState(false)
   const [navOpen, setNavOpen] = useState(false)
   const [activeNav, setActiveNav] = useState('home')
-  const [terminalTab, setTerminalTab] = useState('luqman.js')
-  const [skillCategory, setSkillCategory] = useState('all')
   const [certCategory, setCertCategory] = useState('all')
-  const [activeModalCert, setActiveModalCert] = useState(null)
+  const [modalState, setModalState] = useState({ cert: null, list: null, index: 0 })
   const [cvModalOpen, setCvModalOpen] = useState(false)
   const [contactStatus, setContactStatus] = useState('')
   const [toastMessage, setToastMessage] = useState('')
 
   const toastTimeoutRef = useRef(null)
-  const palettePickerRef = useRef(null)
-
-  // Typing animation state
   const [typedText, setTypedText] = useState(WORDS[0])
 
-  // Synchronize theme with DOM
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
     localStorage.setItem('theme', theme)
   }, [theme])
 
-  // Apply color palette
-  const applyPalette = (pal) => {
-    setSelectedPalette(pal.id)
-    localStorage.setItem('portfolio-palette', pal.id)
-    const root = document.documentElement
-    root.style.setProperty('--palette-primary', pal.primary)
-    root.style.setProperty('--palette-secondary', pal.secondary)
-    root.style.setProperty('--palette-base-light', pal.baseLight)
-    root.style.setProperty('--palette-gold', pal.gold)
-    showToast(`Palette switched to ${pal.name}`)
-  }
-
-  // Load saved palette on mount
-  useEffect(() => {
-    const savedId = localStorage.getItem('portfolio-palette') || 'sage-gold'
-    const found = PALETTES.find((p) => p.id === savedId) || PALETTES[0]
-    const root = document.documentElement
-    root.style.setProperty('--palette-primary', found.primary)
-    root.style.setProperty('--palette-secondary', found.secondary)
-    root.style.setProperty('--palette-base-light', found.baseLight)
-    root.style.setProperty('--palette-gold', found.gold)
-  }, [])
-
-  // Close palette dropdown on click outside
-  useEffect(() => {
-    const handleClickOutside = (e) => {
-      if (palettePickerRef.current && !palettePickerRef.current.contains(e.target)) {
-        setPaletteMenuOpen(false)
-      }
-    }
-    document.addEventListener('mousedown', handleClickOutside)
-    return () => document.removeEventListener('mousedown', handleClickOutside)
-  }, [])
-
-  // Close modals on Escape key press
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
-        setActiveModalCert(null)
+        setModalState({ cert: null, list: null, index: 0 })
         setCvModalOpen(false)
-        setPaletteMenuOpen(false)
         setNavOpen(false)
       }
     }
@@ -128,7 +75,19 @@ export default function App() {
     )
   }
 
-  // Typing effect
+  const handleSelectCert = (cert, list = null, index = 0) => {
+    setModalState({ cert, list, index })
+  }
+
+  const handleNavigateCert = (nextIndex) => {
+    if (!modalState.list || nextIndex < 0 || nextIndex >= modalState.list.length) return
+    setModalState({
+      cert: modalState.list[nextIndex],
+      list: modalState.list,
+      index: nextIndex,
+    })
+  }
+
   useEffect(() => {
     let wordIndex = 0
     let charIndex = 0
@@ -160,66 +119,59 @@ export default function App() {
     return () => clearTimeout(timer)
   }, [])
 
-  // GSAP animations and ScrollTrigger
   useEffect(() => {
     const mm = gsap.matchMedia()
 
     mm.add('(prefers-reduced-motion: no-preference)', () => {
-      // Hero element reveals
       gsap.from('.hero-reveal', {
-        y: 35,
+        y: 28,
         opacity: 0,
-        duration: 0.85,
-        stagger: 0.1,
+        duration: 0.75,
+        stagger: 0.08,
         ease: 'power3.out',
-        delay: 0.15,
+        delay: 0.1,
       })
 
-      // Terminal entrance
-      gsap.from('.code-window', {
-        scale: 0.9,
+      gsap.from('.hero-char-stage', {
+        scale: 0.94,
         opacity: 0,
-        y: 40,
-        duration: 1,
+        y: 26,
+        duration: 0.9,
         ease: 'power3.out',
-        delay: 0.35,
+        delay: 0.22,
       })
 
-      // Scroll Progress Bar
       gsap.to('#scroll-progress', {
         width: '100%',
         ease: 'none',
         scrollTrigger: {
           start: 'top top',
           end: 'bottom bottom',
-          scrub: 0.3,
+          scrub: 0.25,
         },
       })
 
-      // Marquee continuous loop with scroll acceleration
       const marqueeTween = gsap.to('.marquee-track', {
         xPercent: -50,
-        duration: 28,
+        duration: 30,
         ease: 'none',
         repeat: -1,
       })
 
       ScrollTrigger.create({
         onUpdate: (self) => {
-          const velocity = Math.abs(self.getVelocity()) / 250
+          const velocity = Math.abs(self.getVelocity()) / 300
           marqueeTween.timeScale(1 + velocity)
           gsap.to(marqueeTween, { timeScale: 1, duration: 0.8, delay: 0.1, overwrite: true })
         },
       })
 
-      // Staggered reveals for cards
-      const sections = document.querySelectorAll('.fade-section')
-      sections.forEach((sec) => {
+      document.querySelectorAll('.fade-section').forEach((sec) => {
         gsap.from(sec.querySelectorAll('.fade-item'), {
-          y: 40,
+          y: 30,
           opacity: 0,
-          duration: 0.75,
-          stagger: 0.12,
+          duration: 0.7,
+          stagger: 0.1,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: sec,
@@ -229,20 +181,23 @@ export default function App() {
         })
       })
 
-      // Timeline vertical bar fill
-      gsap.to('.timeline-progress-bar', {
-        scaleY: 1,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '.timeline',
-          start: 'top 75%',
-          end: 'bottom 75%',
-          scrub: true,
-        },
+      document.querySelectorAll('.timeline').forEach((timelineEl) => {
+        const bar = timelineEl.querySelector('.timeline-progress-bar')
+        if (bar) {
+          gsap.to(bar, {
+            scaleY: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: timelineEl,
+              start: 'top 78%',
+              end: 'bottom 78%',
+              scrub: true,
+            },
+          })
+        }
       })
     })
 
-    // Active nav indicator on scroll
     const navAnchors = document.querySelectorAll('.nav-links a')
     const allSections = [
       { id: 'home', navId: 'home' },
@@ -279,7 +234,6 @@ export default function App() {
     }
   }, [])
 
-  // Contact form submission
   const handleEmailSubmit = async (e) => {
     e.preventDefault()
     const form = e.currentTarget
@@ -338,73 +292,49 @@ export default function App() {
 
   return (
     <>
-      {/* Scroll Progress Bar */}
       <div id="scroll-progress" aria-hidden="true" />
-
-      {/* Atmospheric Background */}
       <AmbientBackground />
 
-      {/* Floating Header Navbar */}
       <Navbar
         navOpen={navOpen}
         setNavOpen={setNavOpen}
-        paletteMenuOpen={paletteMenuOpen}
-        setPaletteMenuOpen={setPaletteMenuOpen}
-        palettePickerRef={palettePickerRef}
-        selectedPalette={selectedPalette}
-        applyPalette={applyPalette}
         theme={theme}
         toggleTheme={toggleTheme}
         onOpenCvModal={() => setCvModalOpen(true)}
       />
 
       <main>
-        {/* ================= HERO SECTION ================= */}
-        <HeroSection
-          typedText={typedText}
-          terminalTab={terminalTab}
-          setTerminalTab={setTerminalTab}
-        />
-
-        {/* ================= MARQUEE TICKER ================= */}
+        <HeroSection typedText={typedText} />
         <MarqueeSection />
 
-        {/* ================= MERN STACK SECTION ================= */}
-        <MernSection
-          skillCategory={skillCategory}
-          setSkillCategory={setSkillCategory}
-        />
+        <MernSection />
 
-        {/* ================= PROJECTS SECTION ================= */}
         <ProjectsSection onShowToast={showToast} />
-
-        {/* ================= SERVICES SECTION ================= */}
         <ServicesSection />
 
-        {/* ================= CERTIFICATES SECTION ================= */}
         <CertificatesSection
           certCategory={certCategory}
           setCertCategory={setCertCategory}
-          onSelectCert={(cert) => setActiveModalCert(cert)}
+          onSelectCert={handleSelectCert}
         />
 
-        {/* Certificate Lightbox Modal */}
         <CertificateModal
-          cert={activeModalCert}
-          onClose={() => setActiveModalCert(null)}
+          cert={modalState.cert}
+          certList={modalState.list}
+          certIndex={modalState.index}
+          onNavigate={handleNavigateCert}
+          onClose={() => setModalState({ cert: null, list: null, index: 0 })}
         />
 
-        {/* CV / Resume Lightbox Modal */}
         <CvModal
           isOpen={cvModalOpen}
           onClose={() => setCvModalOpen(false)}
           copyToClipboard={copyToClipboard}
+          onShowToast={showToast}
         />
 
-        {/* ================= EXPERIENCE SECTION ================= */}
         <ExperienceSection />
 
-        {/* ================= CONTACT SECTION ================= */}
         <ContactSection
           handleEmailSubmit={handleEmailSubmit}
           handleWhatsAppSend={handleWhatsAppSend}
@@ -413,16 +343,13 @@ export default function App() {
         />
       </main>
 
-      {/* ================= FOOTER ================= */}
       <Footer />
 
-      {/* Mobile App Bottom Navigation Bar */}
       <MobileBottomNav
         activeNav={activeNav}
         onOpenCvModal={() => setCvModalOpen(true)}
       />
 
-      {/* Floating Toast Notification */}
       <Toast message={toastMessage} />
     </>
   )

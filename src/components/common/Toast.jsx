@@ -6,7 +6,7 @@ export default function Toast({ message }) {
 
   return (
     <aside className="toast-notice" role="status" aria-live="polite">
-      <Check size={16} color="var(--palette-primary)" />
+      <Check size={16} color="var(--blue-secondary)" />
       <span>{message}</span>
     </aside>
   )
