@@ -162,14 +162,16 @@ export default function ContactSection({
             <div className="social-links-grid">
               {SOCIAL_LINKS.map((soc) => {
                 const Icon = soc.icon
+                const isExternal = soc.href.startsWith('http')
                 return (
                   <a
                     key={soc.label}
                     href={soc.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    target={isExternal ? '_blank' : undefined}
+                    rel={isExternal ? 'me noopener noreferrer' : undefined}
                     className="social-btn"
-                    title={soc.label}
+                    title={`${soc.label} (${soc.value})`}
+                    aria-label={`${soc.label}: ${soc.value}`}
                   >
                     <Icon size={20} />
                     <span>{soc.label}</span>
