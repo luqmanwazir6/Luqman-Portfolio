@@ -8,10 +8,13 @@ const KNOWN_ALIASES = [
   'Luqman Wazir',
   'Wazir Luqman',
   'M Luqman',
+  'M. Luqman',
   'Luqman Wazir Khan',
+  'Luqman Khan Wazir',
   'Muhammad Luqman Wazir',
   'Muhammad Luqman Khan',
   'Muhammad Luqman Khan Wazir',
+  'Muhammad Luqman Wazir Khan',
 ]
 
 const EXTRA_HANDLES = ['luqman06', 'luqmankhan06', 'lqman6', 'lyqman06']

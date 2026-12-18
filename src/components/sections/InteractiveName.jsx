@@ -224,6 +224,7 @@ export default function InteractiveName() {
       onClick={() => triggerScatterRef.current?.(1.35)}
       title="Hover or click to interact"
     >
+      <span className="sr-only">Muhammad Luqman</span>
       {WORDS.map((word, wordIndex) => (
         <React.Fragment key={word}>
           {wordIndex > 0 && <span className="interactive-name-space" aria-hidden="true"> </span>}

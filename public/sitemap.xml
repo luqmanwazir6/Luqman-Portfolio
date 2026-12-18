@@ -1,14 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://luqman-khan.vercel.app/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://luqman-khan.vercel.app/og-image.png</image:loc>
+      <image:title>Muhammad Luqman (Luqman Wazir / Luqman Khan) — Full Stack Web Developer Portfolio</image:title>
+      <image:caption>Official portfolio preview of Muhammad Luqman, Full Stack Web Developer and Saylani Web Development Trainer.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://luqman-khan.vercel.app/certificates/google-ai-professional.jpg</image:loc>
+      <image:title>Google AI Professional Certificate — Muhammad Luqman</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://luqman-khan.vercel.app/certificates/saylani-web-development.jpg</image:loc>
+      <image:title>Saylani Modern Web Application Development Certificate — Muhammad Luqman</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://luqman-khan.vercel.app/cv.pdf</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
