@@ -3,13 +3,29 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://luqman-khan.vercel.app/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://luqman-khan.vercel.app/og-image.png</image:loc>
-      <image:title>Muhammad Luqman (Luqman Wazir / Luqman Khan) — Full Stack Web Developer Portfolio</image:title>
-      <image:caption>Official portfolio preview of Muhammad Luqman, Full Stack Web Developer and Saylani Web Development Trainer.</image:caption>
+      <image:title>Portfolio of Muhammad Luqman — Full Stack Web Developer in Pakistan</image:title>
+      <image:caption>Official portfolio preview of Muhammad Luqman (Luqman Khan / Luqman Wazir), React.js, Next.js, and Node.js Developer.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://luqman-khan.vercel.app/images/projects/health-finder.jpg</image:loc>
+      <image:title>D.I. Khan Health Finder by Muhammad Luqman</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://luqman-khan.vercel.app/images/projects/saylani-portal.jpg</image:loc>
+      <image:title>D-Linkify Digital Card Platform by Muhammad Luqman</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://luqman-khan.vercel.app/images/projects/clinic-system.jpg</image:loc>
+      <image:title>Clinic Management System &amp; Service Finder by Muhammad Luqman</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://luqman-khan.vercel.app/images/projects/restaurant-pos.jpg</image:loc>
+      <image:title>Restaurant Management &amp; POS Suite by Muhammad Luqman</image:title>
     </image:image>
     <image:image>
       <image:loc>https://luqman-khan.vercel.app/certificates/google-ai-professional.jpg</image:loc>
@@ -22,7 +38,7 @@
   </url>
   <url>
     <loc>https://luqman-khan.vercel.app/cv.pdf</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

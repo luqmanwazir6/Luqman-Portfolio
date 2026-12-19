@@ -501,7 +501,7 @@ export default function HeroCharacter3D() {
       <Hero3DErrorBoundary>
         <div className="hero-char-canvas-wrap">
           <Canvas
-            dpr={[1, 2]}
+            dpr={[1, 1.5]}
             shadows
             camera={{ position: [0, 0.25, 3.55], fov: 34, near: 0.1, far: 40 }}
             gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}

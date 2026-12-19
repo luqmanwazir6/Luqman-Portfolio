@@ -28,7 +28,15 @@ export default function Navbar({
           aria-label="Main navigation"
         >
           <a href="#home" className="nav-brand" onClick={() => setNavOpen(false)}>
-            Muhammad Luqman
+            <img
+              src={`${import.meta.env.BASE_URL}logo.png`}
+              alt="ML logo"
+              width={32}
+              height={32}
+              className="brand-logo-img"
+              decoding="async"
+            />
+            <span>Muhammad Luqman</span>
           </a>
 
           <ul className="nav-links">

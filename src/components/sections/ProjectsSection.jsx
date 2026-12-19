@@ -23,8 +23,11 @@ export default function ProjectsSection({ onShowToast }) {
               <div className="project-img-container">
                 <img
                   src={`${import.meta.env.BASE_URL}images/projects/${proj.image}`}
-                  alt={`${proj.title} — ${proj.subtitle}`}
+                  alt={`${proj.title} — ${proj.subtitle} built by Muhammad Luqman`}
+                  width={1200}
+                  height={670}
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
 

@@ -1,35 +1,36 @@
 import React from 'react'
 import { ArrowUp } from 'lucide-react'
-import { SOCIAL_LINKS } from '../../data/socialLinks.js'
-
-const KNOWN_ALIASES = [
-  'Luqman',
-  'Luqman Khan',
-  'Luqman Wazir',
-  'Wazir Luqman',
-  'M Luqman',
-  'M. Luqman',
-  'Luqman Wazir Khan',
-  'Luqman Khan Wazir',
-  'Muhammad Luqman Wazir',
-  'Muhammad Luqman Khan',
-  'Muhammad Luqman Khan Wazir',
-  'Muhammad Luqman Wazir Khan',
-]
-
-const EXTRA_HANDLES = ['luqman06', 'luqmankhan06', 'lqman6', 'lyqman06']
+import { NAV_ITEMS } from '../../data/navigation.js'
 
 export default function Footer() {
-  const profileLinks = SOCIAL_LINKS.filter((s) => s.href.startsWith('http'))
-
   return (
     <footer className="main-footer">
       <div className="wrap">
         <div className="footer-content">
           <div className="footer-left">
-            <span className="footer-brand">Muhammad Luqman</span>
+            <a href="#home" className="footer-brand-row">
+              <img
+                src={`${import.meta.env.BASE_URL}logo.png`}
+                alt="ML logo"
+                width={32}
+                height={32}
+                className="brand-logo-img"
+                loading="lazy"
+                decoding="async"
+              />
+              <span className="footer-brand">Muhammad Luqman</span>
+            </a>
             <p>Full Stack Web Developer · Dera Ismail Khan &amp; Karachi, Pakistan</p>
           </div>
+
+          <nav className="footer-nav" aria-label="Footer navigation">
+            <a href="#home">Home</a>
+            {NAV_ITEMS.map((item) => (
+              <a key={item.id} href={`#${item.id}`}>
+                {item.label}
+              </a>
+            ))}
+          </nav>
 
           <div className="hero-cta-group" style={{ margin: 0 }}>
             <a href="#home" className="btn btn-outline btn-sm">
@@ -39,33 +40,8 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="footer-identity" aria-label="Developer names and social handles">
-          <p className="footer-aliases">
-            <strong>Also known as:</strong> {KNOWN_ALIASES.join(' · ')}
-          </p>
-          <div className="footer-handles">
-            {profileLinks.map((soc) => (
-              <a
-                key={soc.label}
-                href={soc.href}
-                target="_blank"
-                rel="me noopener noreferrer"
-                className="footer-handle-pill"
-                title={`${soc.label}: ${soc.value}`}
-              >
-                {soc.label}: {soc.value}
-              </a>
-            ))}
-            {EXTRA_HANDLES.map((handle) => (
-              <span key={handle} className="footer-handle-pill">
-                {handle}
-              </span>
-            ))}
-          </div>
-        </div>
-
         <div className="footer-bottom">
-          &copy; {new Date().getFullYear()} Muhammad Luqman (Luqman Wazir · Luqman Khan) · Engineered with React &amp; Precision UI
+          &copy; {new Date().getFullYear()} Muhammad Luqman · Engineered with React &amp; Precision UI
         </div>
       </div>
     </footer>

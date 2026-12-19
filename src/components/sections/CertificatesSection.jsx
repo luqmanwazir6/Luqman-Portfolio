@@ -118,6 +118,10 @@ export default function CertificatesSection({
               <img
                 src={`${import.meta.env.BASE_URL}certificates/${FEATURED_AI_CERT.image}`}
                 alt="Google AI Professional Certificate issued to Muhammad Luqman by Google and Coursera"
+                width={1400}
+                height={1082}
+                loading="lazy"
+                decoding="async"
               />
               <div className="cert-zoom-overlay">
                 <Eye size={28} />
@@ -176,8 +180,11 @@ export default function CertificatesSection({
                     >
                       <img
                         src={`${import.meta.env.BASE_URL}certificates/${course.image}`}
-                        alt={`${course.title} — Google & Coursera Certificate`}
+                        alt={`${course.title} — Google & Coursera Certificate awarded to Muhammad Luqman`}
+                        width={1400}
+                        height={1082}
                         loading="lazy"
+                        decoding="async"
                       />
                       <span className="ai-course-num">Course {course.number}</span>
                       <div className="cert-zoom-overlay">
@@ -260,8 +267,11 @@ export default function CertificatesSection({
                 <div className="cert-img-container">
                   <img
                     src={`${import.meta.env.BASE_URL}certificates/${cert.image}`}
-                    alt={`${cert.title} certificate from ${cert.issuer}`}
+                    alt={`${cert.title} certificate awarded to Muhammad Luqman by ${cert.issuer}`}
+                    width={1400}
+                    height={990}
                     loading="lazy"
+                    decoding="async"
                   />
                   <div className="cert-zoom-overlay">
                     <Eye size={26} />

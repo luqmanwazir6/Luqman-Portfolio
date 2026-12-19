@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import './index.css'
@@ -21,8 +21,8 @@ import CertificatesSection from './components/sections/CertificatesSection.jsx'
 import ExperienceSection from './components/sections/ExperienceSection.jsx'
 import ContactSection from './components/sections/ContactSection.jsx'
 
-import CertificateModal from './components/modals/CertificateModal.jsx'
-import CvModal from './components/modals/CvModal.jsx'
+const CertificateModal = lazy(() => import('./components/modals/CertificateModal.jsx'))
+const CvModal = lazy(() => import('./components/modals/CvModal.jsx'))
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -224,6 +224,12 @@ export default function App() {
           })
         }
       })
+
+      return () => {
+        io.disconnect()
+        window.removeEventListener('scroll', checkVisibleFadeItems)
+        window.clearTimeout(refreshTimer)
+      }
     })
 
     const navAnchors = document.querySelectorAll('.nav-links a')
@@ -253,11 +259,6 @@ export default function App() {
             }
           },
         })
-      }
-      return () => {
-        io.disconnect()
-        window.removeEventListener('scroll', checkVisibleFadeItems)
-        window.clearTimeout(refreshTimer)
       }
     })
 
@@ -336,7 +337,7 @@ export default function App() {
         onOpenCvModal={() => setCvModalOpen(true)}
       />
 
-      <main>
+      <main id="main-content">
         <HeroSection typedText={typedText} />
         <MarqueeSection />
 
@@ -351,20 +352,25 @@ export default function App() {
           onSelectCert={handleSelectCert}
         />
 
-        <CertificateModal
-          cert={modalState.cert}
-          certList={modalState.list}
-          certIndex={modalState.index}
-          onNavigate={handleNavigateCert}
-          onClose={() => setModalState({ cert: null, list: null, index: 0 })}
-        />
-
-        <CvModal
-          isOpen={cvModalOpen}
-          onClose={() => setCvModalOpen(false)}
-          copyToClipboard={copyToClipboard}
-          onShowToast={showToast}
-        />
+        <Suspense fallback={null}>
+          {modalState.cert && (
+            <CertificateModal
+              cert={modalState.cert}
+              certList={modalState.list}
+              certIndex={modalState.index}
+              onNavigate={handleNavigateCert}
+              onClose={() => setModalState({ cert: null, list: null, index: 0 })}
+            />
+          )}
+          {cvModalOpen && (
+            <CvModal
+              isOpen={cvModalOpen}
+              onClose={() => setCvModalOpen(false)}
+              copyToClipboard={copyToClipboard}
+              onShowToast={showToast}
+            />
+          )}
+        </Suspense>
 
         <ExperienceSection />
 

@@ -36,7 +36,8 @@ export default function CertificateModal({
         <div className="modal-img-wrap">
           <img
             src={`${import.meta.env.BASE_URL}certificates/${cert.image}`}
-            alt={cert.title}
+            alt={`${cert.title} certificate issued to Muhammad Luqman by ${cert.issuer}`}
+            decoding="async"
           />
         </div>
 
