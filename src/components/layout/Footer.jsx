@@ -1,6 +1,7 @@
 import React from 'react'
 import { ArrowUp } from 'lucide-react'
 import { NAV_ITEMS } from '../../data/navigation.js'
+import { OFFICIAL_SOCIAL_LINKS } from '../../data/socialLinks.js'
 
 export default function Footer() {
   return (
@@ -38,6 +39,25 @@ export default function Footer() {
               <ArrowUp size={14} />
             </a>
           </div>
+        </div>
+
+        <div className="footer-socials" aria-label="Official social media profiles">
+          {OFFICIAL_SOCIAL_LINKS.map((soc) => {
+            const Icon = soc.icon
+            return (
+              <a
+                key={soc.label}
+                href={soc.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer-social-icon"
+                title={`${soc.label} (${soc.value})`}
+                aria-label={`${soc.label}: ${soc.value}`}
+              >
+                <Icon size={16} />
+              </a>
+            )
+          })}
         </div>
 
         <div className="footer-bottom">

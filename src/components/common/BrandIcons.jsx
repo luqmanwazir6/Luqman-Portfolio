@@ -31,8 +31,49 @@ export function InstagramIcon({ size = 20, className = '' }) {
 
 export function XTwitterIcon({ size = 20, className = '' }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" className={className}>
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
       <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  )
+}
+
+export function FacebookIcon({ size = 20, className = '' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+    </svg>
+  )
+}
+
+export function ThreadsIcon({ size = 20, className = '' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M16.16 11.12c-.12-.06-.25-.12-.38-.17-.22-2.78-1.74-4.37-4.4-4.39h-.04c-1.59 0-2.92.68-3.74 1.91l1.48 1.02c.61-.93 1.56-1.13 2.26-1.13h.03c.88.01 1.54.26 1.97.76.31.36.52.86.63 1.5-.79-.13-1.64-.17-2.55-.12-2.57.15-4.22 1.65-4.11 3.74.06 1.06.58 1.97 1.48 2.57.76.5 1.74.75 2.76.7 1.35-.08 2.41-.59 3.15-1.53.56-.71.91-1.62 1.07-2.77.64.39 1.12.9 1.38 1.51.45 1.04.47 2.74-.92 4.13-1.22 1.22-2.69 1.75-4.91 1.77-2.46-.02-4.33-.81-5.54-2.34-1.14-1.43-1.73-3.51-1.75-6.17.02-2.66.61-4.74 1.75-6.17 1.21-1.53 3.08-2.32 5.54-2.34 2.48.02 4.38.82 5.65 2.37.62.76 1.09 1.72 1.4 2.84l1.73-.46c-.37-1.38-.95-2.56-1.74-3.53C16.18 2.98 13.84 2.02 11.15 2h-.02C8.1 2.02 5.79 3.01 4.24 4.95 2.87 6.67 2.16 9.1 2.14 12.16v.01c.02 3.06.73 5.49 2.1 7.21 1.55 1.94 3.86 2.93 6.89 2.95h.02c2.69-.02 4.59-.73 6.16-2.3 2.04-2.04 1.98-4.6 1.31-6.16-.47-1.08-1.35-1.97-2.46-2.75zm-4.95 4.95c-1.12.06-2.29-.44-2.35-1.51-.04-.79.57-1.67 2.38-1.78.21-.01.41-.02.61-.02.66 0 1.28.06 1.84.19-.21 2.61-1.44 3.06-2.48 3.12z" />
+    </svg>
+  )
+}
+
+export function YoutubeIcon({ size = 20, className = '' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
+      <path d="m10 15 5-3-5-3v6Z" />
+    </svg>
+  )
+}
+
+export function TiktokIcon({ size = 20, className = '' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
+    </svg>
+  )
+}
+
+export function SnapchatIcon({ size = 20, className = '' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <path d="M12 2.5c-2.9 0-4.9 2.05-4.9 5.05v1.65c-.55-.15-1.1-.05-1.35.3-.35.48-.05 1.15.65 1.4.4.14.6.32.55.6-.1.7-.9 1.95-2.65 2.6-.5.18-.7.68-.48 1.08.2.36.7.56 1.58.78.38.1.54.3.62.72.07.36.33.66.75.66.44 0 .92-.16 1.5-.16.82 0 1.44.4 2.08.9.55.43 1.08.85 1.65.85s1.1-.42 1.65-.85c.64-.5 1.26-.9 2.08-.9.58 0 1.06.16 1.5.16.42 0 .68-.3.75-.66.08-.42.24-.62.62-.72.88-.22 1.38-.42 1.58-.78.22-.4.02-.9-.48-1.08-1.75-.65-2.55-1.9-2.65-2.6-.05-.28.15-.46.55-.6.7-.25 1-.92.65-1.4-.25-.35-.8-.45-1.35-.3V7.55c0-3-2-5.05-4.9-5.05z" />
     </svg>
   )
 }

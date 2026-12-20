@@ -168,7 +168,7 @@ export default function ContactSection({
                     key={soc.label}
                     href={soc.href}
                     target={isExternal ? '_blank' : undefined}
-                    rel={isExternal ? 'me noopener noreferrer' : undefined}
+                    rel={isExternal ? 'noopener noreferrer' : undefined}
                     className="social-btn"
                     title={`${soc.label} (${soc.value})`}
                     aria-label={`${soc.label}: ${soc.value}`}
