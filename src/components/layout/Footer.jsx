@@ -9,13 +9,13 @@ export default function Footer() {
       <div className="wrap">
         <div className="footer-content">
           <div className="footer-left">
-            <a href="#home" className="footer-brand-row">
+            <a href="/" className="footer-brand-row" aria-label="Muhammad Luqman — Home">
               <img
                 src={`${import.meta.env.BASE_URL}logo.png`}
-                alt="ML logo"
-                width={32}
-                height={32}
-                className="brand-logo-img"
+                alt="Muhammad Luqman Logo"
+                width={42}
+                height={28}
+                className="brand-logo-img footer-logo-img"
                 loading="lazy"
                 decoding="async"
               />
