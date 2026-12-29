@@ -22,11 +22,11 @@ export default function ContactSection({
       <div className="wrap">
         <div className="section-head fade-item">
           <h2 className="section-title">
-            Have a Project in Mind? <span className="gradient-text">Let&apos;s Build It</span>
+            Let&apos;s Connect &amp; <span className="gradient-text">Discuss</span>
           </h2>
           <p className="section-desc">
-            Whether you need a full-stack web application, RESTful API architecture, offline desktop
-            software, or UI consultation, send a message and I will respond promptly.
+            Have a question, want more details about my work, or looking to discuss an opportunity?
+            Feel free to reach out directly.
           </p>
         </div>
 
@@ -132,18 +132,38 @@ export default function ContactSection({
                 </div>
                 <div>
                   <div className="info-label">Phone &amp; WhatsApp</div>
-                  <div className="info-value">+92 345 0541641</div>
+                  <a
+                    href="tel:+923363100606"
+                    className="info-value info-value-link"
+                    aria-label="Call Muhammad Luqman at +92 336 3100606 (03363100606)"
+                  >
+                    +92 336 3100606 <span className="info-value-alt">(03363100606)</span>
+                  </a>
                 </div>
               </div>
-              <button
-                type="button"
-                className="info-copy-btn"
-                onClick={() => copyToClipboard('+923450541641', 'WhatsApp number')}
-                title="Copy WhatsApp"
-              >
-                <Copy size={14} />
-                <span>Copy</span>
-              </button>
+              <div className="info-card-actions">
+                <a
+                  href="https://wa.me/923363100606"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="info-copy-btn"
+                  title="Chat on WhatsApp"
+                  aria-label="Chat with Muhammad Luqman on WhatsApp (+92 336 3100606)"
+                >
+                  <MessageCircle size={14} />
+                  <span>WhatsApp</span>
+                </a>
+                <button
+                  type="button"
+                  className="info-copy-btn"
+                  onClick={() => copyToClipboard('+923363100606', 'Phone number')}
+                  title="Copy phone number"
+                  aria-label="Copy phone number +92 336 3100606"
+                >
+                  <Copy size={14} />
+                  <span>Copy</span>
+                </button>
+              </div>
             </div>
 
             <div className="card info-card">

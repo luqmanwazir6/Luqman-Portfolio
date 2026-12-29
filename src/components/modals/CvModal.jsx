@@ -152,7 +152,7 @@ export default function CvModal({ isOpen, onClose, copyToClipboard, onShowToast 
         <div className="cv-modal-body">
           {status === 'loading' && (
             <div className="cv-pdf-loading" role="status" aria-live="polite">
-              <span className="hero-char-spinner" aria-hidden="true" />
+              <span className="loading-spinner" aria-hidden="true" />
               <span>Rendering CV PDF…</span>
             </div>
           )}
@@ -178,7 +178,7 @@ export default function CvModal({ isOpen, onClose, copyToClipboard, onShowToast 
         <div className="cv-modal-footer">
           <div className="cv-footer-meta">
             <span>luqmandevelper@gmail.com</span>
-            <span>+92 345 0541641</span>
+            <span>+92 336 3100606</span>
             <span>D.I. Khan, Pakistan</span>
           </div>
           <div className="cv-footer-btns">

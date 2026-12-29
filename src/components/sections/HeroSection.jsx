@@ -1,4 +1,4 @@
-import React, { Suspense, lazy } from 'react'
+import React from 'react'
 import {
   ArrowUpRight,
   FileText,
@@ -6,26 +6,36 @@ import {
   CheckCircle2,
 } from 'lucide-react'
 
-const HeroCharacter3D = lazy(() => import('./HeroCharacter3D.jsx'))
+import { GoogleGMark } from '../common/BrandIcons.jsx'
+import HeroProjectsCarousel from './HeroProjectsCarousel.jsx'
 import InteractiveName from './InteractiveName.jsx'
 import { getCvPdfUrl } from '../../utils/cv.js'
 
 export default function HeroSection({ typedText }) {
   const cvUrl = getCvPdfUrl()
-  const loadingPreview = (
-    <div className="hero-char-stage hero-char-3d-stage">
-      <div className="hero-char-ambient" aria-hidden="true" />
-      <div className="hero-char-loader" role="status" aria-live="polite">
-        <span className="hero-char-spinner" aria-hidden="true" />
-        <span>Initializing 3D View…</span>
-      </div>
-    </div>
-  )
 
   return (
     <section className="hero" id="home">
       <div className="wrap hero-grid">
         <div className="hero-content">
+          <div className="hero-reveal hero-ai-credential">
+            <span className="hero-ai-badge-icon" aria-hidden="true">
+              <GoogleGMark size={17} />
+            </span>
+            <div className="hero-ai-badge-text">
+              <span className="hero-ai-badge-title">Google AI Professional Certified</span>
+              <span className="hero-ai-badge-sub">8-Course Credential · Coursera Verified</span>
+            </div>
+            <a
+              href="#certificates"
+              className="hero-ai-badge-link"
+              aria-label="View Google AI Professional Certificate"
+            >
+              <span>View Certificate</span>
+              <ArrowUpRight size={13} />
+            </a>
+          </div>
+
           <h1 className="hero-reveal">
             Hi, I&apos;m <InteractiveName />
           </h1>
@@ -72,11 +82,9 @@ export default function HeroSection({ typedText }) {
           </div>
         </div>
 
-        {/* Right Side: Real Interactive 360-Degree 3D Cartoon Character */}
+        {/* Right Side: Interactive 3D Perspective Projects Carousel */}
         <div className="hero-visual">
-          <Suspense fallback={loadingPreview}>
-            <HeroCharacter3D />
-          </Suspense>
+          <HeroProjectsCarousel />
         </div>
       </div>
     </section>

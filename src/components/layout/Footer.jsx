@@ -1,7 +1,7 @@
 import React from 'react'
 import { ArrowUp } from 'lucide-react'
 import { NAV_ITEMS } from '../../data/navigation.js'
-import { OFFICIAL_SOCIAL_LINKS } from '../../data/socialLinks.js'
+import { SOCIAL_LINKS } from '../../data/socialLinks.js'
 
 export default function Footer() {
   return (
@@ -41,15 +41,16 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="footer-socials" aria-label="Official social media profiles">
-          {OFFICIAL_SOCIAL_LINKS.map((soc) => {
+        <div className="footer-socials" aria-label="Professional social and contact links">
+          {SOCIAL_LINKS.map((soc) => {
             const Icon = soc.icon
+            const isExternal = soc.href.startsWith('http')
             return (
               <a
                 key={soc.label}
                 href={soc.href}
-                target="_blank"
-                rel="noopener noreferrer"
+                target={isExternal ? '_blank' : undefined}
+                rel={isExternal ? 'noopener noreferrer' : undefined}
                 className="footer-social-icon"
                 title={`${soc.label} (${soc.value})`}
                 aria-label={`${soc.label}: ${soc.value}`}

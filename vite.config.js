@@ -24,14 +24,5 @@ export default defineConfig(({ mode }) => {
     optimizeDeps: {
       include: ['pdfjs-dist'],
     },
-    build: {
-      rollupOptions: {
-        output: {
-          manualChunks: {
-            'three-vendor': ['three', '@react-three/fiber', '@react-three/drei'],
-          },
-        },
-      },
-    },
   }
 })

@@ -2,22 +2,11 @@ import { Mail, MessageCircle } from 'lucide-react'
 import {
   GithubIcon,
   LinkedinIcon,
-  FacebookIcon,
-  InstagramIcon,
-  XTwitterIcon,
-  ThreadsIcon,
+  FiverrIcon,
   YoutubeIcon,
-  TiktokIcon,
-  SnapchatIcon,
 } from '../components/common/BrandIcons.jsx'
 
-export const OFFICIAL_SOCIAL_LINKS = [
-  {
-    label: 'LinkedIn',
-    value: 'luqmanwazir06',
-    href: 'https://www.linkedin.com/in/luqmanwazir06/',
-    icon: LinkedinIcon,
-  },
+export const SOCIAL_LINKS = [
   {
     label: 'GitHub',
     value: 'luqmanwazir6',
@@ -25,62 +14,16 @@ export const OFFICIAL_SOCIAL_LINKS = [
     icon: GithubIcon,
   },
   {
-    label: 'Facebook Profile',
+    label: 'LinkedIn',
     value: 'luqmanwazir06',
-    href: 'https://www.facebook.com/luqmanwazir06',
-    icon: FacebookIcon,
+    href: 'https://www.linkedin.com/in/luqmanwazir06',
+    icon: LinkedinIcon,
   },
   {
-    label: 'Facebook Page',
-    value: 'luqmanwazir6',
-    href: 'https://www.facebook.com/luqmanwazir6',
-    icon: FacebookIcon,
-  },
-  {
-    label: 'Instagram',
-    value: '@luqmanwazir06',
-    href: 'https://www.instagram.com/luqmanwazir06/',
-    icon: InstagramIcon,
-  },
-  {
-    label: 'X (Twitter)',
-    value: '@luqmanwazir06',
-    href: 'https://x.com/luqmanwazir06',
-    icon: XTwitterIcon,
-  },
-  {
-    label: 'Threads',
-    value: '@luqmanwazir06',
-    href: 'https://www.threads.net/@luqmanwazir06',
-    icon: ThreadsIcon,
-  },
-  {
-    label: 'YouTube',
-    value: '@luqmanwazir06',
-    href: 'https://www.youtube.com/@luqmanwazir06',
-    icon: YoutubeIcon,
-  },
-  {
-    label: 'TikTok',
-    value: '@luqmanwazir61',
-    href: 'https://www.tiktok.com/@luqmanwazir61',
-    icon: TiktokIcon,
-  },
-  {
-    label: 'Snapchat',
+    label: 'Fiverr',
     value: 'luqmanwazir06',
-    href: 'https://www.snapchat.com/add/luqmanwazir06',
-    icon: SnapchatIcon,
-  },
-]
-
-export const SOCIAL_LINKS = [
-  ...OFFICIAL_SOCIAL_LINKS,
-  {
-    label: 'WhatsApp',
-    value: '+92 345 0541641',
-    href: 'https://wa.me/923450541641',
-    icon: MessageCircle,
+    href: 'https://www.fiverr.com/luqmanwazir06',
+    icon: FiverrIcon,
   },
   {
     label: 'Email',
@@ -88,4 +31,18 @@ export const SOCIAL_LINKS = [
     href: 'mailto:luqmandevelper@gmail.com',
     icon: Mail,
   },
+  {
+    label: 'WhatsApp',
+    value: '+92 336 3100606',
+    href: 'https://wa.me/923363100606',
+    icon: MessageCircle,
+  },
+  {
+    label: 'YouTube',
+    value: '@luqmanwazir06',
+    href: 'https://www.youtube.com/@luqmanwazir06',
+    icon: YoutubeIcon,
+  },
 ]
+
+export const OFFICIAL_SOCIAL_LINKS = SOCIAL_LINKS

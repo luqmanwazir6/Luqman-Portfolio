@@ -132,7 +132,7 @@ export default function App() {
         delay: 0.1,
       })
 
-      gsap.from('.hero-char-stage', {
+      gsap.from('.hero-carousel-stage', {
         scale: 0.94,
         opacity: 0,
         y: 26,

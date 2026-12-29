@@ -7,9 +7,7 @@ import {
   ExpressIcon,
   MongoIcon,
   PostgresIcon,
-  TailwindIcon,
   ReduxIcon,
-  GitIcon,
   DockerIcon,
 } from '../components/common/BrandIcons.jsx'
 
@@ -65,8 +63,6 @@ export const TECH_GRID_ITEMS = [
   { name: 'Express', icon: ExpressIcon, glowColor: 'rgba(13, 71, 161, 0.28)' },
   { name: 'MongoDB', icon: MongoIcon, glowColor: 'rgba(33, 150, 243, 0.28)' },
   { name: 'PostgreSQL', icon: PostgresIcon, glowColor: 'rgba(13, 71, 161, 0.28)' },
-  { name: 'Tailwind CSS', icon: TailwindIcon, glowColor: 'rgba(33, 150, 243, 0.28)' },
   { name: 'Redux', icon: ReduxIcon, glowColor: 'rgba(144, 202, 249, 0.32)' },
-  { name: 'Git', icon: GitIcon, glowColor: 'rgba(33, 150, 243, 0.28)' },
   { name: 'Docker', icon: DockerIcon, glowColor: 'rgba(33, 150, 243, 0.28)' },
 ]
