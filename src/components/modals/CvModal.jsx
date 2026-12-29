@@ -113,7 +113,7 @@ export default function CvModal({ isOpen, onClose, copyToClipboard, onShowToast 
             <div>
               <h3 className="cv-modal-title">Muhammad Luqman — Curriculum Vitae</h3>
               <small className="cv-modal-subtitle">
-                Full Stack Web Developer{pageCount > 0 ? ` · ${pageCount} Pages` : ''}
+                Full Stack Web Developer{pageCount > 0 ? ` · ${pageCount} ${pageCount === 1 ? 'Page' : 'Pages'}` : ''}
               </small>
             </div>
           </div>
