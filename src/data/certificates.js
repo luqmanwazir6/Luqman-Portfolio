@@ -139,6 +139,19 @@ export const CERTS = [
       'Completed the 10-month Saylani IT Training Programme (Batch-20) in Modern Web Application Development covering JavaScript, React.js, Node.js, Express.js, MongoDB, and production deployment.',
   },
   {
+    id: 'microsoft-azure-az104',
+    title: 'Microsoft Azure Administrator (AZ-104) Certification Preparation',
+    issuer: 'Microsoft Student Ambassadors · Presented by Syed Moiz',
+    completed: 'December 5, 2026',
+    duration: 'December 5, 2026',
+    year: '2026',
+    category: 'tech',
+    categoryLabel: 'Cloud & Azure',
+    image: 'microsoft-azure-az104.jpg',
+    description:
+      'Completed the Microsoft Student Ambassadors training on Microsoft Azure Administrator (AZ-104) Certification Preparation, presented by Syed Moiz (Microsoft Student Ambassador).',
+  },
+  {
     id: 'cert-1',
     title: 'Graphic Designing — Professional Training',
     issuer: 'KPITB (Merged Area Digital Connect Program)',
