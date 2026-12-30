@@ -48,6 +48,15 @@ export const JOURNEY = [
   },
   {
     type: 'education',
+    typeLabel: 'Specialization',
+    period: 'December 12, 2026',
+    role: 'Google AI Essentials (5 Courses)',
+    org: 'Google & Coursera',
+    desc: 'Completed the 5-course Google AI Essentials Specialization covering AI fundamentals, productivity tools, prompting, responsible AI use, and staying ahead of emerging AI.',
+    icon: Award,
+  },
+  {
+    type: 'education',
     typeLabel: 'Training',
     period: 'Completed 15 October 2026',
     role: 'Web Development Training (Modern Web App Dev · Batch-20)',

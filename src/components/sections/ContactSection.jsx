@@ -103,13 +103,11 @@ export default function ContactSection({
     <section className="fade-section" id="contact">
       <div className="wrap">
         <div className="section-head fade-item">
-          <span className="section-eyebrow">Get In Touch</span>
           <h2 className="section-title">
-            Let&apos;s Connect &amp; <span className="gradient-text">Discuss</span>
+            CONTACT <span className="gradient-text">ME</span>
           </h2>
           <p className="section-desc">
-            Have a question, want more details about my work, or looking to discuss an opportunity?
-            Feel free to reach out directly.
+            Have a question or want to discuss a project or opportunity? Reach out directly.
           </p>
         </div>
 

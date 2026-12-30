@@ -4,7 +4,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import './index.css'
 
 import { SITE_CONFIG, WEB3FORMS_KEY, WHATSAPP } from './config/config.js'
-import { WORDS } from './data/marquee.js'
 
 import AmbientBackground from './components/common/AmbientBackground.jsx'
 import Toast from './components/common/Toast.jsx'
@@ -13,12 +12,11 @@ import MobileBottomNav from './components/layout/MobileBottomNav.jsx'
 import Footer from './components/layout/Footer.jsx'
 
 import HeroSection from './components/sections/HeroSection.jsx'
-import MarqueeSection from './components/sections/MarqueeSection.jsx'
-import MernSection from './components/sections/MernSection.jsx'
 import ProjectsSection from './components/sections/ProjectsSection.jsx'
 import ServicesSection from './components/sections/ServicesSection.jsx'
-import CertificatesSection from './components/sections/CertificatesSection.jsx'
 import ExperienceSection from './components/sections/ExperienceSection.jsx'
+import CertificatesSection from './components/sections/CertificatesSection.jsx'
+import MernSection from './components/sections/MernSection.jsx'
 import ContactSection from './components/sections/ContactSection.jsx'
 
 const CertificateModal = lazy(() => import('./components/modals/CertificateModal.jsx'))
@@ -52,7 +50,6 @@ export default function App() {
   const [toastMessage, setToastMessage] = useState('')
 
   const toastTimeoutRef = useRef(null)
-  const [typedText, setTypedText] = useState(WORDS[0])
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
@@ -80,7 +77,7 @@ export default function App() {
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [])
 
-  // Zero-re-render pointer spotlight effect for Linear/Vercel-style cards
+  // Zero-re-render pointer spotlight effect for cards
   useEffect(() => {
     if (window.matchMedia('(hover: none), (prefers-reduced-motion: reduce)').matches) {
       return undefined
@@ -160,50 +157,13 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setTypedText(WORDS[0])
-      return undefined
-    }
-
-    let wordIndex = 0
-    let charIndex = 0
-    let isDeleting = false
-    let timer
-
-    const tick = () => {
-      const currentWord = WORDS[wordIndex]
-      if (!isDeleting) {
-        charIndex += 1
-        setTypedText(currentWord.slice(0, charIndex))
-        if (charIndex === currentWord.length) {
-          isDeleting = true
-          timer = setTimeout(tick, 1800)
-          return
-        }
-      } else {
-        charIndex -= 1
-        setTypedText(currentWord.slice(0, charIndex))
-        if (charIndex === 0) {
-          isDeleting = false
-          wordIndex = (wordIndex + 1) % WORDS.length
-        }
-      }
-      timer = setTimeout(tick, isDeleting ? 40 : 80)
-    }
-
-    timer = setTimeout(tick, 1100)
-    return () => clearTimeout(timer)
-  }, [])
-
-  useEffect(() => {
     const mm = gsap.matchMedia()
 
     mm.add('(prefers-reduced-motion: no-preference)', () => {
-      // Subtle non-blocking hero entrance (keeps text legible immediately for LCP)
       gsap.from('.hero-reveal', {
-        y: 18,
+        y: 16,
         opacity: 0.01,
-        duration: 0.6,
+        duration: 0.55,
         stagger: 0.055,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
@@ -212,8 +172,8 @@ export default function App() {
       gsap.from('.hero-carousel-stage', {
         scale: 0.96,
         opacity: 0.01,
-        y: 20,
-        duration: 0.72,
+        y: 18,
+        duration: 0.68,
         ease: 'power3.out',
         delay: 0.1,
         clearProps: 'transform,opacity',
@@ -229,25 +189,6 @@ export default function App() {
         },
       })
 
-      const marqueeTween = gsap.to('.marquee-track', {
-        xPercent: -50,
-        duration: 32,
-        ease: 'none',
-        repeat: -1,
-      })
-
-      let speedResetTimer = 0
-      ScrollTrigger.create({
-        onUpdate: (self) => {
-          const velocity = Math.min(Math.abs(self.getVelocity()) / 420, 2.2)
-          marqueeTween.timeScale(1 + velocity)
-          window.clearTimeout(speedResetTimer)
-          speedResetTimer = window.setTimeout(() => {
-            gsap.to(marqueeTween, { timeScale: 1, duration: 0.65, overwrite: 'auto' })
-          }, 90)
-        },
-      })
-
       const fadeItems = gsap.utils.toArray('.fade-item')
       const revealed = new WeakSet()
       const revealEl = (el) => {
@@ -256,14 +197,14 @@ export default function App() {
         gsap.to(el, {
           opacity: 1,
           y: 0,
-          duration: 0.36,
+          duration: 0.34,
           ease: 'power2.out',
           overwrite: 'auto',
           clearProps: 'transform',
         })
       }
 
-      gsap.set(fadeItems, { opacity: 0, y: 16 })
+      gsap.set(fadeItems, { opacity: 0, y: 14 })
 
       const checkVisibleFadeItems = () => {
         const thresholdY = window.innerHeight * 0.96
@@ -292,8 +233,8 @@ export default function App() {
         ScrollTrigger.refresh()
       }, 250)
 
-      document.querySelectorAll('.timeline').forEach((timelineEl) => {
-        const bar = timelineEl.querySelector('.timeline-progress-bar')
+      document.querySelectorAll('.career-timeline').forEach((timelineEl) => {
+        const bar = timelineEl.querySelector('.career-timeline-progress')
         if (bar) {
           gsap.to(bar, {
             scaleY: 1,
@@ -312,11 +253,10 @@ export default function App() {
         io.disconnect()
         window.removeEventListener('scroll', checkVisibleFadeItems)
         window.clearTimeout(refreshTimer)
-        window.clearTimeout(speedResetTimer)
       }
     })
 
-    const sectionIds = ['home', 'stack', 'work', 'certificates', 'experience', 'contact']
+    const sectionIds = ['home', 'work', 'services', 'experience', 'certificates', 'stack', 'contact']
     sectionIds.forEach((id) => {
       const el = document.getElementById(id)
       if (el) {
@@ -402,19 +342,18 @@ export default function App() {
 
       <main id="main-content">
         <HeroSection
-          typedText={typedText}
           onOpenCvModal={() => setCvModalOpen(true)}
           onSelectProject={handleSelectProject}
         />
-        <MarqueeSection />
-
-        <MernSection />
 
         <ProjectsSection
           onShowToast={showToast}
           onSelectProject={handleSelectProject}
         />
+
         <ServicesSection />
+
+        <ExperienceSection />
 
         <CertificatesSection
           certCategory={certCategory}
@@ -422,7 +361,7 @@ export default function App() {
           onSelectCert={handleSelectCert}
         />
 
-        <ExperienceSection />
+        <MernSection />
 
         <ContactSection
           handleEmailSubmit={handleEmailSubmit}

@@ -186,3 +186,100 @@ export const CERTS = [
       'Selected as Youth Peace Ambassador representing youth advocacy, team collaboration, and community peacebuilding initiatives.',
   },
 ]
+
+// Google AI Essentials Specialization (5-Course Specialization)
+export const FEATURED_AI_ESSENTIALS = {
+  id: 'google-ai-essentials',
+  width: 1024,
+  height: 791,
+  title: 'Google AI Essentials',
+  issuer: 'Google & Coursera',
+  completed: 'December 12, 2026',
+  year: '2026',
+  courseCount: 5,
+  verifyUrl: 'https://coursera.org/verify/specialization/E3HWLANJ16Q8',
+  image: 'google-ai-essentials.jpg',
+  category: 'ai',
+  categoryLabel: 'Google & Coursera · 5 Courses',
+  description:
+    'Completed the 5-course Google AI Essentials Specialization covering foundational AI concepts, productivity workflows, effective prompting, responsible AI use, and staying ahead of emerging AI developments.',
+}
+
+// All 5 Individual Google AI Essentials Course Certificates
+export const GOOGLE_AI_ESSENTIALS_COURSES = [
+  {
+    id: 'ai-essentials-1',
+    number: '01',
+    width: 1024,
+    height: 791,
+    title: 'Introduction to AI',
+    issuer: 'Google & Coursera',
+    completed: 'December 12, 2026',
+    year: '2026',
+    categoryLabel: 'Course 01 · AI Essentials',
+    verifyUrl: 'https://coursera.org/verify/47BRXVH99PIM',
+    image: 'google-ai-essentials-1-intro.jpg',
+    description:
+      'Foundational introduction to artificial intelligence capabilities, limitations, and everyday practical applications.',
+  },
+  {
+    id: 'ai-essentials-2',
+    number: '02',
+    width: 1024,
+    height: 791,
+    title: 'Maximize Productivity With AI Tools',
+    issuer: 'Google & Coursera',
+    completed: 'December 12, 2026',
+    year: '2026',
+    categoryLabel: 'Course 02 · AI Essentials',
+    verifyUrl: 'https://coursera.org/verify/SPQ5PUX6RLBF',
+    image: 'google-ai-essentials-2-productivity.jpg',
+    description:
+      'Streamlining planning, workflows, and daily problem-solving with practical generative AI tools.',
+  },
+  {
+    id: 'ai-essentials-3',
+    number: '03',
+    width: 1024,
+    height: 791,
+    title: 'Discover the Art of Prompting',
+    issuer: 'Google & Coursera',
+    completed: 'December 12, 2026',
+    year: '2026',
+    categoryLabel: 'Course 03 · AI Essentials',
+    verifyUrl: 'https://coursera.org/verify/SHUKG9NEWWNW',
+    image: 'google-ai-essentials-3-prompting.jpg',
+    description:
+      'Crafting clear, structured prompts using context, iteration, and evaluation techniques for reliable AI outputs.',
+  },
+  {
+    id: 'ai-essentials-4',
+    number: '04',
+    width: 1024,
+    height: 791,
+    title: 'Use AI Responsibly',
+    issuer: 'Google & Coursera',
+    completed: 'December 12, 2026',
+    year: '2026',
+    categoryLabel: 'Course 04 · AI Essentials',
+    verifyUrl: 'https://coursera.org/verify/B9KYX52EVC1D',
+    image: 'google-ai-essentials-4-responsibly.jpg',
+    description:
+      'Identifying bias, privacy concerns, and human-in-the-loop review practices for safe and ethical AI adoption.',
+  },
+  {
+    id: 'ai-essentials-5',
+    number: '05',
+    width: 1024,
+    height: 791,
+    title: 'Stay Ahead of the AI Curve',
+    issuer: 'Google & Coursera',
+    completed: 'December 12, 2026',
+    year: '2026',
+    categoryLabel: 'Course 05 · AI Essentials',
+    verifyUrl: 'https://coursera.org/verify/ZT88FWENPMZR',
+    image: 'google-ai-essentials-5-curve.jpg',
+    description:
+      'Strategies for evaluating emerging AI tools and continuously adapting engineering workflows as AI evolves.',
+  },
+]

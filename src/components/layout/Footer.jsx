@@ -5,6 +5,10 @@ import { SOCIAL_LINKS } from '../../data/socialLinks.js'
 import { SITE_CONFIG } from '../../config/config.js'
 import { getCvPdfUrl } from '../../utils/cv.js'
 
+function formatFooterLabel(label) {
+  return label.charAt(0).toUpperCase() + label.slice(1).toLowerCase()
+}
+
 export default function Footer({ onOpenCvModal }) {
   const cvUrl = getCvPdfUrl()
 
@@ -43,7 +47,7 @@ export default function Footer({ onOpenCvModal }) {
               </li>
               {NAV_ITEMS.map((item) => (
                 <li key={item.id}>
-                  <a href={`#${item.id}`}>{item.label}</a>
+                  <a href={`#${item.id}`}>{formatFooterLabel(item.label)}</a>
                 </li>
               ))}
             </ul>

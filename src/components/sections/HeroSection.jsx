@@ -1,45 +1,48 @@
 import React from 'react'
-import {
-  ArrowUpRight,
-  FileText,
-  ExternalLink,
-  CheckCircle2,
-  Layers,
-  Award,
-  Briefcase,
-} from 'lucide-react'
-
-import { GoogleGMark, GithubIcon, LinkedinIcon } from '../common/BrandIcons.jsx'
+import { ArrowUpRight } from 'lucide-react'
+import { GoogleGMark } from '../common/BrandIcons.jsx'
 import HeroProjectsCarousel from './HeroProjectsCarousel.jsx'
-import InteractiveName from './InteractiveName.jsx'
-import { getCvPdfUrl } from '../../utils/cv.js'
-import { PROJECTS } from '../../data/projects.js'
-import { GOOGLE_AI_COURSES, CERTS } from '../../data/certificates.js'
 
-const LIVE_PROJECTS_COUNT = PROJECTS.filter((p) => Boolean(p.demo)).length
-const TOTAL_CREDENTIALS = CERTS.length + GOOGLE_AI_COURSES.length + 1
-
-export default function HeroSection({ typedText, onOpenCvModal, onSelectProject }) {
-  const cvUrl = getCvPdfUrl()
-
+export default function HeroSection({ onOpenCvModal, onSelectProject }) {
   return (
-    <section className="hero" id="home">
-      <div className="wrap hero-grid">
-        <div className="hero-content">
-          <div className="hero-reveal hero-top-badges">
-            <span className="hero-availability-pill">
-              <span className="status-pulse-dot" aria-hidden="true" />
-              <span>Open to Remote · Full Stack</span>
-            </span>
+    <section className="hero hero-minimal" id="home">
+      <div className="wrap hero-grid hero-grid-minimal">
+        <div className="hero-content hero-content-minimal">
+          <p className="hero-reveal hero-eyebrow">HELLO, I&apos;M</p>
+
+          <h1 className="hero-reveal hero-display-name">
+            <span className="hero-name-first">Muhammad</span>{' '}
+            <span className="gradient-text">Luqman</span>
+          </h1>
+
+          <h2 className="hero-reveal hero-role-subtitle">FULL STACK DEVELOPER</h2>
+
+          <div className="hero-reveal hero-accent-rule" aria-hidden="true" />
+
+          <p className="hero-reveal hero-bio hero-bio-minimal">
+            Building scalable web applications and offline desktop software with React.js,
+            Next.js, Node.js &amp; MongoDB. Passionate about clean code, responsive interfaces,
+            and delivering production-ready solutions.
+          </p>
+
+          <div className="hero-reveal hero-cta-group hero-cta-minimal">
+            <button
+              type="button"
+              onClick={onOpenCvModal}
+              className="btn btn-primary btn-pill-lg"
+              title="Preview and Download Muhammad Luqman's CV"
+            >
+              View Resume
+            </button>
           </div>
 
-          <div className="hero-reveal hero-ai-credential">
+          <div className="hero-reveal hero-ai-credential hero-ai-credential-bottom">
             <span className="hero-ai-badge-icon" aria-hidden="true">
               <GoogleGMark size={16} />
             </span>
             <div className="hero-ai-badge-text">
-              <span className="hero-ai-badge-title">Google AI Professional Certified</span>
-              <span className="hero-ai-badge-sub">8-Course Credential · Coursera Verified</span>
+              <span className="hero-ai-badge-title">Google AI Certified (Professional &amp; Essentials)</span>
+              <span className="hero-ai-badge-sub">13-Course Credentials · Coursera Verified</span>
             </div>
             <a
               href="#certificates"
@@ -49,104 +52,6 @@ export default function HeroSection({ typedText, onOpenCvModal, onSelectProject 
               <span>Verify</span>
               <ArrowUpRight size={13} />
             </a>
-          </div>
-
-          <h1 className="hero-reveal">
-            Hi, I&apos;m <InteractiveName />
-          </h1>
-
-          <div className="hero-reveal hero-typing-box" aria-live="polite">
-            <span className="typing-prompt" aria-hidden="true">&gt;</span>
-            <span className="typing-text">{typedText}</span>
-            <span className="typing-cursor" aria-hidden="true" />
-          </div>
-
-          <p className="hero-reveal hero-bio">
-            I turn real-world problems into <strong>fast, reliable software</strong> — from sharp
-            React &amp; Next.js interfaces and Node.js APIs to offline-first desktop apps built for
-            everyday use.
-          </p>
-
-          <div className="hero-reveal hero-cta-group">
-            <a href="#work" className="btn btn-primary">
-              <span>Explore Projects</span>
-              <ArrowUpRight size={18} />
-            </a>
-            <button
-              type="button"
-              onClick={onOpenCvModal}
-              className="btn btn-secondary"
-              title="Preview and Download Muhammad Luqman's CV"
-            >
-              <FileText size={17} />
-              <span>Preview CV</span>
-            </button>
-            <a
-              href={cvUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-ghost-icon"
-              title="Open CV PDF in a new tab"
-              aria-label="Open CV PDF in a new tab"
-            >
-              <ExternalLink size={16} />
-              <span className="hero-open-cv-mobile-label">Open CV PDF</span>
-            </a>
-          </div>
-
-          <div className="hero-reveal hero-metrics" aria-label="Verified portfolio overview">
-            <div className="hero-metric-item">
-              <Layers size={15} className="hero-metric-icon" aria-hidden="true" />
-              <span className="hero-metric-val">{PROJECTS.length}</span>
-              <span className="hero-metric-label">Featured Projects</span>
-            </div>
-            <span className="hero-metric-divider" aria-hidden="true" />
-            <div className="hero-metric-item">
-              <Briefcase size={15} className="hero-metric-icon" aria-hidden="true" />
-              <span className="hero-metric-val">{LIVE_PROJECTS_COUNT}</span>
-              <span className="hero-metric-label">Live Web Apps</span>
-            </div>
-            <span className="hero-metric-divider" aria-hidden="true" />
-            <div className="hero-metric-item">
-              <Award size={15} className="hero-metric-icon" aria-hidden="true" />
-              <span className="hero-metric-val">{TOTAL_CREDENTIALS}</span>
-              <span className="hero-metric-label">Verified Certs</span>
-            </div>
-          </div>
-
-          <div className="hero-reveal hero-tags">
-            <span>
-              <CheckCircle2 size={14} className="hero-tag-icon" aria-hidden="true" />
-              BS Computer Science
-            </span>
-            <span>
-              <CheckCircle2 size={14} className="hero-tag-icon" aria-hidden="true" />
-              Trainer at Saylani (SMIT)
-            </span>
-            <span>
-              <CheckCircle2 size={14} className="hero-tag-icon" aria-hidden="true" />
-              Prozila Studio Alumni
-            </span>
-            <div className="hero-quick-socials" aria-label="Quick developer profile links">
-              <a
-                href="https://github.com/luqmanwazir6"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub profile"
-                title="GitHub (@luqmanwazir6)"
-              >
-                <GithubIcon size={16} />
-              </a>
-              <a
-                href="https://www.linkedin.com/in/luqmanwazir06"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn profile"
-                title="LinkedIn (@luqmanwazir06)"
-              >
-                <LinkedinIcon size={16} />
-              </a>
-            </div>
           </div>
         </div>
 

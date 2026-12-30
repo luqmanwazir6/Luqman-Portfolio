@@ -5,8 +5,8 @@ import { PROJECTS } from '../../data/projects.js'
 import { SITE_CONFIG } from '../../config/config.js'
 
 const PROJECT_FILTERS = [
-  { id: 'all', label: 'All Projects' },
-  { id: 'web', label: 'Full Stack Web' },
+  { id: 'all', label: 'All' },
+  { id: 'web', label: 'Full Stack' },
   { id: 'live', label: 'Live Demos' },
   { id: 'desktop', label: 'Desktop & POS' },
 ]
@@ -27,20 +27,12 @@ export default function ProjectsSection({ onShowToast, onSelectProject }) {
   }
 
   return (
-    <section className="fade-section" id="work">
+    <section className="fade-section section-minimal" id="work">
       <div className="wrap">
-        <div className="section-head section-head-split fade-item">
-          <div>
-            <span className="section-eyebrow">Selected Work</span>
-            <h2 className="section-title">
-              Featured <span className="gradient-text">Software Projects</span>
-            </h2>
-            <p className="section-desc">
-              Production web applications and offline-first desktop software built from architecture
-              to deployment to solve real community and business workflows.
-            </p>
-          </div>
-
+        <div className="section-head fade-item">
+          <h2 className="section-title">
+            Selected <span className="gradient-text">Projects</span>
+          </h2>
           <div className="filter-tabs projects-filter-tabs" role="tablist" aria-label="Filter projects">
             {PROJECT_FILTERS.map((f) => (
               <button
@@ -58,7 +50,7 @@ export default function ProjectsSection({ onShowToast, onSelectProject }) {
           </div>
         </div>
 
-        <div className="projects-grid fade-item">
+        <div className="projects-grid projects-grid-2col fade-item">
           {filteredProjects.map((proj, idx) => (
             <article className="card spotlight-card project-card-clean" key={proj.id || proj.title}>
               <div
@@ -124,8 +116,8 @@ export default function ProjectsSection({ onShowToast, onSelectProject }) {
                       rel="noopener noreferrer"
                       className="btn btn-primary btn-sm"
                     >
-                      <ExternalLink size={14} />
                       <span>Live Demo</span>
+                      <ExternalLink size={14} />
                     </a>
                   ) : (
                     <a
@@ -167,9 +159,9 @@ export default function ProjectsSection({ onShowToast, onSelectProject }) {
             href={SITE_CONFIG.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-secondary"
+            className="btn btn-secondary btn-pill-lg"
           >
-            <GithubIcon size={18} />
+            <GithubIcon size={17} />
             <span>Explore Repositories on GitHub</span>
             <ArrowUpRight size={16} />
           </a>
