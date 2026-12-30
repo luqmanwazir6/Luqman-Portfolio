@@ -12,6 +12,14 @@
       <image:caption>Official portfolio preview of Muhammad Luqman (Luqman Khan / Luqman Wazir), React.js, Next.js, and Node.js Developer.</image:caption>
     </image:image>
     <image:image>
+      <image:loc>https://luqman-khan.vercel.app/images/projects/scholar-motive.jpg</image:loc>
+      <image:title>Scholar Motive — Scholarship Application Platform by Muhammad Luqman</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://luqman-khan.vercel.app/images/projects/milbaant.jpg</image:loc>
+      <image:title>Milbaant — Food Donation &amp; Community Welfare Platform by Muhammad Luqman</image:title>
+    </image:image>
+    <image:image>
       <image:loc>https://luqman-khan.vercel.app/images/projects/health-finder.jpg</image:loc>
       <image:title>D.I. Khan Health Finder by Muhammad Luqman</image:title>
     </image:image>

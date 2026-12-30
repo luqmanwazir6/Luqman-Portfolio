@@ -97,7 +97,9 @@ export default function ProjectsSection({ onShowToast, onSelectProject }) {
               <div className="project-info-clean">
                 <div className="project-meta-row">
                   {proj.badge && <span className="project-category-pill">{proj.badge}</span>}
-                  {proj.platform && <span className="project-platform-tag mono">{proj.platform}</span>}
+                  {(proj.period || proj.platform) && (
+                    <span className="project-platform-tag mono">{proj.period || proj.platform}</span>
+                  )}
                 </div>
 
                 <h3 className="project-clean-title">{proj.title}</h3>

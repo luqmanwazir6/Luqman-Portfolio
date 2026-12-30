@@ -4,6 +4,8 @@ import {
   Car,
   ChevronLeft,
   ChevronRight,
+  GraduationCap,
+  HandHeart,
   HeartPulse,
   LayoutGrid,
   QrCode,
@@ -20,6 +22,8 @@ import {
 import { PROJECTS } from '../../data/projects.js'
 
 const PROJECT_ICONS = {
+  scholarship: GraduationCap,
+  welfare: HandHeart,
   health: HeartPulse,
   services: Wrench,
   link: QrCode,

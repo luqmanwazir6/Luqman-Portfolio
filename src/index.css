@@ -3835,6 +3835,64 @@ footer.main-footer {
   right: auto;
 }
 
+.project-gallery-counter {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: rgba(6, 18, 36, 0.78);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  backdrop-filter: blur(6px);
+}
+
+.project-gallery-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: var(--bg-surface-elevated);
+  border-bottom: 1px solid var(--border-subtle);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.project-gallery-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.project-gallery-pill {
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  transition: all 0.18s ease;
+  flex-shrink: 0;
+}
+
+.project-gallery-pill:hover {
+  border-color: var(--blue-secondary);
+  color: var(--blue-primary);
+}
+
+[data-theme="dark"] .project-gallery-pill:hover {
+  color: var(--blue-accent);
+}
+
+.project-gallery-pill.active {
+  background: var(--gradient-brand);
+  border-color: transparent;
+  color: #FFFFFF;
+  box-shadow: 0 3px 10px rgba(13, 71, 161, 0.25);
+}
+
 .project-modal-subtitle {
   font-family: var(--font-mono);
   font-size: 12.5px;

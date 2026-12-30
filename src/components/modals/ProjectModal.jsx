@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import {
   X,
   ExternalLink,
@@ -19,6 +19,11 @@ export default function ProjectModal({
   onInquire,
 }) {
   const closeBtnRef = useRef(null)
+  const [activeShot, setActiveShot] = useState(0)
+
+  useEffect(() => {
+    setActiveShot(0)
+  }, [project?.id])
 
   useEffect(() => {
     if (!project) return undefined
@@ -44,6 +49,11 @@ export default function ProjectModal({
   }, [project, projectList, projectIndex, onNavigate])
 
   if (!project) return null
+
+  const gallery = Array.isArray(project.gallery) && project.gallery.length > 0
+    ? project.gallery
+    : [{ src: project.image, label: 'Overview' }]
+  const currentShot = gallery[Math.min(activeShot, gallery.length - 1)]
 
   const hasList = Array.isArray(projectList) && projectList.length > 1
   const hasPrev = hasList && projectIndex > 0
@@ -71,8 +81,8 @@ export default function ProjectModal({
 
         <div className="modal-img-wrap project-modal-img-wrap">
           <img
-            src={`${import.meta.env.BASE_URL}images/projects/${project.image}`}
-            alt={`${project.title} — ${project.subtitle} preview`}
+            src={`${import.meta.env.BASE_URL}images/projects/${currentShot.src}`}
+            alt={`${project.title} — ${currentShot.label}`}
             width={1200}
             height={670}
             decoding="async"
@@ -83,12 +93,34 @@ export default function ProjectModal({
               <span>{project.status || 'Live'}</span>
             </span>
           )}
+          {gallery.length > 1 && (
+            <span className="project-gallery-counter mono" aria-hidden="true">
+              {String(activeShot + 1).padStart(2, '0')} / {String(gallery.length).padStart(2, '0')}
+            </span>
+          )}
         </div>
+
+        {gallery.length > 1 && (
+          <div className="project-gallery-bar" role="tablist" aria-label="Project screenshots">
+            {gallery.map((shot, idx) => (
+              <button
+                key={shot.src}
+                type="button"
+                role="tab"
+                aria-selected={idx === activeShot}
+                className={`project-gallery-pill ${idx === activeShot ? 'active' : ''}`}
+                onClick={() => setActiveShot(idx)}
+              >
+                {shot.label}
+              </button>
+            ))}
+          </div>
+        )}
 
         <div className="modal-body">
           <div className="cert-meta" style={{ marginBottom: '10px' }}>
             <span>{project.badge}</span>
-            <span>{project.platform || project.status}</span>
+            <span>{project.period ? `${project.period} · ${project.platform}` : (project.platform || project.status)}</span>
           </div>
 
           <h3>{project.title}</h3>
