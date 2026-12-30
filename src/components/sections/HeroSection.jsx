@@ -4,23 +4,38 @@ import {
   FileText,
   ExternalLink,
   CheckCircle2,
+  Layers,
+  Award,
+  Briefcase,
 } from 'lucide-react'
 
-import { GoogleGMark } from '../common/BrandIcons.jsx'
+import { GoogleGMark, GithubIcon, LinkedinIcon } from '../common/BrandIcons.jsx'
 import HeroProjectsCarousel from './HeroProjectsCarousel.jsx'
 import InteractiveName from './InteractiveName.jsx'
 import { getCvPdfUrl } from '../../utils/cv.js'
+import { PROJECTS } from '../../data/projects.js'
+import { GOOGLE_AI_COURSES, CERTS } from '../../data/certificates.js'
 
-export default function HeroSection({ typedText }) {
+const LIVE_PROJECTS_COUNT = PROJECTS.filter((p) => Boolean(p.demo)).length
+const TOTAL_CREDENTIALS = CERTS.length + GOOGLE_AI_COURSES.length + 1
+
+export default function HeroSection({ typedText, onOpenCvModal, onSelectProject }) {
   const cvUrl = getCvPdfUrl()
 
   return (
     <section className="hero" id="home">
       <div className="wrap hero-grid">
         <div className="hero-content">
+          <div className="hero-reveal hero-top-badges">
+            <span className="hero-availability-pill">
+              <span className="status-pulse-dot" aria-hidden="true" />
+              <span>Open to Remote · Full Stack</span>
+            </span>
+          </div>
+
           <div className="hero-reveal hero-ai-credential">
             <span className="hero-ai-badge-icon" aria-hidden="true">
-              <GoogleGMark size={17} />
+              <GoogleGMark size={16} />
             </span>
             <div className="hero-ai-badge-text">
               <span className="hero-ai-badge-title">Google AI Professional Certified</span>
@@ -31,7 +46,7 @@ export default function HeroSection({ typedText }) {
               className="hero-ai-badge-link"
               aria-label="View Google AI Professional Certificate"
             >
-              <span>View Certificate</span>
+              <span>Verify</span>
               <ArrowUpRight size={13} />
             </a>
           </div>
@@ -41,7 +56,8 @@ export default function HeroSection({ typedText }) {
           </h1>
 
           <div className="hero-reveal hero-typing-box" aria-live="polite">
-            <span className="typing-text">&gt; {typedText}</span>
+            <span className="typing-prompt" aria-hidden="true">&gt;</span>
+            <span className="typing-text">{typedText}</span>
             <span className="typing-cursor" aria-hidden="true" />
           </div>
 
@@ -56,35 +72,87 @@ export default function HeroSection({ typedText }) {
               <span>Explore Projects</span>
               <ArrowUpRight size={18} />
             </a>
+            <button
+              type="button"
+              onClick={onOpenCvModal}
+              className="btn btn-secondary"
+              title="Preview and Download Muhammad Luqman's CV"
+            >
+              <FileText size={17} />
+              <span>Preview CV</span>
+            </button>
             <a
               href={cvUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-secondary"
-              title="Open Muhammad Luqman's CV"
+              className="btn btn-ghost-icon"
+              title="Open CV PDF in a new tab"
+              aria-label="Open CV PDF in a new tab"
             >
-              <FileText size={17} />
-              <span>Open CV</span>
-              <ExternalLink size={14} />
+              <ExternalLink size={16} />
+              <span className="hero-open-cv-mobile-label">Open CV PDF</span>
             </a>
+          </div>
+
+          <div className="hero-reveal hero-metrics" aria-label="Verified portfolio overview">
+            <div className="hero-metric-item">
+              <Layers size={15} className="hero-metric-icon" aria-hidden="true" />
+              <span className="hero-metric-val">{PROJECTS.length}</span>
+              <span className="hero-metric-label">Featured Projects</span>
+            </div>
+            <span className="hero-metric-divider" aria-hidden="true" />
+            <div className="hero-metric-item">
+              <Briefcase size={15} className="hero-metric-icon" aria-hidden="true" />
+              <span className="hero-metric-val">{LIVE_PROJECTS_COUNT}</span>
+              <span className="hero-metric-label">Live Web Apps</span>
+            </div>
+            <span className="hero-metric-divider" aria-hidden="true" />
+            <div className="hero-metric-item">
+              <Award size={15} className="hero-metric-icon" aria-hidden="true" />
+              <span className="hero-metric-val">{TOTAL_CREDENTIALS}</span>
+              <span className="hero-metric-label">Verified Certs</span>
+            </div>
           </div>
 
           <div className="hero-reveal hero-tags">
             <span>
-              <CheckCircle2 size={15} color="var(--blue-secondary)" /> BS Computer Science (Undergraduate)
+              <CheckCircle2 size={14} className="hero-tag-icon" aria-hidden="true" />
+              BS Computer Science
             </span>
             <span>
-              <CheckCircle2 size={15} color="var(--blue-secondary)" /> Web Dev Trainer at Saylani
+              <CheckCircle2 size={14} className="hero-tag-icon" aria-hidden="true" />
+              Trainer at Saylani (SMIT)
             </span>
             <span>
-              <CheckCircle2 size={15} color="var(--blue-secondary)" /> 1+ Yr Design at Prozila
+              <CheckCircle2 size={14} className="hero-tag-icon" aria-hidden="true" />
+              Prozila Studio Alumni
             </span>
+            <div className="hero-quick-socials" aria-label="Quick developer profile links">
+              <a
+                href="https://github.com/luqmanwazir6"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub profile"
+                title="GitHub (@luqmanwazir6)"
+              >
+                <GithubIcon size={16} />
+              </a>
+              <a
+                href="https://www.linkedin.com/in/luqmanwazir06"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn profile"
+                title="LinkedIn (@luqmanwazir06)"
+              >
+                <LinkedinIcon size={16} />
+              </a>
+            </div>
           </div>
         </div>
 
         {/* Right Side: Interactive 3D Perspective Projects Carousel */}
         <div className="hero-visual">
-          <HeroProjectsCarousel />
+          <HeroProjectsCarousel onSelectProject={onSelectProject} />
         </div>
       </div>
     </section>

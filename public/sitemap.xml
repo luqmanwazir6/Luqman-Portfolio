@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://luqman-khan.vercel.app/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -16,12 +16,20 @@
       <image:title>D.I. Khan Health Finder by Muhammad Luqman</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://luqman-khan.vercel.app/images/projects/saylani-portal.jpg</image:loc>
+      <image:loc>https://luqman-khan.vercel.app/images/projects/service-finder.jpg</image:loc>
+      <image:title>D.I. Khan Service Finder by Muhammad Luqman</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://luqman-khan.vercel.app/images/projects/d-linkify.jpg</image:loc>
       <image:title>D-Linkify Digital Card Platform by Muhammad Luqman</image:title>
     </image:image>
     <image:image>
+      <image:loc>https://luqman-khan.vercel.app/images/projects/cabbi-world.jpg</image:loc>
+      <image:title>Cabbi World Super App by Muhammad Luqman</image:title>
+    </image:image>
+    <image:image>
       <image:loc>https://luqman-khan.vercel.app/images/projects/clinic-system.jpg</image:loc>
-      <image:title>Clinic Management System &amp; Service Finder by Muhammad Luqman</image:title>
+      <image:title>Clinic Management System by Muhammad Luqman</image:title>
     </image:image>
     <image:image>
       <image:loc>https://luqman-khan.vercel.app/images/projects/restaurant-pos.jpg</image:loc>
@@ -38,7 +46,7 @@
   </url>
   <url>
     <loc>https://luqman-khan.vercel.app/cv.pdf</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

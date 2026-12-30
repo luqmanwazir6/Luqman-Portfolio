@@ -46,7 +46,7 @@ function getSlidePosition(index, activeIndex, total) {
   return 'hidden-right'
 }
 
-export default function HeroProjectsCarousel() {
+export default function HeroProjectsCarousel({ onSelectProject }) {
   const [activeIndex, setActiveIndex] = useState(0)
   const pointerStartX = useRef(null)
   const pointerMoved = useRef(false)
@@ -119,7 +119,6 @@ export default function HeroProjectsCarousel() {
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerCancel}
       >
-        {/* Glowing concentric orbital rings underneath the active card */}
         <div className="hero-carousel-rings" aria-hidden="true">
           <span className="hero-ring hero-ring-outer" />
           <span className="hero-ring hero-ring-inner" />
@@ -150,7 +149,7 @@ export default function HeroProjectsCarousel() {
 
             return (
               <article
-                key={proj.title}
+                key={proj.id || proj.title}
                 className="hero-carousel-card"
                 data-pos={pos}
                 role="group"
@@ -167,9 +166,10 @@ export default function HeroProjectsCarousel() {
                   <img
                     src={`${import.meta.env.BASE_URL}images/projects/${proj.image}`}
                     alt={`${proj.title} preview`}
-                    width={600}
-                    height={375}
-                    loading={isActive || isSide ? 'eager' : 'lazy'}
+                    width={1200}
+                    height={670}
+                    loading={isActive ? 'eager' : isSide ? 'eager' : 'lazy'}
+                    fetchPriority={idx === 0 ? 'high' : undefined}
                     decoding="async"
                     draggable="false"
                   />
@@ -207,21 +207,30 @@ export default function HeroProjectsCarousel() {
                   )}
 
                   <div className="hero-card-actions">
-                    <a
-                      href={primaryHref}
-                      target={isExternalDemo ? '_blank' : undefined}
-                      rel={isExternalDemo ? 'noopener noreferrer' : undefined}
-                      className="hero-card-btn hero-card-btn-primary"
-                      tabIndex={isActive ? 0 : -1}
-                      aria-label={
-                        isExternalDemo
-                          ? `View live project: ${proj.title}`
-                          : `View project details: ${proj.title}`
-                      }
-                    >
-                      <span>View Project</span>
-                      <ArrowRight size={13} />
-                    </a>
+                    {isExternalDemo ? (
+                      <a
+                        href={primaryHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hero-card-btn hero-card-btn-primary"
+                        tabIndex={isActive ? 0 : -1}
+                        aria-label={`View live project: ${proj.title}`}
+                      >
+                        <span>View Live</span>
+                        <ArrowRight size={13} />
+                      </a>
+                    ) : (
+                      <button
+                        type="button"
+                        className="hero-card-btn hero-card-btn-primary"
+                        tabIndex={isActive ? 0 : -1}
+                        onClick={() => onSelectProject?.(proj, PROJECTS, idx)}
+                        aria-label={`Preview details: ${proj.title}`}
+                      >
+                        <span>Preview App</span>
+                        <ArrowRight size={13} />
+                      </button>
+                    )}
 
                     {isActive && proj.github && (
                       <a
@@ -252,30 +261,34 @@ export default function HeroProjectsCarousel() {
         </button>
       </div>
 
-      {/* Pagination Dots */}
-      <div className="hero-carousel-dots" role="tablist" aria-label="Choose a project slide">
-        {PROJECTS.map((proj, idx) => (
-          <button
-            key={proj.title}
-            type="button"
-            role="tab"
-            className={`hero-carousel-dot ${idx === activeIndex ? 'active' : ''}`}
-            aria-selected={idx === activeIndex}
-            aria-label={`Show project ${idx + 1}: ${proj.title}`}
-            onClick={() => setActiveIndex(idx)}
-          />
-        ))}
+      {/* Pagination Dots + Counter */}
+      <div className="hero-carousel-controls-row">
+        <span className="hero-carousel-counter mono" aria-hidden="true">
+          {String(activeIndex + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+        </span>
+        <div className="hero-carousel-dots" role="tablist" aria-label="Choose a project slide">
+          {PROJECTS.map((proj, idx) => (
+            <button
+              key={proj.id || proj.title}
+              type="button"
+              role="tab"
+              className={`hero-carousel-dot ${idx === activeIndex ? 'active' : ''}`}
+              aria-selected={idx === activeIndex}
+              aria-label={`Show project ${idx + 1}: ${proj.title}`}
+              onClick={() => setActiveIndex(idx)}
+            />
+          ))}
+        </div>
       </div>
 
       <span className="sr-only" aria-live="polite">
         Showing project {activeIndex + 1} of {total}: {activeProject.title}
       </span>
 
-      {/* View All Projects CTA */}
       <div className="hero-carousel-cta">
         <a href="#work" className="hero-view-all-btn">
           <LayoutGrid size={15} />
-          <span>View All Projects</span>
+          <span>Explore All {total} Projects</span>
           <ArrowRight size={15} />
         </a>
       </div>

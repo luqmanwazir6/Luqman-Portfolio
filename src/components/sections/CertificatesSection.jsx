@@ -19,6 +19,19 @@ export default function CertificatesSection({
   onSelectCert,
 }) {
   const [coursesOpen, setCoursesOpen] = useState(false)
+  const [coursesMounted, setCoursesMounted] = useState(false)
+
+  const handleToggleCourses = () => {
+    setCoursesMounted(true)
+    setCoursesOpen((prev) => !prev)
+  }
+
+  const handleCardKeyDown = (e, cert, list = null, idx = 0) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault()
+      onSelectCert(cert, list, idx)
+    }
+  }
 
   const filteredCerts =
     certCategory === 'all' ? CERTS : CERTS.filter((c) => c.category === certCategory)
@@ -27,6 +40,7 @@ export default function CertificatesSection({
     <section className="fade-section" id="certificates">
       <div className="wrap">
         <div className="section-head fade-item">
+          <span className="section-eyebrow">Verified Credentials</span>
           <h2 className="section-title">
             Certifications &amp; <span className="gradient-text">Achievements</span>
           </h2>
@@ -91,13 +105,13 @@ export default function CertificatesSection({
               role="button"
               tabIndex={0}
               aria-label="Open Google AI Professional Certificate preview"
-              onKeyDown={(e) => e.key === 'Enter' && onSelectCert(FEATURED_AI_CERT)}
+              onKeyDown={(e) => handleCardKeyDown(e, FEATURED_AI_CERT)}
             >
               <img
                 src={`${import.meta.env.BASE_URL}certificates/${FEATURED_AI_CERT.image}`}
                 alt="Google AI Professional Certificate issued to Muhammad Luqman by Google and Coursera"
-                width={1400}
-                height={1082}
+                width={FEATURED_AI_CERT.width || 1400}
+                height={FEATURED_AI_CERT.height || 1082}
                 loading="lazy"
                 decoding="async"
               />
@@ -109,7 +123,7 @@ export default function CertificatesSection({
           </div>
         </div>
 
-        {/* 2. Interactive 8-Course Collection */}
+        {/* 2. Interactive 8-Course Collection (lazy-mounted on first expand to save ~1.2MB initial load) */}
         <div className="ai-courses-box fade-item">
           <div className="ai-courses-trigger-row">
             <div className="ai-courses-trigger-info">
@@ -126,7 +140,7 @@ export default function CertificatesSection({
             <button
               type="button"
               className="ai-courses-toggle-btn"
-              onClick={() => setCoursesOpen((prev) => !prev)}
+              onClick={handleToggleCourses}
               aria-expanded={coursesOpen}
               aria-controls="google-ai-courses-gallery"
             >
@@ -143,61 +157,63 @@ export default function CertificatesSection({
             aria-hidden={!coursesOpen}
           >
             <div className="ai-courses-expand-inner">
-              <div className="ai-courses-grid">
-                {GOOGLE_AI_COURSES.map((course, idx) => (
-                  <article className="ai-course-card" key={course.id}>
-                    <div
-                      className="ai-course-thumb"
-                      onClick={() => onSelectCert(course, GOOGLE_AI_COURSES, idx)}
-                      role="button"
-                      tabIndex={coursesOpen ? 0 : -1}
-                      aria-label={`View certificate for ${course.title}`}
-                      onKeyDown={(e) =>
-                        e.key === 'Enter' && onSelectCert(course, GOOGLE_AI_COURSES, idx)
-                      }
-                    >
-                      <img
-                        src={`${import.meta.env.BASE_URL}certificates/${course.image}`}
-                        alt={`${course.title} — Google & Coursera Certificate awarded to Muhammad Luqman`}
-                        width={1400}
-                        height={1082}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                      <span className="ai-course-num">Course {course.number}</span>
-                      <div className="cert-zoom-overlay">
-                        <Eye size={22} />
-                        <span>View</span>
-                      </div>
-                    </div>
-
-                    <h4 className="ai-course-title">{course.title}</h4>
-                    <div className="ai-course-date">Completed: {course.completed}</div>
-
-                    <div className="ai-course-actions">
-                      <button
-                        type="button"
-                        className="ai-course-link-btn"
-                        tabIndex={coursesOpen ? 0 : -1}
+              {coursesMounted && (
+                <div className="ai-courses-grid">
+                  {GOOGLE_AI_COURSES.map((course, idx) => (
+                    <article className="ai-course-card" key={course.id}>
+                      <div
+                        className="ai-course-thumb"
                         onClick={() => onSelectCert(course, GOOGLE_AI_COURSES, idx)}
-                      >
-                        <Eye size={13} />
-                        <span>View</span>
-                      </button>
-                      <a
-                        href={course.verifyUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="ai-course-link-btn"
+                        role="button"
                         tabIndex={coursesOpen ? 0 : -1}
+                        aria-label={`View certificate for ${course.title}`}
+                        onKeyDown={(e) =>
+                          handleCardKeyDown(e, course, GOOGLE_AI_COURSES, idx)
+                        }
                       >
-                        <span>Verify</span>
-                        <ExternalLink size={12} />
-                      </a>
-                    </div>
-                  </article>
-                ))}
-              </div>
+                        <img
+                          src={`${import.meta.env.BASE_URL}certificates/${course.image}`}
+                          alt={`${course.title} — Google & Coursera Certificate awarded to Muhammad Luqman`}
+                          width={1400}
+                          height={1082}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        <span className="ai-course-num">Course {course.number}</span>
+                        <div className="cert-zoom-overlay">
+                          <Eye size={22} />
+                          <span>View</span>
+                        </div>
+                      </div>
+
+                      <h4 className="ai-course-title">{course.title}</h4>
+                      <div className="ai-course-date">Completed: {course.completed}</div>
+
+                      <div className="ai-course-actions">
+                        <button
+                          type="button"
+                          className="ai-course-link-btn"
+                          tabIndex={coursesOpen ? 0 : -1}
+                          onClick={() => onSelectCert(course, GOOGLE_AI_COURSES, idx)}
+                        >
+                          <Eye size={13} />
+                          <span>View</span>
+                        </button>
+                        <a
+                          href={course.verifyUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="ai-course-link-btn"
+                          tabIndex={coursesOpen ? 0 : -1}
+                        >
+                          <span>Verify</span>
+                          <ExternalLink size={12} />
+                        </a>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -207,9 +223,11 @@ export default function CertificatesSection({
           <div className="certs-subhead">
             <h3>Web Development &amp; Technical Credentials</h3>
 
-            <div className="filter-tabs" style={{ marginBottom: 0 }}>
+            <div className="filter-tabs" style={{ marginBottom: 0 }} role="tablist" aria-label="Filter certificates">
               <button
                 type="button"
+                role="tab"
+                aria-selected={certCategory === 'all'}
                 className={`filter-tab ${certCategory === 'all' ? 'active' : ''}`}
                 onClick={() => setCertCategory('all')}
               >
@@ -217,6 +235,8 @@ export default function CertificatesSection({
               </button>
               <button
                 type="button"
+                role="tab"
+                aria-selected={certCategory === 'tech'}
                 className={`filter-tab ${certCategory === 'tech' ? 'active' : ''}`}
                 onClick={() => setCertCategory('tech')}
               >
@@ -224,6 +244,8 @@ export default function CertificatesSection({
               </button>
               <button
                 type="button"
+                role="tab"
+                aria-selected={certCategory === 'leadership'}
                 className={`filter-tab ${certCategory === 'leadership' ? 'active' : ''}`}
                 onClick={() => setCertCategory('leadership')}
               >
@@ -235,19 +257,19 @@ export default function CertificatesSection({
           <div className="certs-grid">
             {filteredCerts.map((cert) => (
               <article
-                className={`card cert-card ${cert.featured ? 'cert-highlight' : ''}`}
+                className={`card spotlight-card cert-card ${cert.featured ? 'cert-highlight' : ''}`}
                 key={cert.id}
                 onClick={() => onSelectCert(cert)}
                 role="button"
                 tabIndex={0}
-                onKeyDown={(e) => e.key === 'Enter' && onSelectCert(cert)}
+                onKeyDown={(e) => handleCardKeyDown(e, cert)}
               >
                 <div className="cert-img-container">
                   <img
                     src={`${import.meta.env.BASE_URL}certificates/${cert.image}`}
                     alt={`${cert.title} certificate awarded to Muhammad Luqman by ${cert.issuer}`}
-                    width={1400}
-                    height={990}
+                    width={cert.width || 1400}
+                    height={cert.height || 990}
                     loading="lazy"
                     decoding="async"
                   />

@@ -15,6 +15,7 @@ export default function MobileBottomNav({ activeNav, onOpenCvModal }) {
         <button
           type="button"
           className={`mobile-tab-btn ${activeNav === 'home' ? 'active' : ''}`}
+          aria-current={activeNav === 'home' ? 'true' : undefined}
           onClick={() => scrollTo('home')}
           aria-label="Navigate to Home"
         >
@@ -28,6 +29,7 @@ export default function MobileBottomNav({ activeNav, onOpenCvModal }) {
         <button
           type="button"
           className={`mobile-tab-btn ${activeNav === 'work' ? 'active' : ''}`}
+          aria-current={activeNav === 'work' ? 'true' : undefined}
           onClick={() => scrollTo('work')}
           aria-label="Navigate to Projects"
         >
@@ -54,6 +56,7 @@ export default function MobileBottomNav({ activeNav, onOpenCvModal }) {
         <button
           type="button"
           className={`mobile-tab-btn ${activeNav === 'stack' ? 'active' : ''}`}
+          aria-current={activeNav === 'stack' ? 'true' : undefined}
           onClick={() => scrollTo('stack')}
           aria-label="Navigate to Skills"
         >
@@ -67,6 +70,7 @@ export default function MobileBottomNav({ activeNav, onOpenCvModal }) {
         <button
           type="button"
           className={`mobile-tab-btn ${activeNav === 'contact' ? 'active' : ''}`}
+          aria-current={activeNav === 'contact' ? 'true' : undefined}
           onClick={() => scrollTo('contact')}
           aria-label="Navigate to Contact"
         >

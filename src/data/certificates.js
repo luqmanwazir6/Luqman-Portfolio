@@ -1,6 +1,8 @@
 // Featured Google AI Professional Certificate (8-Course Specialization)
 export const FEATURED_AI_CERT = {
   id: 'google-ai-professional',
+  width: 1400,
+  height: 1082,
   title: 'Google AI Professional Certificate',
   issuer: 'Google & Coursera',
   completed: 'December 3, 2026',
@@ -126,6 +128,8 @@ export const GOOGLE_AI_COURSES = [
 export const CERTS = [
   {
     id: 'saylani-web-dev',
+    width: 1400,
+    height: 990,
     title: 'Modern Web Application Development (Batch-20)',
     issuer: 'Saylani Welfare International Trust · Saylani IT Training Programme',
     duration: '10 Months (Dec 2025 – Sep 2026)',
@@ -140,6 +144,8 @@ export const CERTS = [
   },
   {
     id: 'microsoft-azure-az104',
+    width: 1024,
+    height: 791,
     title: 'Microsoft Azure Administrator (AZ-104) Certification Preparation',
     issuer: 'Microsoft Student Ambassadors · Presented by Syed Moiz',
     completed: 'December 5, 2026',
@@ -153,6 +159,8 @@ export const CERTS = [
   },
   {
     id: 'cert-1',
+    width: 1400,
+    height: 990,
     title: 'Graphic Designing — Professional Training',
     issuer: 'KPITB (Merged Area Digital Connect Program)',
     duration: '3 Months Intensive',
@@ -165,6 +173,8 @@ export const CERTS = [
   },
   {
     id: 'cert-2',
+    width: 1400,
+    height: 992,
     title: 'Youth Community Leadership & Peacebuilding',
     issuer: 'Resilient Young Waziristan (RYW)',
     duration: '3-Day Ambassador Boot Camp',

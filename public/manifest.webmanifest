@@ -1,11 +1,13 @@
 {
-  "name": "Muhammad Luqman (Luqman Wazir · Luqman Khan) — Full Stack Portfolio",
+  "name": "Muhammad Luqman — Full Stack Web Developer Portfolio",
   "short_name": "Muhammad Luqman",
-  "description": "Official portfolio of Muhammad Luqman (Luqman Wazir / Luqman Khan / @luqmanwazir06) — Full Stack Web Developer, Saylani Trainer, and Google AI Certificate holder.",
+  "description": "Official portfolio of Muhammad Luqman (Luqman Wazir / Luqman Khan) — Full Stack Web Developer specializing in React.js, Next.js, Node.js, and MongoDB.",
+  "lang": "en",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#E3F2FD",
+  "background_color": "#040D1A",
   "theme_color": "#0D47A1",
+  "categories": ["portfolio", "developer", "technology"],
   "icons": [
     {
       "src": "./favicon-48x48.png",

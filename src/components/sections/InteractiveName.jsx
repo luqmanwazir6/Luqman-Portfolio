@@ -109,9 +109,54 @@ export default function InteractiveName() {
     window.addEventListener('scroll', measureLetters, { passive: true })
 
     let rafId = 0
+    let isRunning = false
+    let isVisible = true
     let lastTime = performance.now()
 
+    const stopLoop = () => {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId)
+        rafId = 0
+      }
+      isRunning = false
+    }
+
+    const startLoop = () => {
+      if (isRunning || !isVisible || document.hidden) return
+      isRunning = true
+      lastTime = performance.now()
+      rafId = window.requestAnimationFrame(animate)
+    }
+
+    const onVisibilityChange = () => {
+      if (document.hidden) {
+        stopLoop()
+      } else {
+        startLoop()
+      }
+    }
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries.some((entry) => entry.isIntersecting)
+        if (isVisible) {
+          measureLetters()
+          startLoop()
+        } else {
+          stopLoop()
+        }
+      },
+      { threshold: 0.05 },
+    )
+    io.observe(heroSection === window ? container : heroSection)
+    document.addEventListener('visibilitychange', onVisibilityChange)
+
     const animate = (now) => {
+      if (!isVisible || document.hidden) {
+        isRunning = false
+        rafId = 0
+        return
+      }
       const dt = Math.min((now - lastTime) / 1000, 0.05)
       lastTime = now
       const elapsedSec = (now - mountTime) / 1000
@@ -201,12 +246,14 @@ export default function InteractiveName() {
       rafId = window.requestAnimationFrame(animate)
     }
 
-    rafId = window.requestAnimationFrame(animate)
+    startLoop()
 
     return () => {
       window.clearTimeout(measureTimer)
       window.clearInterval(scatterInterval)
-      window.cancelAnimationFrame(rafId)
+      stopLoop()
+      io.disconnect()
+      document.removeEventListener('visibilitychange', onVisibilityChange)
       heroSection.removeEventListener('pointermove', onPointerMove)
       heroSection.removeEventListener('pointerleave', onPointerLeave)
       window.removeEventListener('resize', measureLetters)

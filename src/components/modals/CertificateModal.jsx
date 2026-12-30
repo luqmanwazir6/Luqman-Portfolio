@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useRef } from 'react'
 import { X, ExternalLink, ChevronLeft, ChevronRight, CheckCircle2 } from 'lucide-react'
 
 export default function CertificateModal({
@@ -8,6 +8,31 @@ export default function CertificateModal({
   onNavigate,
   onClose,
 }) {
+  const closeBtnRef = useRef(null)
+
+  useEffect(() => {
+    if (!cert) return undefined
+
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    closeBtnRef.current?.focus()
+
+    const handleKey = (e) => {
+      const hasList = Array.isArray(certList) && certList.length > 1
+      if (e.key === 'ArrowLeft' && hasList && certIndex > 0) {
+        onNavigate(certIndex - 1)
+      } else if (e.key === 'ArrowRight' && hasList && certIndex < certList.length - 1) {
+        onNavigate(certIndex + 1)
+      }
+    }
+
+    window.addEventListener('keydown', handleKey)
+    return () => {
+      document.body.style.overflow = prevOverflow
+      window.removeEventListener('keydown', handleKey)
+    }
+  }, [cert, certList, certIndex, onNavigate])
+
   if (!cert) return null
 
   const hasList = Array.isArray(certList) && certList.length > 1
@@ -25,6 +50,7 @@ export default function CertificateModal({
       <div className="modal-content" onClick={(e) => e.stopPropagation()}>
         <div className="modal-drag-handle" aria-hidden="true" />
         <button
+          ref={closeBtnRef}
           type="button"
           className="modal-close-btn"
           onClick={onClose}
@@ -37,6 +63,8 @@ export default function CertificateModal({
           <img
             src={`${import.meta.env.BASE_URL}certificates/${cert.image}`}
             alt={`${cert.title} certificate issued to Muhammad Luqman by ${cert.issuer}`}
+            width={cert.width || 1400}
+            height={cert.height || 1082}
             decoding="async"
           />
         </div>
@@ -48,9 +76,7 @@ export default function CertificateModal({
           </div>
 
           <h3>{cert.title}</h3>
-          <p style={{ color: 'var(--blue-secondary)', fontWeight: 600, marginBottom: '10px', fontSize: '14px' }}>
-            Issued by: {cert.issuer}
-          </p>
+          <p className="cert-modal-issuer">Issued by: {cert.issuer}</p>
           <p className="cert-desc">{cert.description}</p>
 
           {cert.credentialNo && (

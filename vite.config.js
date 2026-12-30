@@ -21,6 +21,19 @@ export default defineConfig(({ mode }) => {
       },
     ],
     base: './',
+    build: {
+      target: 'es2020',
+      cssCodeSplit: true,
+      rollupOptions: {
+        output: {
+          manualChunks: {
+            react: ['react', 'react-dom'],
+            motion: ['gsap'],
+            icons: ['lucide-react'],
+          },
+        },
+      },
+    },
     optimizeDeps: {
       include: ['pdfjs-dist'],
     },

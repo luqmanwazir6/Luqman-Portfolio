@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Muhammad Luqman (Luqman Wazir · Luqman Khan) | Full Stack Portfolio</title>
+  <title>Muhammad Luqman — Full Stack Web Developer | React &amp; Node.js</title>
   <meta
     name="description"
-    content="Portfolio of Muhammad Luqman (Luqman Khan / Luqman Wazir) — Full Stack Web Developer in Pakistan specializing in React.js, Next.js, Node.js, and MERN apps."
+    content="Portfolio of Muhammad Luqman (Luqman Khan / Luqman Wazir) — Full Stack Web Developer building React.js, Next.js, Node.js, MongoDB, and Electron apps in Pakistan."
   />
   <meta
     name="keywords"
-    content="Muhammad Luqman, Luqman, lqman, Luqman Khan, Luqman Wazir, Wazir Luqman, M Luqman, Luqman Wazir Khan, Muhammad Luqman Wazir, Muhammad Luqman Khan Wazir, Portfolio of Muhammad Luqman, luqman portfolio, Full Stack Web Developer, Web Developer in Pakistan, React.js Developer, Next.js Developer, Node.js Developer, MERN Stack Developer, Electron Developer, Saylani Web Development Trainer, Dera Ismail Khan, Karachi, luqmanwazir06, luqmanwazir6, luqmanwazir61, luqman06, luqmankhan06"
+    content="Muhammad Luqman, Luqman Khan, Luqman Wazir, Full Stack Web Developer, Web Developer in Pakistan, React.js Developer, Next.js Developer, Node.js Developer, MERN Stack Developer, Electron Developer, Saylani Web Development Trainer, Dera Ismail Khan, Karachi, luqmanwazir06, luqmanwazir6"
   />
   <meta name="author" content="Muhammad Luqman" />
   <meta
@@ -22,15 +22,37 @@
     content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
   />
   <meta name="google-site-verification" content="YUdIdHfRtuFZbDNeemg31db4sAqj4Ywsabg67o7hpNw" />
-  <meta name="theme-color" content="#0D47A1" />
+  <meta name="theme-color" id="theme-color-meta" content="#E3F2FD" />
+  <meta name="color-scheme" content="light dark" />
   <link rel="canonical" href="https://luqman-khan.vercel.app/" />
   <link rel="manifest" href="./manifest.webmanifest" />
+  <link
+    rel="alternate"
+    type="application/pdf"
+    href="https://luqman-khan.vercel.app/cv.pdf"
+    title="Muhammad Luqman — Curriculum Vitae (PDF)"
+  />
 
   <link rel="icon" href="./favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="48x48" href="./favicon-48x48.png" />
   <link rel="icon" type="image/png" sizes="96x96" href="./favicon-96x96.png" />
   <link rel="shortcut icon" href="./favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="preload" as="image" href="./logo.png" />
+
+  <!-- Anti-FOUC theme bootstrap -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var dark = saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var theme = dark ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.getElementById('theme-color-meta');
+        if (meta) meta.setAttribute('content', dark ? '#040D1A' : '#E3F2FD');
+      } catch (e) {}
+    })();
+  </script>
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="profile" />
@@ -39,11 +61,11 @@
   <meta property="og:url" content="https://luqman-khan.vercel.app/" />
   <meta
     property="og:title"
-    content="Muhammad Luqman (Luqman Khan · Luqman Wazir) | Full Stack Web Developer"
+    content="Muhammad Luqman — Full Stack Web Developer | React &amp; Node.js"
   />
   <meta
     property="og:description"
-    content="Portfolio of Muhammad Luqman — Full Stack Web Developer in Pakistan building scalable React.js, Next.js, Node.js, Express, MongoDB, PostgreSQL, and Electron applications."
+    content="Full Stack Web Developer in Pakistan building scalable React.js, Next.js, Node.js, Express, MongoDB, PostgreSQL, and Electron applications."
   />
   <meta property="og:image" content="https://luqman-khan.vercel.app/og-image.png" />
   <meta property="og:image:secure_url" content="https://luqman-khan.vercel.app/og-image.png" />
@@ -64,7 +86,7 @@
   <meta name="twitter:creator" content="@luqmanwazir06" />
   <meta
     name="twitter:title"
-    content="Muhammad Luqman (Luqman Khan · Luqman Wazir) | Full Stack Web Developer"
+    content="Muhammad Luqman — Full Stack Web Developer | React &amp; Node.js"
   />
   <meta
     name="twitter:description"
@@ -90,7 +112,6 @@
           "familyName": "Khan",
           "alternateName": [
             "Luqman",
-            "lqman",
             "Luqman Khan",
             "Luqman Wazir",
             "Wazir Luqman",
@@ -100,15 +121,11 @@
             "Muhammad Luqman Khan",
             "Muhammad Luqman Khan Wazir",
             "luqmanwazir06",
-            "luqmanwazir6",
-            "luqmanwazir61",
-            "luqman06",
-            "luqmankhan06"
+            "luqmanwazir6"
           ],
           "url": "https://luqman-khan.vercel.app/",
           "mainEntityOfPage": "https://luqman-khan.vercel.app/",
           "image": "https://luqman-khan.vercel.app/og-image.png",
-          "logo": "https://luqman-khan.vercel.app/logo.png",
           "jobTitle": "Full Stack Web Developer",
           "description": "Full Stack Web Developer in Pakistan specializing in React.js, Next.js, Node.js, Express.js, MongoDB, PostgreSQL, and Electron.js. Computer Science undergraduate and Web Development Trainer at Saylani Mass IT Training.",
           "email": "mailto:luqmandevelper@gmail.com",
@@ -228,7 +245,7 @@
             "https://www.youtube.com/@luqmanwazir06",
             "https://www.fiverr.com/luqmanwazir06"
           ],
-          "dateModified": "2026-12-20"
+          "dateModified": "2026-12-30"
         },
         {
           "@type": "ItemList",
@@ -255,7 +272,7 @@
               "description": "Full-stack community portal connecting residents with verified local technicians, medical providers, and professional home services through structured filtering.",
               "applicationCategory": "WebApplication",
               "url": "https://dikhan-service-finder.vercel.app/",
-              "image": "https://luqman-khan.vercel.app/images/projects/clinic-system.jpg",
+              "image": "https://luqman-khan.vercel.app/images/projects/service-finder.jpg",
               "author": { "@id": "https://luqman-khan.vercel.app/#person" },
               "creator": { "@id": "https://luqman-khan.vercel.app/#person" }
             },
@@ -267,7 +284,7 @@
               "description": "Full-stack digital business card platform built in connection with Saylani Mass IT for dynamic profile generation, vCard export, and instant QR sharing.",
               "applicationCategory": "WebApplication",
               "url": "https://d-linkify.vercel.app/",
-              "image": "https://luqman-khan.vercel.app/images/projects/saylani-portal.jpg",
+              "image": "https://luqman-khan.vercel.app/images/projects/d-linkify.jpg",
               "author": { "@id": "https://luqman-khan.vercel.app/#person" },
               "creator": { "@id": "https://luqman-khan.vercel.app/#person" }
             },
@@ -279,7 +296,7 @@
               "description": "Scalable full-stack super application combining mobility booking, on-demand services, and live workflow tracking inside a responsive multi-role interface.",
               "applicationCategory": "WebApplication",
               "url": "https://cabbi1.vercel.app/",
-              "image": "https://luqman-khan.vercel.app/images/projects/amazon-clone.jpg",
+              "image": "https://luqman-khan.vercel.app/images/projects/cabbi-world.jpg",
               "author": { "@id": "https://luqman-khan.vercel.app/#person" },
               "creator": { "@id": "https://luqman-khan.vercel.app/#person" }
             },
@@ -323,16 +340,16 @@
   <div id="root"></div>
   <noscript>
     <main>
-      <h1>Portfolio of Muhammad Luqman (Luqman Khan · Luqman Wazir) — Full Stack Web Developer</h1>
+      <h1>Muhammad Luqman — Full Stack Web Developer</h1>
       <p>
-        Muhammad Luqman (also known as Luqman, lqman, Luqman Khan, Luqman Wazir, Wazir Luqman, and
-        M Luqman) is a Full Stack Web Developer in Pakistan specializing in React.js, Next.js,
-        Node.js, Express.js, MongoDB, PostgreSQL, and Electron.js.
+        Muhammad Luqman (Luqman Khan · Luqman Wazir) is a Full Stack Web Developer in Pakistan
+        specializing in React.js, Next.js, Node.js, Express.js, MongoDB, PostgreSQL, and
+        Electron.js.
       </p>
       <p>
         BS Computer Science undergraduate at Govt. Degree College No. 1, Dera Ismail Khan, Web
         Development Trainer at Saylani Mass IT Training (Karachi), and Google AI Professional
-        Certificate holder. Official handles: @luqmanwazir06, @luqmanwazir6, and @luqmanwazir61.
+        Certificate holder.
       </p>
       <h2>Featured Projects</h2>
       <ul>
@@ -345,13 +362,9 @@
       <ul>
         <li><a href="https://www.linkedin.com/in/luqmanwazir06/">LinkedIn (luqmanwazir06)</a></li>
         <li><a href="https://github.com/luqmanwazir6">GitHub (luqmanwazir6)</a></li>
-        <li><a href="https://www.facebook.com/luqmanwazir06">Facebook Profile (luqmanwazir06)</a></li>
-        <li><a href="https://www.facebook.com/luqmanwazir6">Facebook Page (luqmanwazir6)</a></li>
-        <li><a href="https://www.instagram.com/luqmanwazir06/">Instagram (@luqmanwazir06)</a></li>
-        <li><a href="https://x.com/luqmanwazir06">X / Twitter (@luqmanwazir06)</a></li>
-        <li><a href="https://www.threads.net/@luqmanwazir06">Threads (@luqmanwazir06)</a></li>
-        <li><a href="https://www.youtube.com/@luqmanwazir06">YouTube (@luqmanwazir06)</a></li>
         <li><a href="https://www.fiverr.com/luqmanwazir06">Fiverr (luqmanwazir06)</a></li>
+        <li><a href="https://www.youtube.com/@luqmanwazir06">YouTube (@luqmanwazir06)</a></li>
+        <li><a href="mailto:luqmandevelper@gmail.com">luqmandevelper@gmail.com</a></li>
         <li><a href="https://luqman-khan.vercel.app/cv.pdf">Curriculum Vitae (PDF)</a></li>
       </ul>
     </main>

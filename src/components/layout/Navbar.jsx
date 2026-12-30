@@ -6,6 +6,7 @@ import { getCvPdfUrl } from '../../utils/cv.js'
 export default function Navbar({
   navOpen,
   setNavOpen,
+  activeNav,
   theme,
   toggleTheme,
   onOpenCvModal,
@@ -28,7 +29,7 @@ export default function Navbar({
           aria-label="Main navigation"
         >
           <a
-            href="/"
+            href="#home"
             className="nav-brand"
             aria-label="Muhammad Luqman — Home"
             onClick={() => setNavOpen(false)}
@@ -41,16 +42,25 @@ export default function Navbar({
               className="brand-logo-img"
               decoding="async"
             />
+            <span className="nav-brand-text">Luqman</span>
           </a>
 
           <ul className="nav-links">
-            {NAV_ITEMS.map((item) => (
-              <li key={item.id}>
-                <a href={`#${item.id}`} onClick={() => setNavOpen(false)}>
-                  {item.label}
-                </a>
-              </li>
-            ))}
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeNav === item.id
+              return (
+                <li key={item.id}>
+                  <a
+                    href={`#${item.id}`}
+                    className={isActive ? 'active' : undefined}
+                    aria-current={isActive ? 'true' : undefined}
+                    onClick={() => setNavOpen(false)}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              )
+            })}
             <li className="nav-mobile-cv-item">
               <a
                 href={cvUrl}

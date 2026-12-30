@@ -6,6 +6,7 @@ export default function ServicesSection() {
     <section className="fade-section" id="services">
       <div className="wrap">
         <div className="section-head fade-item">
+          <span className="section-eyebrow">Capabilities</span>
           <h2 className="section-title">
             Core <span className="gradient-text">Development Services</span>
           </h2>
@@ -19,7 +20,7 @@ export default function ServicesSection() {
           {SERVICES.map((s) => {
             const Icon = s.icon
             return (
-              <div className="card service-card" key={s.title}>
+              <div className="card spotlight-card service-card" key={s.title}>
                 <div className="service-icon-box" aria-hidden="true">
                   <Icon size={24} />
                 </div>

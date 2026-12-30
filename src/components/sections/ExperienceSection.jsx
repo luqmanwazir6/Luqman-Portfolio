@@ -10,6 +10,7 @@ export default function ExperienceSection() {
     <section className="fade-section" id="experience">
       <div className="wrap">
         <div className="section-head fade-item">
+          <span className="section-eyebrow">Background</span>
           <h2 className="section-title">
             Experience &amp; <span className="gradient-text">Education</span>
           </h2>
@@ -34,7 +35,7 @@ export default function ExperienceSection() {
                 return (
                   <div className="timeline-item" key={item.role}>
                     <div className="timeline-dot" aria-hidden="true" />
-                    <div className="card timeline-card">
+                    <div className="card spotlight-card timeline-card">
                       <div className="timeline-meta">
                         <span className="timeline-meta-left">
                           <Icon size={15} color="var(--blue-secondary)" />
@@ -66,7 +67,7 @@ export default function ExperienceSection() {
                 return (
                   <div className="timeline-item" key={item.role}>
                     <div className="timeline-dot" aria-hidden="true" />
-                    <div className="card timeline-card">
+                    <div className="card spotlight-card timeline-card">
                       <div className="timeline-meta">
                         <span className="timeline-meta-left">
                           <Icon size={15} color="var(--blue-secondary)" />
