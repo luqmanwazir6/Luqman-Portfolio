@@ -1572,13 +1572,13 @@ nav.navbar.scrolled {
   position: relative;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: 20px 14px 16px;
+  border-radius: var(--radius-md);
+  padding: 16px 12px 14px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 8px;
   overflow: hidden;
   box-shadow: var(--shadow-sm);
   transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
@@ -1586,16 +1586,17 @@ nav.navbar.scrolled {
 
 .tech-card-glow {
   position: absolute;
-  top: 24%;
+  top: 38%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 68px;
-  height: 68px;
+  width: 62px;
+  height: 62px;
   border-radius: 50%;
   background: var(--glow-color, rgba(33, 150, 243, 0.28));
-  filter: blur(26px);
-  opacity: 0.45;
+  filter: blur(22px);
+  opacity: 0.4;
   pointer-events: none;
+  z-index: 0;
   transition: opacity 0.25s ease;
 }
 
@@ -1615,8 +1616,8 @@ nav.navbar.scrolled {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   transition: transform 0.25s ease;
 }
 
@@ -3460,7 +3461,7 @@ footer.main-footer {
   opacity: 1;
 }
 
-.spotlight-card > * {
+.spotlight-card > :not(.tech-card-glow) {
   position: relative;
   z-index: 1;
 }

@@ -62,9 +62,9 @@ export default function HeroSection({ typedText, onOpenCvModal, onSelectProject 
           </div>
 
           <p className="hero-reveal hero-bio">
-            <strong>Full Stack Web Developer</strong> and Computer Science undergraduate crafting
-            scalable web platforms, resilient REST APIs, offline desktop software, and refined
-            digital experiences from architecture to production deployment.
+            I turn real-world problems into <strong>fast, reliable software</strong> — from sharp
+            React &amp; Next.js interfaces and Node.js APIs to offline-first desktop apps built for
+            everyday use.
           </p>
 
           <div className="hero-reveal hero-cta-group">

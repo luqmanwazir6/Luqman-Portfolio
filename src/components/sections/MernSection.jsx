@@ -125,7 +125,7 @@ export default function MernSection() {
                 >
                   <div className="tech-card-glow" aria-hidden="true" />
                   <div className="tech-icon-wrap">
-                    <TechIcon size={34} />
+                    <TechIcon size={40} />
                   </div>
                   <span className="tech-card-name">{item.name}</span>
                   <span className="tech-card-role mono">{item.role}</span>
