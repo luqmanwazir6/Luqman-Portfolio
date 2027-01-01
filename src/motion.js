@@ -37,7 +37,7 @@ export function useMotion() {
           .from('h1 strong', { yPercent: 110, stagger: 0.075 }, 0.25)
           .from('.portrait', { yPercent: 7, scale: 0.98, clearProps: 'opacity' }, 0.36)
           .from(
-            '.availability,.role,.statement,.actions,.signature,.caption',
+            '.availability,.role,.statement,.actions,.caption',
             { y: 12, opacity: 0, stagger: 0.04, duration: 0.48 },
             0.44,
           )

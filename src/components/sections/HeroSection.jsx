@@ -125,9 +125,6 @@ export default function HeroSection({ open }) {
               alt=""
             />
           </div>
-          <div className="signature" lang="ur" dir="rtl">
-            محمد لقمان
-          </div>
           <div className="caption mono" aria-hidden="true">
             Fig. 01 <span /> Behind the interface
           </div>
