@@ -1,192 +1,105 @@
 import DeferredImage from '../common/DeferredImage'
-import { useLayoutEffect, useRef, useState } from 'react'
-import { ArrowUpRight, ArrowRight, ArrowLeft } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { ArrowUpRight, ArrowDown } from 'lucide-react'
 import { PROJECTS } from '../../data/projects'
-import { FEATURED, imageUrl, projectStory } from '../../data/stories'
-import { Diagram, External, num, SectionHead } from '../common/UI'
-import { gsap, motionQuery, ScrollTrigger } from '../../motion'
-import Viewport from '../three/Viewport'
+import { FEATURED, imageUrl } from '../../data/stories'
+import { External, num } from '../common/UI'
+import { gsap } from '../../motion'
+import { liquidLens } from '../../lens'
 
-const colours = ['#dad6cb', '#c2ccba', '#e0c3a8']
-function Exhibition({ open, engineering, request }) {
-  const [index, setIndex] = useState(0)
+function Feature({ project, index, open, request }) {
   const stage = useRef(null)
-  const view = useRef({ progress: 0, step: 0 })
-  const swipe = useRef(null)
-  const change = (dir) => setIndex((i) => (i + dir + FEATURED.length) % FEATURED.length)
-  const project = FEATURED[index]
-  useLayoutEffect(() => {
+  useEffect(() => {
+    const node = stage.current
     const media = gsap.matchMedia()
     media.add(
-      '(min-width: 960px) and (min-height: 650px) and (prefers-reduced-motion: no-preference)',
+      '(min-width: 900px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)',
       () => {
-        ScrollTrigger.create({
-          trigger: stage.current,
-          start: 'top 80%',
-          end: 'bottom top',
-          onUpdate: (self) => {
-            view.current.progress = self.progress
-            view.current.draw?.()
+        const tilt = index % 2 ? 1 : -1
+        gsap.fromTo(
+          node.querySelector('.print'),
+          { rotationY: tilt * 11, rotationZ: tilt * 4, yPercent: 9 },
+          {
+            rotationY: -tilt * 5,
+            rotationZ: -tilt * 2,
+            yPercent: -4,
+            ease: 'none',
+            scrollTrigger: { trigger: node, start: 'top bottom', end: 'bottom top', scrub: 0.5 },
           },
-        })
-        gsap.from(stage.current.querySelector('.project-info'), {
-          y: 24,
-          opacity: 0,
-          duration: 0.74,
-          ease: 'reveal',
-          clearProps: 'transform,opacity',
-          scrollTrigger: { trigger: stage.current, start: 'top 80%', once: true },
-        })
-        // The short sticky track leaves native scrolling and direct controls available.
-        ScrollTrigger.create({
-          trigger: stage.current,
-          start: 'top 18%',
-          end: 'bottom 84%',
-          onUpdate: (self) => {
-            const step = Math.min(2, Math.floor(self.progress * 3))
-            if (step !== view.current.step) {
-              view.current.step = step
-              setIndex(step)
-            }
-          },
-        })
+        )
+        if (!navigator.connection?.saveData)
+          return liquidLens(node.querySelector('canvas'), node.querySelector('img'))
       },
     )
     return () => media.revert()
-  }, [])
-  useLayoutEffect(() => {
-    if (!motionQuery.matches) return
-    const ctx = gsap.context(() => {
-      gsap.from('.project-copy h3', {
-        yPercent: 100,
-        ease: 'power3.out',
-        duration: 0.56,
-        clearProps: 'transform',
-      })
-      gsap.from('.project-copy > :not(.mask)', {
-        opacity: 0,
-        y: 16,
-        stagger: 0.035,
-        ease: 'power3.out',
-        duration: 0.45,
-        clearProps: 'all',
-      })
-    }, stage)
-    return () => ctx.revert()
-  }, [project])
+  }, [index])
   return (
-    <div className="track" ref={stage}>
-      <div
-        className="exhibition"
-        data-project={project.id}
-        role="region"
-        aria-label="Featured projects"
-        tabIndex={0}
-        onKeyDown={(e) => {
-          if (['ArrowLeft', 'ArrowRight'].includes(e.key)) {
-            e.preventDefault()
-            change(e.key === 'ArrowRight' ? 1 : -1)
-          }
-        }}
-        style={{ '--tone': colours[index] }}
+    <article ref={stage} className="feature" data-project={project.id}>
+      <button
+        className="spread"
+        onClick={() => open('project', project)}
+        aria-label={'Open ' + project.shortTitle + ' case study'}
       >
-        <div
-          className="product"
-          onTouchStart={(e) => {
-            swipe.current = e.touches.length === 1 ? e.touches[0] : null
-          }}
-          onTouchEnd={(e) => {
-            if (!swipe.current) return
-            const end = e.changedTouches[0],
-              dx = end.clientX - swipe.current.clientX
-            if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(end.clientY - swipe.current.clientY))
-              change(dx < 0 ? 1 : -1)
-            swipe.current = null
-          }}
-        >
-          <Viewport
-            type="device"
-            view={view}
-            index={index}
-            fallback={
-              <div className={project.id === 'restaurant-pos' ? 'terminal' : 'monitor'}>
-                <DeferredImage
-                  key={project.id}
-                  src={imageUrl(project.image)}
-                  alt={project.title + ' preview'}
-                  width="1200"
-                  height="670"
-                />
-              </div>
-            }
+        <span className="print">
+          <DeferredImage
+            width="1200"
+            height="670"
+            src={imageUrl(project.image)}
+            srcSet={`/images/thumbs/feature-${project.id}.webp 640w, ${imageUrl(project.image)} 1200w`}
+            sizes="(max-width: 800px) 73vw, (max-width: 1440px) 45vw, 900px"
+            alt={project.title + ' preview'}
           />
-        </div>
-        <div className="project-info">
-          <div className="slide-controls">
-            <span className="mono">
-              {num(index + 1)} / {num(FEATURED.length)}
-            </span>
-            <button className="icon" aria-label="Previous showcase" onClick={() => change(-1)}>
-              <ArrowLeft />
+          <canvas aria-hidden="true" />
+        </span>
+        <span className="open-print">
+          <ArrowUpRight />
+        </span>
+      </button>
+      <div className="feature-text">
+        <span className="mono">
+          {num(index + 1)} &nbsp; / &nbsp;{' '}
+          {['Education', 'Food distribution', 'Hospitality'][index]}
+        </span>
+        <h3 data-reveal>{project.shortTitle}</h3>
+        <p>{project.shortDescription}</p>
+        <small>{project.tech.join(' · ')}</small>
+        <div className="actions">
+          <button className="text" onClick={() => open('project', project)}>
+            Case study <ArrowUpRight size={18} />
+          </button>
+          {project.demo ? (
+            <External href={project.demo}>Live demo</External>
+          ) : (
+            <button className="text" onClick={() => request(project)}>
+              Request demo <ArrowUpRight size={16} />
             </button>
-            <button className="icon" aria-label="Next showcase" onClick={() => change(1)}>
-              <ArrowRight />
-            </button>
-          </div>
-          <div className="project-copy" aria-live="polite">
-            <span className="mono">
-              {
-                [
-                  'Education / Application portal',
-                  'Community / Food distribution',
-                  'Hospitality / Kitchen operations',
-                ][index]
-              }
-            </span>
-            <div className="mask">
-              <h3>{project.shortTitle}</h3>
-            </div>
-            <p>{project.shortDescription}</p>
-            {engineering ? (
-              <Diagram nodes={projectStory(project).nodes} />
-            ) : (
-              <span className="mono">{project.tech.join('  /  ')}</span>
-            )}
-            <div className="project-links">
-              <button className="btn solid" onClick={() => open('project', project)}>
-                Explore case study <ArrowUpRight size={18} />
-              </button>
-              {project.demo ? (
-                <External href={project.demo}>Live demo</External>
-              ) : (
-                <button className="text" onClick={() => request(project)}>
-                  Request demo <ArrowUpRight size={16} />
-                </button>
-              )}
-            </div>
-          </div>
+          )}
         </div>
       </div>
-    </div>
+    </article>
   )
 }
-export default function ProjectsSection({ open, engineering, request }) {
+
+export default function ProjectsSection({ open, request }) {
   const [filter, setFilter] = useState('All')
   const results = PROJECTS.filter((p) => filter === 'All' || p.category === filter.toLowerCase())
+
   return (
-    <section
-      id="work"
-      className="wrap section"
-      data-component="ProjectsSection"
-      data-note="ScrollTrigger updates camera position and the active project. The archive shares the case study records."
-    >
-      <SectionHead number="01" label="Case studies">
-        Selected work
-      </SectionHead>
-      <Exhibition request={request} open={open} engineering={engineering} />
-      <div className="index-top">
+    <section id="work" className="wrap section work">
+      <div className="section-head">
+        <h2 data-reveal>
+          Selected <em>work</em>
+        </h2>
+        <a href="#project-index" className="text">
+          All {PROJECTS.length} projects <ArrowDown size={18} />
+        </a>
+      </div>
+      {FEATURED.map((project, index) => (
+        <Feature key={project.id} {...{ project, index, open, request }} />
+      ))}
+      <div className="index-top" id="project-index">
         <h3>
-          Project index <sup>{num(results.length)}</sup>
+          All projects <sup>{num(results.length)}</sup>
         </h3>
         <div className="tabs">
           {['All', 'Web', 'Desktop'].map((f) => (

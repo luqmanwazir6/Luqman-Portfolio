@@ -22,7 +22,7 @@
     content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
   />
   <meta name="google-site-verification" content="YUdIdHfRtuFZbDNeemg31db4sAqj4Ywsabg67o7hpNw" />
-  <meta name="theme-color" id="theme-color-meta" content="#F3F0E9" />
+  <meta name="theme-color" id="theme-color-meta" content="#210611" />
   <meta name="color-scheme" content="light dark" />
   <link rel="canonical" href="https://luqman-khan.vercel.app/" />
   <link rel="manifest" href="./manifest.webmanifest" />
@@ -39,11 +39,11 @@
   <link rel="shortcut icon" href="./favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="icon" href="/mark.svg" type="image/svg+xml" />
-  <link rel="preload" as="image" fetchpriority="high" imagesrcset="/images/luqman-small.webp 538w, /images/luqman.webp 780w" imagesizes="(max-width: 760px) 68vw, 40vw" href="/images/luqman.webp" />
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/archivo.woff2" />
+  <link rel="preload" as="image" fetchpriority="high" imagesrcset="/images/luqman-small.webp 538w, /images/luqman.webp 780w" imagesizes="(max-width: 760px) 115vw, 42vw" href="/images/luqman.webp" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2" />
   <!-- google-site-verification -->
 
-  <link rel="preload" as="image" fetchpriority="high" imagesrcset="/images/gallery-900.webp 900w, /images/gallery-1672.webp 1672w" imagesizes="100vw" href="/images/gallery-1672.webp" />
+  <link rel="preload" as="image" fetchpriority="high" imagesrcset="/images/voile-960.webp 960w, /images/voile-1672.webp 1672w" imagesizes="100vw" href="/images/voile-1672.webp" />
   <!-- Anti-FOUC theme bootstrap -->
   <script>
     (function () {
@@ -52,8 +52,6 @@
         var dark = saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches);
         var theme = dark ? 'dark' : 'light';
         document.documentElement.setAttribute('data-theme', theme);
-        var meta = document.getElementById('theme-color-meta');
-        if (meta) meta.setAttribute('content', dark ? '#151513' : '#F3F0E9');
       } catch (e) {}
     })();
   </script>

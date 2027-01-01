@@ -20,24 +20,21 @@ const close = (page) => page.keyboard.press('Escape')
 const press = (page, name) => page.getByRole('button', { name, exact: true }).click()
 const jump = (page, id) => page.locator(id).evaluate((el) => el.scrollIntoView())
 
-test('portrait, command navigation, theme, grid and recruiter resume', async ({ page }) => {
-  await expect(page.locator('h1 strong').first()).toHaveCSS('transform', 'none')
+test('portrait, command navigation, theme and recruiter resume', async ({ page }) => {
+  await expect(page.locator('h1 svg').first()).toHaveCSS('transform', 'none')
   await expect(page.getByRole('heading', { name: 'Luqman Khan' })).toBeVisible()
-  for (const image of ['.portrait img', '.architecture'])
-    await expect.poll(() => page.locator(image).evaluate((el) => el.naturalWidth)).toBeGreaterThan(0)
+  for (const image of ['.portrait img', '.silk'])
+    await expect
+      .poll(() => page.locator(image).evaluate((el) => el.naturalWidth))
+      .toBeGreaterThan(0)
   await page.keyboard.press('Control+k')
   await page.getByRole('combobox', { name: 'Search commands' }).fill('theme')
   await page.keyboard.press('Enter')
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
   await page.reload()
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
-  await press(page, 'Behind the Build')
-  await expect(page.locator('.inspector')).toContainText('HeroSection')
-  await expect(page.locator('.inspector')).toContainText('12 cols')
-  await page.getByRole('link', { name: 'Explore My Work' }).focus()
-  await expect(page.locator('.coords')).toContainText('A · X')
-  await expect(page.locator('.token-row')).toContainText('signal')
-  await press(page, 'Exit engineering mode')
+  await page.getByRole('link', { name: 'Explore work' }).click()
+  await aligned(page, 'work')
   await press(page, 'Open menu')
   await press(page, 'Recruiter View')
   await expect(page.locator('.record')).toHaveCount(10)
@@ -134,27 +131,25 @@ test('viewer, focus and contact validation', async ({ page }) => {
   await press(page, 'Send on WhatsApp')
   expect(await page.evaluate(() => window.testURL)).toContain('https://wa.me/923363100606')
 })
-test('3D monitor, map and 2D alternatives', async ({ page }) => {
-  await jump(page, '#work')
-  await expect(page.locator('.device canvas')).toBeVisible({ timeout: 18000 })
-  await page.locator('.device canvas').hover()
-  await press(page, 'Next showcase')
-  await expect(page.locator('.project-copy h3')).toHaveText('Milbaant')
-  await page.keyboard.press('ArrowRight')
-  await expect(page.locator('.project-copy h3')).toHaveText('Restaurant POS')
-  await jump(page, '#stack')
-  await expect(page.locator('.map canvas')).toBeVisible({ timeout: 15000 })
-  await page.selectOption('#technology', 'MongoDB')
-  await expect(page.locator('.connections')).toContainText('Express')
-  await press(page, 'Reset view')
-  await expect(page.locator('#technology')).toHaveValue('React')
-  await page.selectOption('#technology', 'SQLite')
+test('project spreads and technology relationships', async ({ page }) => {
+  await expect(page.locator('.feature')).toHaveCount(3)
+  await page.getByRole('link', { name: 'All 8 projects' }).click()
+  await expect(page.locator('#project-index')).toBeInViewport()
+  await expect(page.locator('.index-link').first()).toBeInViewport()
+  for (const spread of await page.locator('.feature').all()) {
+    const title = await spread.locator('h3').textContent()
+    await spread.locator('.spread').click()
+    await expect(page.locator('.case h2')).toContainText(title.split(' ')[0])
+    await close(page)
+  }
+  await press(page, 'MongoDB')
+  await expect(page.locator('.skill-detail')).toContainText('Express')
+  await press(page, 'SQLite')
   await expect(page.locator('.related button')).toHaveCount(2)
-  await press(page, 'Zoom in')
-  await press(page, 'Use 2D list')
-  await page.locator('.layer-list button').filter({ hasText: 'Electron' }).click()
+  await press(page, 'Electron')
   await expect(page.locator('.related button')).toHaveCount(1)
-  await expect(page.locator('.device canvas')).toHaveCount(0)
+  await page.locator('.related button').click()
+  await expect(page.locator('.case h2')).toContainText('Clinic')
 })
 test('mobile menu, archive and reduced motion', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 })
@@ -162,7 +157,7 @@ test('mobile menu, archive and reduced motion', async ({ page }) => {
   await press(page, 'Open menu')
   await page.getByRole('link', { name: 'Work', exact: true }).click()
   await expect(page.locator('#work h2')).toBeInViewport()
-  await expect(page.locator('.monitor')).toBeVisible()
+  await expect(page.locator('.print img').first()).toBeVisible()
   await page.locator('.index-link').last().click()
   await press(page, 'Add Naan')
   await press(page, 'Send to kitchen')
@@ -170,31 +165,22 @@ test('mobile menu, archive and reduced motion', async ({ page }) => {
   await close(page)
   await jump(page, '#stack')
   await expect(page.locator('.layer-list')).toBeVisible()
-  await expect(page.locator('canvas')).toHaveCount(0)
+  await expect(page.locator('.print canvas[width]')).toHaveCount(0)
 })
 
-test('WebGL loss, recovery and scroll synchronization', async ({ page }) => {
+test('pointer distortion yields to the original image on context loss', async ({ page }) => {
   await jump(page, '#work')
-  const screen = page.locator('.device canvas')
-  await expect(screen).toBeVisible({ timeout: 15000 })
-  await page.waitForTimeout(700)
-  await screen.evaluate((canvas) => {
-    window.extension = canvas.getContext('webgl2').getExtension('WEBGL_lose_context')
-    window.extension.loseContext()
-  })
-  await expect(page.locator('.monitor')).toBeVisible()
-  await page.evaluate(() => window.extension.restoreContext())
-  await expect(screen).toBeVisible()
-  await page
-    .locator('.track')
-    .evaluate((el) => window.scrollBy(0, el.getBoundingClientRect().bottom - innerHeight * 0.83))
-  await expect(page.locator('.project-copy h3')).toHaveText('Restaurant POS')
-  await jump(page, '#stack')
-  await expect(page.locator('.map canvas')).toBeVisible()
-  await page.waitForTimeout(900)
-  const box = await page.locator('.map canvas').boundingBox()
-  await page.mouse.click(box.x + box.width * 0.52, box.y + box.height * 0.7)
-  await expect(page.locator('#technology')).toHaveValue('Electron')
+  const img = page.locator('.print img').first()
+  await expect.poll(() => img.evaluate((el) => el.naturalWidth)).toBeGreaterThan(0)
+  await img.hover()
+  const lens = page.locator('.print canvas').first()
+  await expect(lens).toHaveAttribute('width', /\d+/)
+  await lens.evaluate((canvas) =>
+    canvas.getContext('webgl').getExtension('WEBGL_lose_context').loseContext(),
+  )
+  await expect(lens).toHaveCSS('opacity', '0')
+  await img.click()
+  await expect(page.locator('.case')).toBeVisible()
 })
 test('desktop fallback without WebGL and section navigation', async ({ page }) => {
   await page.addInitScript(() => {
@@ -207,11 +193,11 @@ test('desktop fallback without WebGL and section navigation', async ({ page }) =
   for (const id of ['work', 'about', 'experience', 'certificates', 'contact', 'home']) {
     await page.locator('header a[href="#' + id + '"]').click()
     await expect(page.locator('#' + id)).toBeInViewport()
-    if (id === 'work') await expect(page.locator('.monitor')).toBeVisible()
+    if (id === 'work') await expect(page.locator('.print img').first()).toBeVisible()
   }
   await jump(page, '#stack')
   await expect(page.locator('.layer-list')).toBeVisible()
-  await expect(page.locator('canvas')).toHaveCount(0)
+  await expect(page.locator('.print canvas[width]')).toHaveCount(0)
 })
 test('mocked Web3Forms submit handles failure, retry and success', async ({ page }) => {
   test.skip(
@@ -252,7 +238,7 @@ async function aligned(page, id) {
         return (
           title.top >= top - 1 &&
           title.bottom < innerHeight &&
-          (Math.abs(section.getBoundingClientRect().top - top) < 2 ||
+          (Math.abs(section.getBoundingClientRect().top - (id === 'home' ? 0 : top)) < 2 ||
             scrollY + innerHeight >= document.documentElement.scrollHeight - 1)
         )
       }, id),
@@ -293,38 +279,23 @@ test('interrupt, repeat and traverse section links', async ({ page }) => {
   await aligned(page, 'home')
 })
 
-test('LK separates and reconstructs with synchronized controls', async ({ page }) => {
-  await jump(page, '#assembly')
-  const figure = page.locator('.sculpture canvas')
-  await expect(figure).toBeVisible({ timeout: 15000 })
-  const model = page.locator('.model')
-  await press(page, 'Assemble')
-  await expect(model).toHaveCSS('--spread', '0')
-  await page.locator('.part-list button').nth(2).click()
-  await expect(model).toHaveCSS('--spread', '1')
-  await expect(page.locator('.assembly-text p')).toContainText('invoices')
-  await press(page, 'Scroll')
-  await expect(page.getByRole('button', { name: 'Scroll', exact: true })).toHaveAttribute(
-    'aria-pressed',
-    'true',
-  )
-  await page.emulateMedia({ reducedMotion: 'reduce' })
-  await expect(page.locator('.model-flat')).toBeVisible()
-  await press(page, 'Assemble')
-  await expect(model).toHaveCSS('--spread', '0')
-  await press(page, 'Separate')
-  await expect(model).toHaveCSS('--spread', '1')
+test('mobile skills open inline and link to their projects', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await jump(page, '#stack')
+  await press(page, 'SQLite')
+  await expect(page.locator('.layer-list .skill-detail')).toBeInViewport()
+  await page.locator('.related button').first().click()
+  await expect(page.locator('.case h2')).toContainText('Clinic')
 })
-
 test('a late resize below an anchor preserves native scroll position', async ({ page }) => {
   await page.goto('/#stack')
   await aligned(page, 'stack')
-  await page.locator('#assembly').evaluate((el) => el.scrollIntoView({ block: 'center' }))
+  await page.locator('#experience').evaluate((el) => el.scrollIntoView({ block: 'center' }))
   await page.evaluate(async () => {
     document.querySelector('#certificates').style.paddingBottom = '200px'
     await new Promise((resolve) =>
       requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(resolve))),
     )
   })
-  await expect(page.locator('.part-list')).toBeInViewport({ ratio: 0.9 })
+  await expect(page.locator('.timeline')).toBeInViewport({ ratio: 0.7 })
 })

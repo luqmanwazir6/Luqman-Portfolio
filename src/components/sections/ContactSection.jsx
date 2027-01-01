@@ -116,16 +116,11 @@ export default function ContactSection({ copyToClipboard, inquiry }) {
     )
   }
   return (
-    <section
-      className="section contact"
-      id="contact"
-      data-component="ContactSection"
-      data-note="Fields are validated locally. The form opens an email draft or submits through Web3Forms when configured."
-    >
-      <div className="wrap grid">
+    <section className="section contact" id="contact">
+      <div className="wrap reach">
         <div>
-          <SectionHead number="06" label="Contact">
-            Let’s build something meaningful
+          <SectionHead label="Contact">
+            Let’s <em>talk.</em>
           </SectionHead>
           <div className="contact-line">
             <a href={'mailto:' + SITE_CONFIG.email}>{SITE_CONFIG.email}</a>
@@ -155,7 +150,7 @@ export default function ContactSection({ copyToClipboard, inquiry }) {
             ))}
           </div>
         </div>
-        <form className="card contact-form" onSubmit={onSubmit} noValidate>
+        <form className="contact-form" onSubmit={onSubmit} noValidate>
           <input
             type="checkbox"
             name="botcheck"
@@ -166,7 +161,7 @@ export default function ContactSection({ copyToClipboard, inquiry }) {
           />
 
           <div className="form-group">
-            <label htmlFor="user-name">Your Full Name</label>
+            <label htmlFor="user-name">Your name</label>
             <input
               id="user-name"
               name="name"
@@ -190,7 +185,7 @@ export default function ContactSection({ copyToClipboard, inquiry }) {
           </div>
 
           <div className="form-group">
-            <label htmlFor="user-email">Email Address</label>
+            <label htmlFor="user-email">Email address</label>
             <input
               id="user-email"
               name="email"
@@ -215,7 +210,7 @@ export default function ContactSection({ copyToClipboard, inquiry }) {
 
           <div className="form-group">
             <div className="form-label-row">
-              <label htmlFor="user-message">Project Description &amp; Details</label>
+              <label htmlFor="user-message">Project details</label>
               <span className="form-char-count mono" aria-hidden="true">
                 {values.message.length}/{MAX_MESSAGE_LEN}
               </span>
@@ -230,7 +225,9 @@ export default function ContactSection({ copyToClipboard, inquiry }) {
               onChange={handleChange}
               onBlur={handleBlur}
               aria-invalid={Boolean(touched.message && errors.message)}
-              aria-describedby={touched.message && errors.message ? 'user-message-error' : undefined}
+              aria-describedby={
+                touched.message && errors.message ? 'user-message-error' : undefined
+              }
               required
             />
             {touched.message && errors.message && (

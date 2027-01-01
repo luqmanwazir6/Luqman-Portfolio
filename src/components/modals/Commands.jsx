@@ -5,7 +5,7 @@ import { PROJECTS } from '../../data/projects'
 import { SOCIAL_LINKS } from '../../data/socialLinks'
 import { SITE_CONFIG } from '../../config/config'
 import { CV_FILENAME } from '../../utils/cv'
-export default function Commands({ open, close, inspect, theme, copy }) {
+export default function Commands({ open, close, theme, copy }) {
   const [query, filter] = useState('')
   const [active, choose] = useState(0)
   const list = useRef(null)
@@ -18,7 +18,7 @@ export default function Commands({ open, close, inspect, theme, copy }) {
     ['Explore Projects', go('work')],
     ...PROJECTS.map((p) => ['Open ' + p.title, () => open('project', p)]),
     ['About Luqman', go('about')],
-    ['Explore engineering map', go('stack')],
+    ['Explore skills', go('stack')],
     ['View Experience', go('experience')],
     ['View Certificates', go('certificates')],
     ['Preview Resume', () => open('resume')],
@@ -37,7 +37,6 @@ export default function Commands({ open, close, inspect, theme, copy }) {
     ]),
     ['Copy Email', () => copy(SITE_CONFIG.email, 'Email')],
     ['Toggle Theme', theme],
-    ['Behind the Build · Toggle engineering view', inspect],
     ['Open Recruiter View', () => open('recruit')],
     ['Contact Luqman', go('contact')],
   ].filter(([s]) => s.toLowerCase().includes(query.trim().toLowerCase()))

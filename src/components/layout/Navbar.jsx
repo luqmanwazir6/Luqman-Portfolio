@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
-import { ArrowUpRight, Moon, Sun, Menu, Box, ScanLine } from 'lucide-react'
+import { ArrowUpRight, Moon, Sun, Menu } from 'lucide-react'
 import { NAV_ITEMS } from '../../data/navigation'
-import { Monogram } from '../common/UI'
-export function Links({ close, active }) {
+import { Ribbon } from '../common/UI'
+export function Links({ close, active, open }) {
   return (
     <nav aria-label="Main navigation">
       {close && (
@@ -10,7 +10,7 @@ export function Links({ close, active }) {
           Home
         </a>
       )}
-      {NAV_ITEMS.map((item) => (
+      {NAV_ITEMS.filter((item) => close || item.id !== 'contact').map((item) => (
         <a
           key={item.id}
           href={'#' + item.id}
@@ -27,10 +27,15 @@ export function Links({ close, active }) {
           {item.label}
         </a>
       ))}
+      {!close && (
+        <button className="resume" onClick={() => open('resume')}>
+          Resume <ArrowUpRight size={15} />
+        </button>
+      )}
     </nav>
   )
 }
-export default function Navbar({ open, dark, theme, engineering, inspect }) {
+export default function Navbar({ open, dark, theme }) {
   const [active, setActive] = useState('')
   useEffect(() => {
     const items = NAV_ITEMS.map((n) => document.getElementById(n.id))
@@ -39,13 +44,7 @@ export default function Navbar({ open, dark, theme, engineering, inspect }) {
     const progress = () => header.toggleAttribute('data-scrolled', scrollY > 12)
     const check = () => {
       progress()
-      header.style.setProperty(
-        '--read',
-        Math.max(
-          0,
-          Math.min(1, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)),
-        ),
-      )
+
       const current = items
         .filter((el) => el.getBoundingClientRect().top <= window.innerHeight * 0.4)
         .at(-1)
@@ -78,20 +77,20 @@ export default function Navbar({ open, dark, theme, engineering, inspect }) {
           href="#home"
           aria-label="Luqman Khan home"
         >
-          <Monogram />
+          <Ribbon />
         </a>
-        <Links active={active} />
+        <Links active={active} open={open} />
         <div className="tools">
-          <button className="text resume" onClick={() => open('resume')}>
-            Resume <ArrowUpRight size={16} />
-          </button>
-          <button className="engineer" aria-pressed={engineering} onClick={inspect}>
-            {engineering ? <ScanLine size={18} /> : <Box size={18} />}
-            <span>{engineering ? 'Design View' : 'Behind the Build'}</span>
-          </button>
+          <a
+            className="talk"
+            href="#contact"
+            aria-current={active === 'contact' ? 'location' : undefined}
+          >
+            Let’s talk <ArrowUpRight size={18} />
+          </a>
+
           <button
             className="icon"
-            data-tip={dark ? 'Light theme' : 'Dark theme'}
             onClick={theme}
             aria-label={'Switch to ' + (dark ? 'light' : 'dark') + ' mode'}
           >

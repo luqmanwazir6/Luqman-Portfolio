@@ -394,61 +394,6 @@
   display: block;
   margin-top: 4px;
 }
-.guides {
-  position: fixed;
-  inset: var(--header, var(--nav)) 0 0;
-  z-index: 8;
-  pointer-events: none;
-}
-.guides span {
-  background: #ff4b2308;
-  border-inline: 1px solid #ff4b232b;
-}
-.inspect [data-component] {
-  outline: 1px dashed #ff4b2399;
-}
-.inspect [data-active] {
-  outline: 1px solid var(--signal);
-}
-.inspect main :is(a, button, summary):not(:focus-visible) {
-  outline: 1px dashed #ff4b2366;
-}
-.inspector {
-  position: fixed;
-  z-index: 20;
-  bottom: 20px;
-  max-height: calc(100dvh - var(--nav) - 42px);
-  overflow: auto;
-  right: 20px;
-  background: #101010;
-  color: #fff;
-  border: 1px solid var(--signal);
-  width: min(400px, 94vw);
-  padding: 4px 16px 16px;
-  text-transform: none;
-  letter-spacing: 0;
-  font-size: 12px;
-  line-height: 1.6;
-  transform: translateY(30px) scale(0.92);
-  transform-origin: right bottom;
-}
-.inspector.deployed {
-  transform: none;
-}
-.inspector b,
-.inspector a {
-  color: #ff795a;
-}
-.inspector p {
-  font:
-    15px/1.4 'Archivo Variable',
-    sans-serif;
-  color: #dedbd6;
-  margin: 10px 0;
-}
-.inspector .icon:hover {
-  background: #353535;
-}
 .toast:not(:empty) {
   position: fixed;
   bottom: 32px;
@@ -501,17 +446,8 @@
   .scan {
     height: 40dvh;
   }
-  .cv-header-icon,
-  .guides span:nth-child(n + 5) {
+  .cv-header-icon {
     display: none;
-  }
-  .inspector {
-    right: 3vw;
-    bottom: 8px;
-    font-size: 11px;
-  }
-  .inspector p {
-    font-size: 13px;
   }
   .dialog .btn {
     font-size: 13px;
@@ -554,14 +490,6 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .inspector {
-    transform: none;
-  }
-  .monitor {
-    transform: none;
-  }
-}
 @media (max-width: 380px) {
   .case .between {
     gap: 8px;
@@ -575,36 +503,6 @@
   }
 }
 
-.inspector .between button.between {
-  flex: 1;
-  min-height: 44px;
-  text-align: left;
-  margin-right: 12px;
-}
-.inspector:has([aria-expanded='false']) {
-  padding-bottom: 4px;
-}
-.inspector [aria-expanded='false'] svg {
-  transform: rotate(180deg);
-}
-.inspector [aria-expanded='true'] ~ * {
-  flex-shrink: 0;
-}
-.inspector p {
-  animation: enter 0.3s;
-}
-.guides path {
-  stroke: var(--signal);
-  stroke-width: 1;
-  fill: none;
-  stroke-dasharray: 1;
-  animation: measure 0.78s ease;
-}
-@keyframes measure {
-  from {
-    stroke-dashoffset: 1;
-  }
-}
 .commands small {
   padding: 12px 24px;
   display: block;
@@ -649,7 +547,8 @@
 .scan:has(img:not(.loaded)),
 .cv-pdf-loading + .cv-pdf-pages,
 .about-photo:has(img:not([src])) {
-  background: linear-gradient(110deg, var(--faint) 35%, var(--paper) 50%, var(--faint) 65%) 0 0/220% 100%;
+  background: linear-gradient(110deg, var(--faint) 35%, var(--paper) 50%, var(--faint) 65%) 0 0/220%
+    100%;
   animation: loading 1.2s ease-in-out 4;
 }
 @keyframes loading {
@@ -666,48 +565,6 @@
   float: right;
 }
 
-.inspector {
-  width: min(430px, 94vw);
-  background: #181915;
-  color: #f3f0e9;
-  border-color: #ca673f;
-}
-.inspector b,
-.inspector a {
-  color: #ff9774;
-}
-.inspector .token-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 18px;
-  margin: 12px 0;
-  padding-block: 10px;
-  border-block: 1px solid #595950;
-}
-.token-row i {
-  display: inline-block;
-  width: 11px;
-  height: 11px;
-  box-shadow: 0 0 0 1px #888;
-  vertical-align: middle;
-  margin-right: 7px;
-}
-.inspector .coords {
-  color: #fdac91;
-}
-.inspector small {
-  color: #bcbeb6;
-  font-size: 11px;
-}
-.guides span {
-  animation: drawGrid 0.6s ease-out both;
-  transform-origin: top;
-}
-@keyframes drawGrid {
-  from {
-    transform: scaleY(0);
-  }
-}
 .dialog.project {
   width: min(1120px, 96vw);
 }
@@ -729,7 +586,8 @@
   font-weight: 400;
 }
 .case[data-project='restaurant-pos'] h2 {
-  font-stretch: 75%;
+  font-family: var(--display);
+  font-weight: 400;
   text-transform: uppercase;
 }
 .dialog.menu .pad {
@@ -746,7 +604,7 @@
     column-gap: 8vw;
   }
   .dialog.menu nav {
-    grid-row: span 4;
+    grid-row: span 3;
   }
   .menu nav a {
     padding-block: 9px;
@@ -764,10 +622,28 @@
   .menu .pad > button {
     padding: 11px 0;
   }
-  .inspector {
-    font-size: 11px;
-  }
-  .inspector button.between {
-    font-size: 11px;
-  }
+}
+
+.dialog.menu {
+  color: var(--ink);
+  background:
+    linear-gradient(100deg, #190612ee, #2604188c),
+    url('/images/voile-1672.webp') center/cover;
+}
+.menu .dialog-bar {
+  background: #210611;
+}
+.menu nav a:hover,
+.menu .pad > button:hover {
+  color: var(--pink);
+  padding-left: 12px;
+}
+.menu nav a,
+.menu .pad > button {
+  transition: padding 0.25s;
+}
+.menu nav a {
+  font-family: var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0;
 }

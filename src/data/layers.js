@@ -30,7 +30,9 @@ export const layers = [
   ],
   [
     'Desktop',
-    { Electron: 'Packages a React workspace as a desktop application with access to local storage.' },
+    {
+      Electron: 'Packages a React workspace as a desktop application with access to local storage.',
+    },
   ],
   ['Infrastructure', { Docker: 'Packages applications and their dependencies in containers.' }],
   ['Deployment', { Vercel: 'Hosts these web interfaces and their public demo URLs.' }],
@@ -42,7 +44,7 @@ export const layers = [
 
       Postman: 'Exercises API requests, responses and validation.',
 
-      GSAP: 'Coordinates timelines, typography and camera movement on this portfolio.',
+      GSAP: 'Coordinates timelines, typography and scroll effects on this portfolio.',
     },
   ],
 ]
@@ -61,6 +63,8 @@ export function connections(selected) {
   return layers.flatMap(([, group]) =>
     group[selected]
       ? []
-      : Object.keys(group).filter((tech) => related(tech).some((project) => projects.includes(project))),
+      : Object.keys(group).filter((tech) =>
+          related(tech).some((project) => projects.includes(project)),
+        ),
   )
 }

@@ -2,32 +2,47 @@ import { Component, useLayoutEffect, useRef } from 'react'
 import { ArrowUpRight, X } from 'lucide-react'
 import { gsap, motionQuery } from '../../motion'
 export const num = (i) => String(i).padStart(2, '0')
-export function Monogram() {
+export function Ribbon() {
   return (
-    <svg className="mark" viewBox="0 0 69 42" aria-hidden="true">
-      <path d="M0 0H10V32H26V42H0ZM29 0H39V18L55 0H68L49 21L69 42H55L39 24V42H29Z" fill="currentColor" />
-      <path d="M57 15H66V24H57Z" fill="var(--signal)" />
+    <svg
+      className="mark"
+      viewBox="-32 -32 64 64"
+      fill="currentColor"
+      fillRule="evenodd"
+      aria-hidden="true"
+    >
+      {Array.from({ length: 8 }, (_, i) => (
+        <path
+          key={i}
+          transform={`rotate(${45 * i})`}
+          d="M0 0C-12-12-13-28 2-30C8-22 8-10 0 0ZM0 0Q8-19 1-26Q-6-17 0 0Z"
+        />
+      ))}
     </svg>
   )
 }
 export function External({ href, children, className = '', ...rest }) {
   return (
-    <a href={href} className={'inline ' + className} target="_blank" rel="noopener noreferrer" {...rest}>
+    <a
+      href={href}
+      className={'inline ' + className}
+      target="_blank"
+      rel="noopener noreferrer"
+      {...rest}
+    >
       {children}
       <ArrowUpRight size={16} />
     </a>
   )
 }
-export function SectionHead({ number, label, children }) {
+export function SectionHead({ label, children }) {
   return (
     <div className="section-head">
       <span className="eyebrow">
-        <b>{number}</b> / {label}
+        <Ribbon />
+        {label}
       </span>
-      <h2 data-reveal>
-        {children}
-        {!children.endsWith('?') && <i>.</i>}
-      </h2>
+      <h2 data-reveal>{children}</h2>
     </div>
   )
 }
@@ -39,9 +54,20 @@ export function Dialog({ label, close, children, variant = '' }) {
     el.querySelector('[data-first]')?.focus()
     const ctx = gsap.context(() => {
       if (!motionQuery.matches) return
-      gsap.from(el, { y: 18, opacity: 0, duration: 0.3, ease: 'power3.out', clearProps: 'all' })
+      gsap.from(el, {
+        y: 22,
+        clipPath: 'inset(0 0 100% 0)',
+        duration: 0.48,
+        ease: 'power3.out',
+        clearProps: 'transform,clipPath',
+      })
       if (variant === 'menu')
-        gsap.from(el.querySelectorAll('nav > *'), { y: 24, opacity: 0, stagger: 0.045, duration: 0.38 })
+        gsap.from(el.querySelectorAll('nav > *'), {
+          y: 24,
+          opacity: 0,
+          stagger: 0.045,
+          duration: 0.38,
+        })
     })
     return () => {
       ctx.revert()

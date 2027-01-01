@@ -1,7 +1,5 @@
 import { useRef, useState, useEffect } from 'react'
-import { ArrowDownRight, ArrowUpRight, ArrowDown, Globe2 } from 'lucide-react'
-import { SOCIAL_LINKS } from '../../data/socialLinks'
-import { External } from '../common/UI'
+import { ArrowDown, Globe2, MapPin } from 'lucide-react'
 import { usePortrait } from '../../motion'
 
 const time = new Intl.DateTimeFormat('en-US', {
@@ -25,83 +23,77 @@ export function LocalTime() {
   )
 }
 
+function WorkLink() {
+  return (
+    <a href="#work" className="seal magnet" aria-label="Explore work">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <defs>
+          <path id="circle" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1 -90 0" />
+        </defs>
+        <text id="work-arc">
+          <textPath
+            href="#circle"
+            startOffset="6%"
+            textLength="106"
+            lengthAdjust="spacingAndGlyphs"
+          >
+            EXPLORE WORK
+          </textPath>
+        </text>
+        <use href="#work-arc" transform="rotate(180 60 60)" />
+        <path d="M10 54 Q11 60 16 60 Q11 60 10 66 Q9 60 4 60 Q9 60 10 54Z M110 54 Q111 60 116 60 Q111 60 110 66 Q109 60 104 60 Q109 60 110 54Z" />
+      </svg>
+      <ArrowDown />
+    </a>
+  )
+}
 export default function HeroSection() {
   const area = useRef(null)
   usePortrait(area)
   return (
-    <section
-      className="hero"
-      id="home"
-      ref={area}
-      data-component="HeroSection"
-      data-note="The portrait and the gallery are separate WebP layers. GSAP moves them at different speeds without changing the shape of the face."
-    >
-      <div className="gallery">
+    <section className="hero" id="home" ref={area}>
+      <img
+        className="silk"
+        alt=""
+        fetchpriority="high"
+        src="/images/voile-1672.webp"
+        srcSet="/images/voile-960.webp 960w, /images/voile-1672.webp 1672w"
+        sizes="100vw"
+        width="1672"
+        height="941"
+      />
+      <div className="spotlight" aria-hidden="true" />
+      <h1 aria-label="Luqman Khan">
+        <svg viewBox="0 0 1300 227" aria-hidden="true" preserveAspectRatio="none">
+          <text x="-6" y="209" textLength="1307" lengthAdjust="spacingAndGlyphs">
+            {Array.from('LUQMAN KHAN').map((letter, i) => (
+              <tspan key={i}>{letter}</tspan>
+            ))}
+          </text>
+        </svg>
+      </h1>
+      <div className="portrait">
         <img
-          className="architecture"
-          alt=""
+          width="780"
+          height="1036"
           fetchpriority="high"
-          src="/images/gallery-1672.webp"
-          srcSet="/images/gallery-900.webp 900w, /images/gallery-1672.webp 1672w"
-          sizes="100vw"
-          width="1672"
-          height="941"
+          srcSet="/images/luqman-small.webp 538w, /images/luqman.webp 780w"
+          sizes="(max-width: 760px) 115vw, 42vw"
+          src="/images/luqman.webp"
+          alt="Luqman Khan in a black sweater"
         />
-        <div className="sunlight" aria-hidden="true" />
-        <div className="wrap hero-grid grid">
-          <div className="intro">
-            <div className="folio mono">
-              <span /> Personal portfolio <i /> 2027
-            </div>
-            <h1 aria-label="Luqman Khan">
-              <span>
-                <strong>Luqman</strong>
-              </span>
-              <span>
-                <strong>
-                  Khan<i>.</i>
-                </strong>
-              </span>
-            </h1>
-            <div className="role">Full-Stack Developer</div>
-            <p className="statement">
-              I build web and desktop applications, from the first screen to the systems behind it.
-            </p>
-            <div className="actions">
-              <a href="#work" className="btn primary magnet">
-                Explore My Work <ArrowDownRight size={19} />
-              </a>
-              <a href="#contact" className="talk">
-                Let’s Talk <ArrowUpRight size={19} />
-              </a>
-            </div>
-          </div>
-          <div className="portrait">
-            <img
-              width="780"
-              height="1036"
-              fetchpriority="high"
-              srcSet="/images/luqman-small.webp 538w, /images/luqman.webp 780w"
-              sizes="(max-width: 760px) 68vw, 40vw"
-              src="/images/luqman.webp"
-              alt="Luqman Khan in a black sweater"
-            />
-          </div>
-        </div>
       </div>
-      <div className="hero-foot wrap">
-        <LocalTime />
-        <a className="scroll mono" href="#work">
-          <ArrowDown size={17} />
-          Scroll to explore
-        </a>
-        <div className="socials">
-          {SOCIAL_LINKS.slice(0, 2).map(({ label, href }) => (
-            <External href={href} key={label}>
-              {label}
-            </External>
-          ))}
+      <div className="hero-base wrap">
+        <div className="role">
+          Full-Stack
+          <br />
+          <em>Developer</em>
+          <span>
+            <MapPin size={16} />
+            Karachi, Pakistan
+          </span>
         </div>
+        <WorkLink />
       </div>
     </section>
   )
