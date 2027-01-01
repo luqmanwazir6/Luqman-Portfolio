@@ -3,14 +3,14 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Flip } from 'gsap/Flip'
 import { SplitText } from 'gsap/SplitText'
-import Lenis from 'lenis'
-import 'lenis/dist/lenis.css'
+import { CustomEase } from 'gsap/CustomEase'
 
-gsap.registerPlugin(ScrollTrigger, Flip, SplitText)
+gsap.registerPlugin(ScrollTrigger, Flip, SplitText, CustomEase)
+CustomEase.create('reveal', '0.22,0.78,0.18,1')
 export { gsap, ScrollTrigger, Flip }
 export const motionQuery = matchMedia('(prefers-reduced-motion: no-preference)')
 const fine = '(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)'
-const ease = 'power3.out'
+const ease = 'reveal'
 const settle = { duration: 0.7, ease, clearProps: 'transform,opacity' }
 
 export function useMotion() {
@@ -56,34 +56,50 @@ export function useMotion() {
             }),
         }),
       )
-      gsap.to('.about-photo img', {
-        yPercent: 9,
-        ease: 'none',
-        scrollTrigger: { trigger: '.about-photo', scrub: true },
-      })
-      gsap.from('footer .mark path:first-child', {
-        strokeDasharray: 1,
-        strokeDashoffset: 1,
-        duration: 1,
-        scrollTrigger: { trigger: 'footer', start: 'top 96%' },
-      })
-      const ro = new ResizeObserver(() => ScrollTrigger.refresh())
-      ro.observe(document.querySelector('main'))
+      const photo = document.querySelector('.about-photo img')
+      const reveal = () => {
+        const tween = gsap.from(photo, {
+          scale: 1.05,
+          clipPath: 'inset(8% 0 8% 0)',
+          ease,
+          duration: 1,
+          clearProps: 'transform,clipPath',
+          scrollTrigger: { trigger: photo.parentElement, start: 'top 94%', once: true },
+        })
+        return tween
+      }
+      let portrait
+      const loaded = () => {
+        if (!portrait) portrait = reveal()
+      }
+      if (photo.naturalWidth) loaded()
+      photo.addEventListener('load', loaded)
+      gsap.utils.toArray('.section-head b').forEach((el) =>
+        gsap.from(el, {
+          opacity: 0,
+          x: -10,
+          ...settle,
+          scrollTrigger: { trigger: el, start: 'top 97%', once: true },
+        }),
+      )
+      gsap.fromTo(
+        'footer .mark path:first-child',
+        { strokeDasharray: 1, strokeDashoffset: 1 },
+        {
+          strokeDashoffset: 0,
+          clearProps: 'strokeDashoffset,strokeDasharray',
+          duration: 1,
+          scrollTrigger: { trigger: 'footer', start: 'top 96%' },
+        },
+      )
       return () => {
-        ro.disconnect()
+        photo.removeEventListener('load', loaded)
+        portrait?.scrollTrigger?.kill()
+        portrait?.revert()
         titles.forEach((s) => s.revert())
       }
     })
     media.add(fine, () => {
-      const lenis = new Lenis({
-        lerp: 0.16,
-        smoothWheel: true,
-        anchors: { offset: 0 },
-        stopInertiaOnNavigate: true,
-      })
-      const drive = (t) => lenis.raf(t * 1000)
-      gsap.ticker.add(drive)
-      lenis.on('scroll', ScrollTrigger.update)
       const move = (e) => {
         const target = e.currentTarget
         const r = target.getBoundingClientRect()
@@ -101,8 +117,6 @@ export function useMotion() {
         el.addEventListener('pointerleave', move)
       })
       return () => {
-        gsap.ticker.remove(drive)
-        lenis.destroy()
         buttons.forEach((el) => {
           el.removeEventListener('pointermove', move)
           el.removeEventListener('pointerleave', move)
@@ -119,6 +133,11 @@ export function usePortrait(area, dial) {
     const media = gsap.matchMedia()
     const el = area.current
     media.add(fine, () => {
+      gsap.fromTo(
+        '.about-photo',
+        { y: 5 },
+        { y: -5, ease: 'none', scrollTrigger: { trigger: '.about-photo', scrub: true } },
+      )
       const portrait = el.querySelector('.portrait')
       const colour = el.querySelector('.natural')
       const lens = el.querySelector('.lens')
@@ -150,6 +169,15 @@ export function usePortrait(area, dial) {
         x(e.clientX - box.x)
         y(e.clientY - box.y)
       }
+      const rest = () => {
+        dial.current.x = dial.current.y = 0
+        dial.current.draw?.()
+        rotateX(0)
+        rotateY(0)
+        drift(0)
+        slide(0)
+      }
+      el.addEventListener('pointerleave', rest)
       el.addEventListener('pointermove', onMove)
       gsap.to('.focus', {
         yPercent: -14,
@@ -157,7 +185,10 @@ export function usePortrait(area, dial) {
         ease: 'none',
         scrollTrigger: { trigger: el, start: 'top top', end: 'bottom top', scrub: true },
       })
-      return () => el.removeEventListener('pointermove', onMove)
+      return () => {
+        el.removeEventListener('pointerleave', rest)
+        el.removeEventListener('pointermove', onMove)
+      }
     })
     return () => media.revert()
   }, [area, dial])

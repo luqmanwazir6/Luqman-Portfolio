@@ -69,14 +69,17 @@ export default function CvModal({ isOpen, copyToClipboard, onShowToast }) {
           const ctx = canvas.getContext('2d', { alpha: false })
           await page.render({ canvasContext: ctx, viewport: renderViewport }).promise
 
+          if (cancelled) break
           pageWrap.appendChild(canvas)
           container.appendChild(pageWrap)
         }
 
         if (!cancelled) setStatus('ready')
       } catch (err) {
-        console.error('CvModal PDF render error:', err)
-        if (!cancelled) setStatus('fallback')
+        if (!cancelled) {
+          console.warn('CV preview unavailable', err.name)
+          setStatus('fallback')
+        }
       }
     }
 
@@ -136,7 +139,7 @@ export default function CvModal({ isOpen, copyToClipboard, onShowToast }) {
           </div>
         </div>
 
-        <div className="cv-modal-body">
+        <div className="cv-modal-body" aria-busy={status === 'loading'}>
           {status === 'loading' && (
             <div className="cv-pdf-loading" role="status" aria-live="polite">
               <span className="loading-spinner" aria-hidden="true" />

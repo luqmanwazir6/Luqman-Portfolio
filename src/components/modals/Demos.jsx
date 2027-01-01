@@ -62,7 +62,7 @@ function Order() {
             <div className="slot">
               <div className="ticket mono">
                 <b>TABLE 04 · DINE IN</b>
-                <p>Sample receipt</p>
+                <p>Sample receipt · #0042</p>
                 {menu.map(
                   ([label, price], i) =>
                     items[i] > 0 && (
@@ -91,19 +91,22 @@ function Order() {
 }
 
 function Scholarship() {
-  const steps = [
-    ['Personal info', 'Sara A. · Class 10'],
-    ['Marks', 'Previous exam · 84%'],
-    ['Documents', 'Marks sheet · PDF attached'],
-    ['Fee proof', 'JazzCash · Receipt attached'],
+  const steps = ['Personal info', 'Marks', 'Documents', 'Fee proof']
+  const choices = [
+    ['Sara A. · Class 10', 'Ali R. · Class 12'],
+    ['84%', '89%', '92%'],
+    ['Marks sheet · PDF', 'Marks sheet · Scan'],
+    ['JazzCash · Receipt', 'Bank transfer · Receipt'],
   ]
+  const defaults = choices.map((options) => options[0])
+  const [draft, edit] = useState(defaults)
   const [state, save] = useState(0)
   const [step, setStep] = useState(0)
   return (
     <>
       <h3>Apply for a scholarship</h3>
       <div className="flow">
-        {steps.map(([label], i) => (
+        {steps.map((label, i) => (
           <button
             key={label}
             disabled={i > state || state >= 4}
@@ -115,16 +118,27 @@ function Scholarship() {
         ))}
       </div>
       <div className="meter">
-        <div style={{ width: state * 25 + '%' }} />
+        <div style={{ width: Math.min(4, state) * 25 + '%' }} />
       </div>
       <div className="demo-step" aria-live="polite" key={state + '-' + step}>
         {state < 4 ? (
           <>
-            <b>{steps[step][1]}</b>
-            <p>{state ? 'Draft autosaved in this demo' : 'Step 1 of 4 · Sample student'}</p>
+            <label>
+              {steps[step]}
+              <select
+                value={draft[step]}
+                onChange={(e) => edit(draft.map((value, j) => (step === j ? e.target.value : value)))}
+              >
+                {choices[step].map((option) => (
+                  <option key={option}>{option}</option>
+                ))}
+              </select>
+            </label>
+            <p>{state ? 'Saved for this preview' : 'Step 1 of 4 · Sample student'}</p>
           </>
         ) : (
           <>
+            <p>{draft.join(' / ')}</p>
             <b>Application SM-042 · {state === 4 ? 'In review' : 'Documents verified'}</b>
             <p>
               {state === 4
@@ -139,6 +153,7 @@ function Scholarship() {
         onClick={() => {
           if (state === 5) {
             setStep(0)
+            edit(defaults)
             save(0)
           } else if (state === 4) save(5)
           else {
@@ -187,13 +202,15 @@ const clinic = [
   ],
   [
     'Billing',
-    'Invoice 003 · PKR 800',
+    'Invoice 003 · A. Noor',
     'The consultation is added to the bill. The desktop app stores the visit and invoice locally in SQLite.',
   ],
 ]
 function Journey({ food }) {
   const steps = food ? handoffs : clinic
   const [i, go] = useState(0)
+  const [fee, setFee] = useState(false)
+  const [paid, pay] = useState(false)
   const [urdu, toggle] = useState(false)
   return (
     <>
@@ -211,7 +228,7 @@ function Journey({ food }) {
         ))}
       </div>
       <div className="meter">
-        <div style={{ width: (i + 1) * 25 + '%' }} />
+        <div style={{ width: (i + 1) * 25 + '%' }}>{food && <span className="parcel" />}</div>
       </div>
       <div className="demo-step" key={i} aria-live="polite">
         <b>{steps[i][1]}</b>
@@ -222,13 +239,46 @@ function Journey({ food }) {
         ) : (
           <p>{steps[i][2]}</p>
         )}
+        {!food && i === 3 && (
+          <div className="billing">
+            <span>Consultation · PKR 800</span>
+            <label>
+              <input
+                type="checkbox"
+                checked={fee}
+                disabled={paid}
+                onChange={(e) => setFee(e.target.checked)}
+              />{' '}
+              Include registration · PKR 100
+            </label>
+            <output>
+              {paid ? 'Paid in cash' : 'Amount due'} · PKR {fee ? 900 : 800}
+            </output>
+            {paid ? (
+              <small>Invoice saved in this preview. No data was sent.</small>
+            ) : (
+              <button className="btn outline" onClick={() => pay(true)}>
+                Record cash payment
+              </button>
+            )}
+          </div>
+        )}
         {food && i === 0 && (
           <button className="text" onClick={() => toggle(!urdu)}>
             Voice transcript · {urdu ? 'Switch to English' : 'Switch to Urdu'}
           </button>
         )}
       </div>
-      <button className="btn primary" onClick={() => go((i + 1) % 4)}>
+      <button
+        className="btn primary"
+        onClick={() => {
+          if (i === 3) {
+            pay(false)
+            setFee(false)
+          }
+          go((i + 1) % 4)
+        }}
+      >
         {i === 3 ? 'Start again' : 'Next · ' + steps[i + 1][0]}
       </button>
     </>
@@ -243,7 +293,7 @@ export default function Demos({ id }) {
   }[id]
   return demo ? (
     <section className="demo">
-      <div className="eyebrow">Interactive demo / Sample data</div>
+      <div className="eyebrow">Interactive demo / Sample data only</div>
       {demo}
     </section>
   ) : null

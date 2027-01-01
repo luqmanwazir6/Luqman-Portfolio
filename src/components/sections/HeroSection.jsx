@@ -55,6 +55,15 @@ export default function HeroSection({ open }) {
   const dial = useRef({ x: 0, y: 0 })
   const [ready, activate] = useState(false)
   usePortrait(area, dial)
+  useEffect(() => {
+    const start = () => activate(true)
+    window.addEventListener('keydown', start, { once: true })
+    window.addEventListener('pointermove', start, { once: true })
+    return () => {
+      window.removeEventListener('keydown', start)
+      window.removeEventListener('pointermove', start)
+    }
+  }, [])
   return (
     <section
       className="wrap hero"

@@ -9,6 +9,7 @@ import Stack from './components/sections/Stack'
 import CertificatesSection from './components/sections/CertificatesSection'
 import ContactSection from './components/sections/ContactSection'
 import { Boundary, Dialog } from './components/common/UI'
+import { navigate, useNavigation } from './navigation'
 import { useMotion } from './motion'
 import './index.css'
 import './styles/sections.css'
@@ -41,6 +42,7 @@ export default function App() {
   const inspect = () => setMode((v) => !v)
   const theme = () => setDark((v) => !v)
   useMotion()
+  useNavigation()
   useEffect(() => {
     const mode = dark ? 'dark' : 'light'
     document.documentElement.dataset.theme = mode
@@ -67,8 +69,8 @@ export default function App() {
   const request = (p) => {
     setInquiry({ title: p.title })
     close()
+    navigate('contact')
     requestAnimationFrame(() => {
-      document.getElementById('contact').scrollIntoView()
       document.getElementById('user-name').focus({ preventScroll: true })
     })
   }
@@ -142,7 +144,7 @@ export default function App() {
               {type === 'recruit' && <Recruiter open={open} />}
               {type === 'menu' && (
                 <div className="pad">
-                  <Links close={close} />
+                  <Links close={close} active={item} />
                   <button onClick={() => open('resume')}>Resume</button>
                   <button onClick={() => open('recruit')}>Recruiter View</button>
                   <button

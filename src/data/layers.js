@@ -50,6 +50,15 @@ export function related(name) {
       p.tech.includes(name) ||
       p.additionalTech?.includes(name) ||
       (name === 'Vercel' && p.demo?.includes('.vercel.app')) ||
-      (['Git', 'GitHub', 'REST APIs', 'JavaScript'].includes(name) && p.github),
+      (['Git', 'GitHub'].includes(name) && p.github),
+  )
+}
+
+export function connections(selected) {
+  const projects = related(selected)
+  return layers.flatMap(([, group]) =>
+    group[selected]
+      ? []
+      : Object.keys(group).filter((tech) => related(tech).some((project) => projects.includes(project))),
   )
 }

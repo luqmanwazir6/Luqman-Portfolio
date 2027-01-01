@@ -1,12 +1,13 @@
 import { useLayoutEffect, useState, useRef } from 'react'
-import { X } from 'lucide-react'
+import { X, ChevronDown } from 'lucide-react'
 import { Flip, motionQuery } from '../motion'
 export default function Inspector({ exit }) {
   const [info, set] = useState({})
+  const [folded, fold] = useState(() => matchMedia('(max-width:760px)').matches)
   const panel = useRef(null)
   useLayoutEffect(() => {
     const regions = [...document.querySelectorAll('[data-component]')]
-    let frame, selected
+    let frame, selected, previous
     const update = () => {
       const region =
         regions.filter((node) => node.getBoundingClientRect().top < innerHeight * 0.42).at(-1) ||
@@ -23,23 +24,30 @@ export default function Inspector({ exit }) {
         grid.columnGap + ' gap',
         spacing.paddingTop + ' top padding',
       ].join(' · ')
-      set((prev) =>
-        prev.text === text && prev.name === region.dataset.component
-          ? prev
-          : {
-              text,
-              name: region.dataset.component,
-              detail: region.dataset.note,
-              type:
-                style.fontFamily.split(',')[0] +
-                ' ' +
-                parseFloat(style.fontSize).toFixed(1) +
-                ' / ' +
-                parseFloat(style.lineHeight).toFixed(1) +
-                ' px · ' +
-                style.fontWeight,
-            },
-      )
+      const id = [
+        text,
+        region.dataset.component,
+        style.fontSize,
+        style.lineHeight,
+        grid.gridTemplateColumns,
+      ].join('|')
+      if (previous === id) return
+      previous = id
+      set({
+        col: parseFloat(grid.gridTemplateColumns),
+        gap: parseFloat(grid.columnGap),
+        text,
+        name: region.dataset.component,
+        detail: region.dataset.note,
+        type:
+          style.fontFamily.split(',')[0] +
+          ' ' +
+          parseFloat(style.fontSize).toFixed(1) +
+          ' / ' +
+          parseFloat(style.lineHeight).toFixed(1) +
+          ' px · ' +
+          style.fontWeight,
+      })
       if (selected !== region) {
         selected?.removeAttribute('data-active')
         region.setAttribute('data-active', '')
@@ -73,20 +81,38 @@ export default function Inspector({ exit }) {
     <>
       <div className="guides grid wrap" aria-hidden="true">
         {Array.from({ length: 12 }, (_, i) => (
-          <span key={i} />
+          <span key={i}>
+            {i === 0 && info.col && (
+              <svg key={info.name + info.col} width={info.col + info.gap} height="24">
+                <path
+                  pathLength="1"
+                  d={`M1 4v14 M1 11H${info.col} M${info.col} 4v14 M${info.col} 11h${info.gap} M${info.col + info.gap - 1} 4v14`}
+                />
+              </svg>
+            )}
+          </span>
         ))}
       </div>
       <aside className="inspector mono" ref={panel}>
         <div className="between">
-          <b>Engineering / {info.name}</b>
+          <button className="between" aria-expanded={!folded} onClick={() => fold((v) => !v)}>
+            <b>Engineering / {info.name}</b>
+            <ChevronDown size={16} />
+          </button>
           <button className="icon" onClick={exit} aria-label="Exit engineering mode">
             <X />
           </button>
         </div>
-        <div>{info.text}</div>
-        <div>{info.type}</div>
-        <p>{info.detail}</p>
-        <a href="#stack">Technology map ↗</a>
+        {!folded && (
+          <>
+            <div>
+              {info.col?.toFixed(1)} px column · {info.text}
+            </div>
+            <div>{info.type}</div>
+            <p>{info.detail}</p>
+            <a href="#stack">Technology map ↗</a>
+          </>
+        )}
       </aside>
     </>
   )

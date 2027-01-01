@@ -120,6 +120,7 @@ export const PROJECTS = [
     image: 'health-finder.jpg',
     iconKey: 'health',
     tech: ['React', 'Node.js', 'Express', 'MongoDB'],
+    additionalTech: ['JavaScript', 'REST APIs'],
     github: 'https://github.com/luqmanwazir6/D.I.Khan-Health-Finder-Backend',
     shortDescription:
       'Web platform designed to help users discover healthcare services and information.',
@@ -146,6 +147,7 @@ export const PROJECTS = [
     image: 'service-finder.jpg',
     iconKey: 'services',
     tech: ['React', 'Node.js', 'Express', 'MongoDB'],
+    additionalTech: ['JavaScript', 'REST APIs'],
     shortDescription: 'Community portal for discovering verified technicians and local home services.',
     description:
       'Full-stack community portal connecting residents with verified local technicians, medical providers, and professional home services through structured filtering.',

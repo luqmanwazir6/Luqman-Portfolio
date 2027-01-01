@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, existsSync } from 'node:fs'
 import { PROJECTS } from '../src/data/projects.js'
 import { projectStory, orderTotal } from '../src/data/stories.js'
-import { related } from '../src/data/layers.js'
+import { related, connections } from '../src/data/layers.js'
 import { CV_PDF_BASE64 } from '../src/data/cvPdfData.js'
 import * as creds from '../src/data/certificates.js'
 
@@ -32,6 +32,9 @@ test('Only documented relationships appear', () => {
   )
   assert.equal(related('PostgreSQL').length, 0)
   assert.equal(related('React').length, 8)
+  assert.ok(connections('MongoDB').includes('Express'))
+  assert.ok(!connections('MongoDB').includes('Electron'))
+  assert.deepEqual(connections('Docker'), [])
 })
 test('POS total follows the quantities', () => {
   assert.equal(orderTotal([0, 0, 0, 0]), 0)

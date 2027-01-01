@@ -49,6 +49,7 @@ export default function Recruiter({ open }) {
             {p.title} <ArrowUpRight size={15} />
           </b>
           <small>{p.shortDescription}</small>
+          <small className="mono">{p.tech.join(' / ')}</small>
         </button>
       ))}
       {['experience', 'education'].map((t) => (

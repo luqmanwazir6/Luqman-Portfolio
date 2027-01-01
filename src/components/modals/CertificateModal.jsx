@@ -7,11 +7,13 @@ export default function CertificateModal({ cert }) {
   const [i, set] = useState(certificates.indexOf(cert))
   const [zoom, scale] = useState(1)
   const [full, toggle] = useState(false)
+  const [error, fail] = useState(null)
   const area = useRef(null)
   const count = certificates.length
   const c = certificates[i]
   useEffect(() => {
     const key = (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return
       if (e.key === 'ArrowRight') set((n) => (n + 1) % count)
       if (e.key === 'ArrowLeft') set((n) => (n + count - 1) % count)
       if (e.key === '+') scale((z) => Math.min(3, z + 0.5))
@@ -69,12 +71,23 @@ export default function CertificateModal({ cert }) {
         </button>
       </div>
       <div className="scan" tabIndex={0} ref={area}>
-        <img
-          key={c.id}
-          style={{ width: zoom * 100 + '%', height: zoom * 100 + '%' }}
-          src={'/certificates/' + c.image}
-          alt={c.title + ' issued by ' + c.issuer}
-        />
+        {error === c.image ? (
+          <p role="alert" className="pad">
+            This scan could not load.{' '}
+            <button className="text" onClick={() => fail(null)}>
+              Try again
+            </button>
+          </p>
+        ) : (
+          <img
+            key={c.image}
+            onError={() => fail(c.image)}
+            onLoad={(e) => e.target.classList.add('loaded')}
+            style={{ width: zoom * 100 + '%', height: zoom * 100 + '%' }}
+            src={'/certificates/' + c.image}
+            alt={c.title + ' issued by ' + c.issuer}
+          />
+        )}
       </div>
       <div className="pad" aria-live="polite">
         <h2>{c.title}</h2>

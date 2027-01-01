@@ -16,10 +16,12 @@ export function About() {
     >
       <div className="about-photo">
         <DeferredImage
-          width="940"
-          height="1249"
-          src="/images/luqman-window.webp"
-          alt="Muhammad Luqman seated by a sunlit window"
+          width="1122"
+          height="1402"
+          src="/images/muhammad-luqman-karachi-about.webp"
+          srcSet="/images/muhammad-luqman-karachi-about-480.webp 480w, /images/muhammad-luqman-karachi-about-800.webp 800w, /images/muhammad-luqman-karachi-about.webp 1122w"
+          sizes="(max-width:760px) 89vw, (max-width:1900px) 37vw, 690px"
+          alt="Muhammad Luqman seated by a sunlit window overlooking the Karachi coastline"
         />
       </div>
       <div className="bio">
@@ -32,10 +34,9 @@ export function About() {
           they need to see next.
         </p>
         <p>
-          At Saylani, I teach full-stack development and work through bugs with students. In my own
-          projects I like questions that start with a real constraint. What happens to a half-finished
-          scholarship form when a student has to put down their phone? Can a clinic still issue a bill
-          when the internet goes down?
+          I teach full-stack development at Saylani. My projects often start with a question from daily
+          life. Can a student pause a scholarship application on their phone without losing their work?
+          Can a clinic issue a bill when the internet goes down?
         </p>
         <div id="services">
           {SERVICES.map((s) => (

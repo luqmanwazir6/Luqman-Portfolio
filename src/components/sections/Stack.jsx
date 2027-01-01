@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useState, useMemo } from 'react'
 import { Minus, Plus } from 'lucide-react'
-import { layers, related } from '../../data/layers'
+import { layers, related, connections } from '../../data/layers'
 import { SectionHead, num } from '../common/UI'
 import Viewport from '../three/Viewport'
 
@@ -10,6 +10,7 @@ export default function Stack({ open }) {
   const [flat, change] = useState(false)
   const [interactive, enable] = useState(false)
   const projects = related(name)
+  const linked = useMemo(() => connections(name), [name])
   const role = layers.find(([, group]) => group[name])[1][name]
   const controls = (
     <div className="layer-list">
@@ -20,7 +21,12 @@ export default function Stack({ open }) {
           </span>
           <div>
             {Object.keys(group).map((tech) => (
-              <button key={tech} aria-pressed={name === tech} onClick={() => set(tech)}>
+              <button
+                key={tech}
+                data-linked={linked.includes(tech)}
+                aria-pressed={name === tech}
+                onClick={() => set(tech)}
+              >
                 {tech}
               </button>
             ))}
@@ -50,6 +56,7 @@ export default function Stack({ open }) {
                   type="map"
                   onAvailability={enable}
                   selected={name}
+                  linked={linked}
                   select={set}
                   zoom={zoom}
                   fallback={controls}
@@ -63,6 +70,15 @@ export default function Stack({ open }) {
                 </button>
                 {!flat && (
                   <div>
+                    <button
+                      className="text"
+                      onClick={() => {
+                        scale(1)
+                        set('React')
+                      }}
+                    >
+                      Reset view
+                    </button>{' '}
                     <button
                       aria-label="Zoom out"
                       className="icon"
@@ -106,6 +122,7 @@ export default function Stack({ open }) {
             </select>
             <div aria-live="polite">
               <p>{role}</p>
+              {linked.length > 0 && <p className="connections">Used with {linked.join(' · ')}</p>}
               <span className="mono">Related work</span>
               <div className="related">
                 {projects.map((p) => (

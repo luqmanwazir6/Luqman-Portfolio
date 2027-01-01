@@ -5,6 +5,11 @@ import { Monogram } from '../common/UI'
 export function Links({ close, active }) {
   return (
     <nav aria-label="Main navigation">
+      {close && (
+        <a href="#home" aria-current={active === 'home' ? 'location' : undefined} onClick={close}>
+          Home
+        </a>
+      )}
       {NAV_ITEMS.map((item) => (
         <a
           key={item.id}
@@ -29,24 +34,48 @@ export default function Navbar({ open, dark, theme, engineering, inspect }) {
   const [active, setActive] = useState('')
   useEffect(() => {
     const items = NAV_ITEMS.map((n) => document.getElementById(n.id))
+    const header = document.querySelector('.top')
+    let last
     const check = () => {
+      header.style.setProperty(
+        '--read',
+        Math.max(
+          0,
+          Math.min(1, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)),
+        ),
+      )
       const current = items
         .filter((el) => el.getBoundingClientRect().top <= window.innerHeight * 0.4)
         .at(-1)
-      setActive(
+      const next =
         window.scrollY + innerHeight >= document.documentElement.scrollHeight - 3
           ? 'contact'
-          : current?.id,
-      )
+          : current?.id || 'home'
+      if (last !== next) {
+        setActive(next)
+        last = next
+      }
     }
     check()
     window.addEventListener('scroll', check, { passive: true })
-    return () => window.removeEventListener('scroll', check)
+    const ro = new ResizeObserver(check)
+    ro.observe(document.querySelector('main'))
+    window.addEventListener('resize', check)
+    return () => {
+      ro.disconnect()
+      window.removeEventListener('resize', check)
+      window.removeEventListener('scroll', check)
+    }
   }, [])
   return (
     <header className="top">
       <div className="wrap toolbar">
-        <a className="brand" href="#home" aria-label="Muhammad Luqman home">
+        <a
+          className="brand"
+          aria-current={active === 'home' ? 'location' : undefined}
+          href="#home"
+          aria-label="Muhammad Luqman home"
+        >
           <Monogram />
         </a>
         <Links active={active} />
@@ -57,7 +86,7 @@ export default function Navbar({ open, dark, theme, engineering, inspect }) {
           <button
             className="icon engineer"
             aria-label="Engineering mode"
-            title="Design / Engineering"
+            data-tip={engineering ? 'Design mode' : 'Engineering mode'}
             aria-pressed={engineering}
             onClick={inspect}
           >
@@ -65,6 +94,7 @@ export default function Navbar({ open, dark, theme, engineering, inspect }) {
           </button>
           <button
             className="icon"
+            data-tip={dark ? 'Light theme' : 'Dark theme'}
             onClick={theme}
             aria-label={'Switch to ' + (dark ? 'light' : 'dark') + ' mode'}
           >
@@ -72,7 +102,7 @@ export default function Navbar({ open, dark, theme, engineering, inspect }) {
           </button>
           <button
             className="icon finder"
-            title="Commands (Ctrl / ⌘ K)"
+            data-tip="Commands (Ctrl / ⌘ K)"
             aria-label="Open command palette"
             onClick={() => open('commands')}
           >
@@ -81,7 +111,7 @@ export default function Navbar({ open, dark, theme, engineering, inspect }) {
           <button className="recruit" onClick={() => open('recruit')}>
             Recruiter View <ArrowUpRight size={15} />
           </button>
-          <button className="icon hamburger" aria-label="Open menu" onClick={() => open('menu')}>
+          <button className="icon hamburger" aria-label="Open menu" onClick={() => open('menu', active)}>
             <Menu />
           </button>
         </div>

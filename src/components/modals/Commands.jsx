@@ -1,3 +1,4 @@
+import { navigate } from '../../navigation'
 import { useState, useEffect, useRef } from 'react'
 import { CornerDownLeft } from 'lucide-react'
 import { PROJECTS } from '../../data/projects'
@@ -11,11 +12,7 @@ export default function Commands({ open, close, inspect, theme, copy }) {
   useEffect(() => {
     list.current.previousElementSibling.focus()
   }, [])
-  const go = (id) => () =>
-    requestAnimationFrame(() => {
-      location.hash = id
-      document.getElementById(id)?.scrollIntoView()
-    })
+  const go = (id) => () => navigate(id)
   const commands = [
     ['Go to Home', go('home')],
     ['Explore Projects', go('work')],
@@ -86,6 +83,7 @@ export default function Commands({ open, close, inspect, theme, copy }) {
             id={'cmd' + i}
             aria-selected={active === i}
             tabIndex={-1}
+            onPointerMove={() => choose(i)}
             onClick={() => run(i)}
           >
             {label}
@@ -93,6 +91,7 @@ export default function Commands({ open, close, inspect, theme, copy }) {
           </button>
         ))}
       </div>
+      <small>↑ ↓ Choose · Enter Open · Esc Close</small>
       {!commands.length && <p role="status">No matching commands</p>}
     </div>
   )

@@ -1,107 +1,64 @@
-import { Canvas, useThree, useFrame, useLoader } from '@react-three/fiber'
-import { useEffect, useLayoutEffect, useMemo, useRef, Suspense } from 'react'
+import { Canvas, useThree, useFrame } from '@react-three/fiber'
+import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import {
   CanvasTexture,
-  TextureLoader,
+  Shape,
+  CubicBezierCurve3,
   SRGBColorSpace,
   Vector3,
   MathUtils,
   BufferGeometry,
-  LineDashedMaterial,
+  LineBasicMaterial,
   Line,
 } from 'three'
 import { RoundedBox } from '@react-three/drei/core/RoundedBox'
 import { layers } from '../../data/layers'
 import { gsap } from '../../motion'
+import Device from './Device'
 
-function Screen({ src }) {
-  const texture = useLoader(TextureLoader, src)
-  const ref = useRef(null)
-  const invalidate = useThree((s) => s.invalidate)
-  useLayoutEffect(() => {
-    texture.colorSpace = SRGBColorSpace
-    texture.anisotropy = 4
-    const tween = gsap.from(ref.current.material.color, {
-      r: 0.28,
-      g: 0.28,
-      b: 0.28,
-      duration: 0.42,
-      onUpdate: invalidate,
-    })
-    return () => {
-      tween.kill()
-      texture.dispose()
-      useLoader.clear(TextureLoader, src)
-    }
-  }, [texture, src, invalidate])
-  return (
-    <mesh position={[0, 0, 0.116]} ref={ref}>
-      <planeGeometry args={[6, 3.35]} />
-      <meshBasicMaterial toneMapped={false} map={texture} />
-    </mesh>
-  )
+function letter(vertices) {
+  const shape = new Shape()
+  vertices.forEach(([x, y], i) => shape[i ? 'lineTo' : 'moveTo'](x - 38, y - 20))
+  shape.closePath()
+  return shape
 }
-
-function Device({ src, view }) {
-  const body = useRef(null)
-  const { camera, invalidate, size } = useThree()
-  const state = useRef({ x: 0, y: 0 })
-  useLayoutEffect(() => {
-    view.current.draw = invalidate
-    const current = view.current
-    return () => {
-      delete current.draw
-    }
-  }, [view, invalidate])
-  useFrame((_, delta) => {
-    const progress = view.current.progress - 0.5
-    const target = progress * 2.1
-    const dt = Math.min(delta, 0.05)
-    camera.position.x = MathUtils.damp(camera.position.x, target, 6, dt)
-    camera.position.z = Math.max(7.45, (9.85 * size.height) / size.width) + Math.abs(progress) * 0.85
-    camera.lookAt(0, 0, 0)
-    const r = body.current.rotation
-    const rx = state.current.y - 0.055,
-      ry = state.current.x - 0.14 + progress * 0.34
-    r.y = MathUtils.damp(r.y, ry, 7, dt)
-    r.x = MathUtils.damp(r.x, rx, 7, dt)
-    if (Math.abs(r.y - ry) + Math.abs(r.x - rx) + Math.abs(target - camera.position.x) > 0.001)
-      invalidate()
-  })
+const initials = [
+  letter([
+    [0, 0],
+    [0, 39],
+    [9, 39],
+    [20, 23],
+    [31, 39],
+    [40, 39],
+    [40, 0],
+    [31, 0],
+    [31, 24],
+    [20, 8],
+    [9, 24],
+    [9, 0],
+  ]),
+  letter([
+    [45, 0],
+    [45, 39],
+    [54, 39],
+    [54, 9],
+    [65, 9],
+    [65, 0],
+  ]),
+]
+const bevel = { depth: 6, bevelSize: 0.7, bevelThickness: 0.7, bevelSegments: 2 }
+function Initials() {
   return (
-    <group
-      ref={body}
-      position={[0, 0.42, 0]}
-      onPointerMove={(e) => {
-        if (e.pointerType === 'mouse') {
-          state.current = { x: e.pointer.x * 0.36, y: -e.pointer.y * 0.23 }
-          invalidate()
-        }
-      }}
-      onPointerOut={() => {
-        state.current = { x: 0, y: 0 }
-        invalidate()
-      }}
-    >
-      <RoundedBox args={[6.28, 3.65, 0.18]} radius={0.085} smoothness={3}>
-        <meshStandardMaterial color="#aeb0b2" metalness={0.7} roughness={0.35} />
-      </RoundedBox>
-      <RoundedBox args={[6.24, 3.61, 0.045]} radius={0.021} position={[0, 0, 0.088]}>
-        <meshStandardMaterial color="#171718" roughness={0.4} />
-      </RoundedBox>
-      <Suspense fallback={null}>
-        <Screen src={src} />
-      </Suspense>
-      <mesh position={[0, 1.743, 0.119]}>
-        <circleGeometry args={[0.026, 16]} />
-        <meshStandardMaterial color="#565860" />
+    <group position={[-0.694, 0.295, 0.11]} rotation={[0.12, -0.18, 0.04]} scale={0.00365}>
+      <mesh>
+        <extrudeGeometry args={[initials, bevel]} />
+        <meshStandardMaterial attach="material-0" color="#252526" roughness={0.73} metalness={0.2} />
+        <meshStandardMaterial attach="material-1" color="#888680" roughness={0.35} metalness={0.64} />
       </mesh>
-      <RoundedBox args={[0.68, 1.25, 0.38]} position={[0, -2, -0.16]} radius={0.065}>
-        <meshStandardMaterial color="#77797c" metalness={0.56} />
-      </RoundedBox>
-      <RoundedBox args={[2.15, 0.115, 1.28]} position={[0, -2.58, -0.015]} radius={0.052}>
-        <meshStandardMaterial color="#b6b9b9" metalness={0.6} />
-      </RoundedBox>
+      <mesh position={[34, -15, 4]}>
+        <boxGeometry args={[8, 9, 8]} />
+        <meshStandardMaterial color="#ffad42" metalness={0.28} />
+      </mesh>
     </group>
   )
 }
@@ -130,6 +87,7 @@ function Dial({ view }) {
   })
   return (
     <group ref={dial}>
+      <Initials />
       <mesh rotation={[Math.PI / 2, 0, 0]}>
         <cylinderGeometry args={[0.996, 1, 0.065, 128]} />
         <meshStandardMaterial color="#b53d20" roughness={0.48} metalness={0.3} />
@@ -154,7 +112,7 @@ function Label({ text, active, position, width }) {
     c.height = 100
     const ctx = c.getContext('2d')
     ctx.fillStyle = active ? '#101010' : '#fafaf8'
-    ctx.font = 'bold 50px Arial'
+    ctx.font = 'bold 54px Arial'
     ctx.textAlign = 'center'
     ctx.fillText(text, 192, 67, 360)
     const t = new CanvasTexture(c)
@@ -175,43 +133,57 @@ const rows = layers.map(([title, group], i) => ({
   z: (i - 2) * 0.6,
   nodes: Object.keys(group).map((name, j, arr) => ({ name, x: (j - (arr.length - 1) / 2) * 1.98 })),
 }))
-function Routes({ selected }) {
+const nodesByName = new Map(
+  rows.flatMap(({ nodes, y, z }) => nodes.map(({ name, x }) => [name, new Vector3(x, y, z + 0.16)])),
+)
+function Routes({ selected, linked }) {
   const invalidate = useThree((s) => s.invalidate)
-  const line = useMemo(() => {
-    const points = rows.map(
-      ({ y, z, nodes }) => new Vector3(nodes.find((n) => n.name === selected)?.x ?? 0, y, z - 0.06),
-    )
-    const item = new Line(
-      new BufferGeometry().setFromPoints(points),
-      new LineDashedMaterial({ color: '#ff653d', dashSize: 0.15, gapSize: 0.09 }),
-    )
-    return item.computeLineDistances()
-  }, [selected])
-  useEffect(() => {
-    const tween = gsap.from(line.scale, {
-      y: 0,
-      duration: 0.65,
-      ease: 'power3.out',
-      onUpdate: invalidate,
+  const paths = useMemo(() => {
+    const a = nodesByName.get(selected)
+    return linked.map((name) => {
+      const b = nodesByName.get(name)
+      const curve = new CubicBezierCurve3(
+        a,
+        new Vector3(a.x, (a.y + b.y) / 2, a.z),
+        new Vector3(b.x, (a.y + b.y) / 2, b.z),
+        b,
+      )
+      const geometry = new BufferGeometry().setFromPoints(curve.getPoints(48))
+      geometry.setDrawRange(0, 0)
+      return new Line(geometry, new LineBasicMaterial({ color: '#ff8254', toneMapped: false }))
+    })
+  }, [selected, linked])
+  useLayoutEffect(() => {
+    if (!paths.length) return
+    const progress = { value: 0 }
+    const tween = gsap.to(progress, {
+      value: 49,
+      duration: 0.78,
+      ease: 'power2.out',
+      onUpdate: () => {
+        paths.forEach((line) => line.geometry.setDrawRange(0, Math.ceil(progress.value)))
+        invalidate()
+      },
     })
     return () => {
       tween.kill()
-      line.material.dispose()
-      line.geometry.dispose()
+      paths.forEach((p) => {
+        p.geometry.dispose()
+        p.material.dispose()
+      })
     }
-  }, [line, invalidate])
-  return <primitive object={line} />
+  }, [paths, invalidate])
+  return paths.map((line, i) => <primitive object={line} key={linked[i]} />)
 }
-function Architecture({ selected, select, zoom }) {
-  const group = useRef(null)
+function Architecture({ selected, linked, select, zoom }) {
   const { camera, size, invalidate } = useThree()
   const active = rows.find((r) => r.nodes.some((n) => n.name === selected))
   const x = active.nodes.find((n) => n.name === selected).x
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.to(group.current.position, {
-        x: -x * (zoom - 0.92) * 0.8,
-        y: -active.y * (zoom - 0.91),
+      gsap.to(camera.position, {
+        x: x * (Math.max(1, zoom) - 0.95) * 0.8,
+        y: active.y * (Math.max(1, zoom) - 0.93),
         duration: 0.5,
         onUpdate: invalidate,
       })
@@ -227,8 +199,8 @@ function Architecture({ selected, select, zoom }) {
     return () => ctx.getTweens().forEach((t) => t.kill())
   }, [active, x, camera, size, zoom, invalidate])
   return (
-    <group ref={group} rotation={[0.16, -0.12, 0]}>
-      <Routes selected={selected} />
+    <group rotation={[0.16, -0.12, 0]}>
+      <Routes selected={selected} linked={linked} />
       {rows.map(({ title, y, z, nodes }) => (
         <group key={title} position={[0, y, z]}>
           <RoundedBox
@@ -254,11 +226,11 @@ function Architecture({ selected, select, zoom }) {
             >
               <RoundedBox args={[1.87, 0.72, 0.9]} radius={0.07} smoothness={2}>
                 <meshStandardMaterial
-                  color={selected === name ? '#ff572b' : '#323438'}
+                  color={selected === name ? '#ff673c' : linked.includes(name) ? '#7d432f' : '#323438'}
                   roughness={0.65}
                 />
               </RoundedBox>
-              <Label text={name} position={[0, 0, 0.51]} width={1.8} active={name === selected} />
+              <Label text={name} position={[0, 0, 0.51]} width={1.84} active={name === selected} />
             </group>
           ))}
         </group>

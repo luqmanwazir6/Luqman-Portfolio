@@ -63,8 +63,10 @@ test('all project views, galleries and demos', async ({ page }) => {
     if (i === 0) {
       await press(page, 'Scholarship Programs')
       await expect(modal.locator('.shot')).toHaveAttribute('src', /programs/)
+      await modal.locator('.demo-step select').selectOption({ index: 1 })
       for (let n = 0; n < 3; n++) await press(page, 'Save and continue')
       await press(page, 'Submit application')
+      await expect(modal).toContainText('Ali R.')
       await press(page, 'Verify as administrator')
       await expect(modal).toContainText('Documents verified')
     }
@@ -77,6 +79,9 @@ test('all project views, galleries and demos', async ({ page }) => {
     if (i === 6) {
       await press(page, 'Billing')
       await expect(modal).toContainText('Invoice 003')
+      await modal.getByRole('checkbox').check()
+      await press(page, 'Record cash payment')
+      await expect(modal.locator('output')).toHaveText('Paid in cash · PKR 900')
     }
     if (i === 7) {
       await press(page, 'Add Naan')
@@ -131,8 +136,14 @@ test('3D monitor, map and 2D alternatives', async ({ page }) => {
   await page.locator('.device canvas').hover()
   await press(page, 'Next showcase')
   await expect(page.locator('.project-copy h3')).toHaveText('Milbaant')
+  await page.keyboard.press('ArrowRight')
+  await expect(page.locator('.project-copy h3')).toHaveText('Restaurant POS')
   await jump(page, '#stack')
   await expect(page.locator('.map canvas')).toBeVisible({ timeout: 15000 })
+  await page.selectOption('#technology', 'MongoDB')
+  await expect(page.locator('.connections')).toContainText('Express')
+  await press(page, 'Reset view')
+  await expect(page.locator('#technology')).toHaveValue('React')
   await page.selectOption('#technology', 'SQLite')
   await expect(page.locator('.related button')).toHaveCount(2)
   await press(page, 'Zoom in')
@@ -224,4 +235,55 @@ test('mocked Web3Forms submit handles failure, retry and success', async ({ page
   await press(page, 'Send Message')
   await expect(page.locator('.status-ok')).toBeVisible()
   await expect(page.locator('textarea')).toHaveValue('')
+})
+
+async function aligned(page, id) {
+  await expect
+    .poll(() =>
+      page.evaluate((id) => {
+        const section = document.getElementById(id)
+        if (!section) return false
+        const top = document.querySelector('.top').getBoundingClientRect().bottom
+        const title = section.querySelector('h1,h2').getBoundingClientRect()
+        return (
+          title.top >= top - 1 &&
+          title.bottom < innerHeight &&
+          (Math.abs(section.getBoundingClientRect().top - top) < 2 ||
+            scrollY + innerHeight >= document.documentElement.scrollHeight - 1)
+        )
+      }, id),
+    )
+    .toBe(true)
+  await expect(page.locator('header [aria-current=location]')).toHaveAttribute('href', '#' + id)
+}
+test('direct hashes, reloads and resize respect the measured header', async ({ page }) => {
+  for (const id of ['home', 'work', 'about', 'stack', 'experience', 'certificates', 'contact']) {
+    await page.goto('/#' + id)
+    await page.reload()
+    await aligned(page, id)
+  }
+  await page.goto('/#about')
+  await aligned(page, 'about')
+  await page.locator('.tools .recruit').click()
+  await expect(page.locator('.record')).toHaveCount(10)
+  await close(page)
+  await page.setViewportSize({ width: 390, height: 844 })
+  await aligned(page, 'about')
+  await expect(page.locator('.about-photo img')).toHaveAttribute('src', /karachi-about/)
+  await page.goto('/#stack')
+  await page.reload()
+  await aligned(page, 'stack')
+})
+test('interrupt, repeat and traverse section links', async ({ page }) => {
+  const link = (id) => page.locator('header a[href="#' + id + '"]').click()
+  await link('contact')
+  await link('stack')
+  await aligned(page, 'stack')
+  await link('stack')
+  await page.goBack()
+  await aligned(page, 'contact')
+  await page.goForward()
+  await aligned(page, 'stack')
+  await link('home')
+  await aligned(page, 'home')
 })

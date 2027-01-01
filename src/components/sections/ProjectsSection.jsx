@@ -8,10 +8,12 @@ import { gsap, motionQuery, ScrollTrigger } from '../../motion'
 import Viewport from '../three/Viewport'
 
 const colours = ['#d4dce3', '#b7c9b6', '#ddc6ac']
-function Exhibition({ open, engineering }) {
+function Exhibition({ open, engineering, request }) {
   const [index, setIndex] = useState(0)
   const stage = useRef(null)
   const view = useRef({ progress: 0, step: 0 })
+  const swipe = useRef(null)
+  const change = (dir) => setIndex((i) => (i + dir + FEATURED.length) % FEATURED.length)
   const project = FEATURED[index]
   useLayoutEffect(() => {
     const media = gsap.matchMedia()
@@ -26,6 +28,14 @@ function Exhibition({ open, engineering }) {
             view.current.progress = self.progress
             view.current.draw?.()
           },
+        })
+        gsap.from(stage.current.querySelector('.project-info'), {
+          y: 24,
+          opacity: 0,
+          duration: 0.74,
+          ease: 'reveal',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: stage.current, start: 'top 80%', once: true },
         })
         // The short sticky track leaves native scrolling and direct controls available.
         ScrollTrigger.create({
@@ -66,15 +76,41 @@ function Exhibition({ open, engineering }) {
   }, [project])
   return (
     <div className="track" ref={stage}>
-      <div className="exhibition" style={{ '--tone': colours[index] }}>
-        <div className="product">
+      <div
+        className="exhibition"
+        role="region"
+        aria-label="Featured projects"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (['ArrowLeft', 'ArrowRight'].includes(e.key)) {
+            e.preventDefault()
+            change(e.key === 'ArrowRight' ? 1 : -1)
+          }
+        }}
+        style={{ '--tone': colours[index] }}
+      >
+        <div
+          className="product"
+          onTouchStart={(e) => {
+            swipe.current = e.touches.length === 1 ? e.touches[0] : null
+          }}
+          onTouchEnd={(e) => {
+            if (!swipe.current) return
+            const end = e.changedTouches[0],
+              dx = end.clientX - swipe.current.clientX
+            if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(end.clientY - swipe.current.clientY))
+              change(dx < 0 ? 1 : -1)
+            swipe.current = null
+          }}
+        >
           <Viewport
             type="device"
             view={view}
-            src={imageUrl(project.image)}
+            index={index}
             fallback={
-              <div className="monitor">
+              <div className={project.id === 'restaurant-pos' ? 'terminal' : 'monitor'}>
                 <DeferredImage
+                  key={project.id}
                   src={imageUrl(project.image)}
                   alt={project.title + ' preview'}
                   width="1200"
@@ -89,18 +125,10 @@ function Exhibition({ open, engineering }) {
             <span className="mono">
               {num(index + 1)} / {num(FEATURED.length)}
             </span>
-            <button
-              className="icon"
-              aria-label="Previous showcase"
-              onClick={() => setIndex((index + 2) % 3)}
-            >
+            <button className="icon" aria-label="Previous showcase" onClick={() => change(-1)}>
               <ArrowLeft />
             </button>
-            <button
-              className="icon"
-              aria-label="Next showcase"
-              onClick={() => setIndex((index + 1) % 3)}
-            >
+            <button className="icon" aria-label="Next showcase" onClick={() => change(1)}>
               <ArrowRight />
             </button>
           </div>
@@ -114,9 +142,18 @@ function Exhibition({ open, engineering }) {
             ) : (
               <span className="mono">{project.tech.join('  /  ')}</span>
             )}
-            <button className="btn solid" onClick={() => open('project', project)}>
-              Explore case study <ArrowUpRight size={18} />
-            </button>
+            <div className="project-links">
+              <button className="btn solid" onClick={() => open('project', project)}>
+                Explore case study <ArrowUpRight size={18} />
+              </button>
+              {project.demo ? (
+                <External href={project.demo}>Live demo</External>
+              ) : (
+                <button className="text" onClick={() => request(project)}>
+                  Request demo <ArrowUpRight size={16} />
+                </button>
+              )}
+            </div>
           </div>
         </div>
       </div>
@@ -125,6 +162,7 @@ function Exhibition({ open, engineering }) {
 }
 export default function ProjectsSection({ open, engineering, request }) {
   const [filter, setFilter] = useState('All')
+  const results = PROJECTS.filter((p) => filter === 'All' || p.category === filter.toLowerCase())
   return (
     <section
       id="work"
@@ -135,10 +173,10 @@ export default function ProjectsSection({ open, engineering, request }) {
       <SectionHead number="01" label="Selected work">
         Software in use
       </SectionHead>
-      <Exhibition open={open} engineering={engineering} />
+      <Exhibition request={request} open={open} engineering={engineering} />
       <div className="index-top">
         <h3>
-          Project index <sup>{num(PROJECTS.length)}</sup>
+          Project index <sup>{num(results.length)}</sup>
         </h3>
         <div className="tabs">
           {['All', 'Web', 'Desktop'].map((f) => (
@@ -148,40 +186,38 @@ export default function ProjectsSection({ open, engineering, request }) {
           ))}
         </div>
       </div>
-      <ol className="index">
-        {PROJECTS.map((p, i) =>
-          filter !== 'All' && p.category !== filter.toLowerCase() ? null : (
-            <li key={p.id}>
-              <button className="index-link" onClick={() => open('project', p)}>
-                <span className="mono">{num(i + 1)}</span>
-                <DeferredImage
-                  width="120"
-                  height="67"
-                  src={'/images/thumbs/' + p.image.replace('.jpg', '.webp')}
-                  alt=""
-                />
-                <span className="index-title">
-                  {p.title}
-                  <small>
-                    {p.platform} / {p.status}
-                  </small>
-                </span>
-                <span className="stack-list">{p.tech.join(' · ')}</span>
-                <ArrowUpRight size={22} />
-              </button>
-              <div className="index-actions">
-                {p.demo ? (
-                  <External href={p.demo}>Live demo</External>
-                ) : (
-                  <button className="text" onClick={() => request(p)}>
-                    Request demo
-                  </button>
-                )}
-                {p.github && <External href={p.github}>{p.sourceLabel || 'Backend'}</External>}
-              </div>
-            </li>
-          ),
-        )}
+      <ol className="index" aria-label={filter + ' projects, ' + results.length}>
+        {results.map((p) => (
+          <li key={p.id}>
+            <button className="index-link" onClick={() => open('project', p)}>
+              <span className="mono">{num(PROJECTS.indexOf(p) + 1)}</span>
+              <DeferredImage
+                width="120"
+                height="67"
+                src={'/images/thumbs/' + p.image.replace('.jpg', '.webp')}
+                alt=""
+              />
+              <span className="index-title">
+                {p.title}
+                <small>
+                  {p.platform} / {p.status}
+                </small>
+              </span>
+              <span className="stack-list">{p.tech.join(' · ')}</span>
+              <ArrowUpRight size={22} />
+            </button>
+            <div className="index-actions">
+              {p.demo ? (
+                <External href={p.demo}>Live demo</External>
+              ) : (
+                <button className="text" onClick={() => request(p)}>
+                  Request demo
+                </button>
+              )}
+              {p.github && <External href={p.github}>{p.sourceLabel || 'Backend'}</External>}
+            </div>
+          </li>
+        ))}
       </ol>
     </section>
   )
