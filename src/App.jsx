@@ -5,6 +5,7 @@ import Footer from './components/layout/Footer'
 import HeroSection from './components/sections/HeroSection'
 import ProjectsSection from './components/sections/ProjectsSection'
 import { About, ExperienceSection } from './components/sections/Profile'
+import Assembly from './components/sections/Assembly'
 import Stack from './components/sections/Stack'
 import CertificatesSection from './components/sections/CertificatesSection'
 import ContactSection from './components/sections/ContactSection'
@@ -46,7 +47,7 @@ export default function App() {
   useEffect(() => {
     const mode = dark ? 'dark' : 'light'
     document.documentElement.dataset.theme = mode
-    document.getElementById('theme-color-meta').content = dark ? '#101010' : '#f5f3ee'
+    document.getElementById('theme-color-meta').content = dark ? '#151513' : '#f3f0e9'
     try {
       localStorage.setItem('theme', mode)
     } catch {
@@ -101,10 +102,11 @@ export default function App() {
       </a>
       <Navbar {...controls} />
       <main id="main-content">
-        <HeroSection open={open} />
+        <HeroSection />
         <ProjectsSection open={open} engineering={engineering} request={request} />
         <About />
         <Stack open={open} />
+        <Assembly />
         <ExperienceSection />
         <CertificatesSection open={open} />
         <ContactSection inquiry={inquiry} copyToClipboard={copy} />
@@ -112,7 +114,7 @@ export default function App() {
       <Footer open={open} />
       {engineering && (
         <Suspense fallback={null}>
-          <Inspector exit={inspect} />
+          <Inspector dark={dark} exit={inspect} />
         </Suspense>
       )}
       {dialog ? (
@@ -146,16 +148,20 @@ export default function App() {
                 <div className="pad">
                   <Links close={close} active={item} />
                   <button onClick={() => open('resume')}>Resume</button>
-                  <button onClick={() => open('recruit')}>Recruiter View</button>
+                  <button onClick={() => open('recruit')} className="recruit-link">
+                    Recruiter View
+                  </button>
                   <button
                     onClick={() => {
                       close()
                       inspect()
                     }}
                   >
-                    {engineering ? 'Design' : 'Engineering'} mode
+                    {engineering ? 'Design View' : 'Behind the Build'}
                   </button>
-                  <button onClick={() => open('commands')}>Commands</button>
+                  <button onClick={() => open('commands')}>
+                    Commands <small>Ctrl / ⌘ K</small>
+                  </button>
                 </div>
               )}
             </Suspense>

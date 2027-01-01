@@ -16,9 +16,9 @@ export const layers = [
     {
       'Node.js': 'Runs server workflows, from directory searches to kitchen orders.',
       Express: 'Routes directory requests to the right server handler and validates inputs.',
-      'REST APIs': 'Expose provider listings and search filters through HTTP endpoints.',
     },
   ],
+  ['APIs', { 'REST APIs': 'Expose provider listings and search filters through HTTP endpoints.' }],
   [
     'Databases',
     {
@@ -32,14 +32,16 @@ export const layers = [
     'Desktop',
     { Electron: 'Packages a React workspace as a desktop application with access to local storage.' },
   ],
+  ['Infrastructure', { Docker: 'Packages applications and their dependencies in containers.' }],
+  ['Deployment', { Vercel: 'Hosts these web interfaces and their public demo URLs.' }],
   [
-    'Tools',
+    'Development tools',
     {
       Git: 'Tracks code changes and integrates branches.',
       GitHub: 'Hosts versioned project source and collaboration history.',
-      Docker: 'Packages applications and their dependencies in containers.',
+
       Postman: 'Exercises API requests, responses and validation.',
-      Vercel: 'Hosts these web interfaces and their public demo URLs.',
+
       GSAP: 'Coordinates timelines, typography and camera movement on this portfolio.',
     },
   ],

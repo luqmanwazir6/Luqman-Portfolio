@@ -3,9 +3,9 @@ export const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY?.trim() || ''
 export const WHATSAPP = '923363100606'
 
 export const SITE_CONFIG = {
-  name: 'Muhammad Luqman',
+  name: 'Luqman Khan',
   shortName: 'Luqman',
-  role: 'Full Stack Web Developer',
+  role: 'Full-Stack Developer',
   tagline: 'React.js · Next.js · Node.js · MongoDB',
   location: 'Dera Ismail Khan & Karachi, Pakistan',
   availabilityLabel: 'Open to full-stack opportunities',

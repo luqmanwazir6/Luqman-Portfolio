@@ -15,7 +15,7 @@ function available() {
   }
   return supported
 }
-export default function Viewport({ fallback, onAvailability, ...props }) {
+export default function Viewport({ fallback, onAvailability, reserveSpace, ...props }) {
   const ref = useRef(null)
   const [visible, show] = useState(false)
   const [lost, setLost] = useState(false)
@@ -51,7 +51,7 @@ export default function Viewport({ fallback, onAvailability, ...props }) {
             <Scene {...props} lost={lost} setLost={setLost} />
           </Suspense>
         </Boundary>
-      ) : (
+      ) : reserveSpace ? null : (
         fallback
       )}
     </div>

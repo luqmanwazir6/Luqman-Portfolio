@@ -21,7 +21,7 @@ export default function ProjectModal({ project: p, open, request }) {
     return () => window.removeEventListener('keydown', move)
   }, [open, i])
   return (
-    <article className="case pad">
+    <article className="case pad" data-project={p.id}>
       <div className="eyebrow">
         {num(i + 1)} / {p.platform} · {p.status}
       </div>
@@ -42,6 +42,7 @@ export default function ProjectModal({ project: p, open, request }) {
         <span className="mono">{p.tech.concat(p.additionalTech || []).join(' / ')}</span>
       </div>
       <img
+        key={gallery[shot].src}
         className="shot"
         width="1200"
         height="670"
@@ -61,7 +62,7 @@ export default function ProjectModal({ project: p, open, request }) {
       <div className="case-grid">
         {[
           ['Problem', problem],
-          ['My contribution', contribution],
+          ['My role', contribution],
           ['Solution', solution],
           ['Engineering challenge', challenge],
         ].map(([title, content]) => (
@@ -71,7 +72,7 @@ export default function ProjectModal({ project: p, open, request }) {
           </section>
         ))}
       </div>
-      <h3>Architecture</h3>
+      <h3>Technical implementation</h3>
       <Diagram nodes={nodes} />
       <h3>Features</h3>
       <ul>

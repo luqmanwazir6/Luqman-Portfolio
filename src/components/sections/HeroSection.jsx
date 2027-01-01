@@ -1,8 +1,7 @@
-import { useState, useEffect, useRef } from 'react'
-import { ArrowDown, ArrowDownRight, ArrowUpRight, FileText, Globe2 } from 'lucide-react'
+import { useRef, useState, useEffect } from 'react'
+import { ArrowDownRight, ArrowUpRight, ArrowDown, Globe2 } from 'lucide-react'
 import { SOCIAL_LINKS } from '../../data/socialLinks'
 import { External } from '../common/UI'
-import Viewport from '../three/Viewport'
 import { usePortrait } from '../../motion'
 
 const time = new Intl.DateTimeFormat('en-US', {
@@ -12,7 +11,7 @@ const time = new Intl.DateTimeFormat('en-US', {
   second: '2-digit',
   hour12: true,
 })
-function LocalTime() {
+export function LocalTime() {
   const [now, setNow] = useState(() => new Date())
   useEffect(() => {
     const id = setInterval(() => setNow(new Date()), 1000)
@@ -25,95 +24,58 @@ function LocalTime() {
     </div>
   )
 }
-// Keep the tick paths in two SVG strokes, independent from the two depth planes.
-const ticks = Array.from({ length: 2 }, (_, major) =>
-  Array.from({ length: 144 }, (_, i) => {
-    if ((i % 6 === 0) !== Boolean(major)) return ''
-    const a = (i * Math.PI) / 72
-    const at = (r) => (Math.cos(a) * r).toFixed(1) + ' ' + (Math.sin(a) * r).toFixed(1)
-    return 'M' + at(238) + 'L' + at(major ? 249 : 242)
-  }).join(''),
-)
-function FocusRings({ dial, ready }) {
-  return (
-    <div className="focus" aria-hidden="true">
-      <div className="disc">{ready && <Viewport type="dial" view={dial} fallback={null} />}</div>
-      <svg className="scale" viewBox="-260 -260 520 520">
-        <circle r="230" fill="none" stroke="currentColor" opacity=".33" strokeWidth=".6" />
-        <path d={ticks[0]} stroke="currentColor" opacity=".4" strokeWidth=".6" />
-        <path d={ticks[1]} stroke="currentColor" opacity=".85" />
-      </svg>
-      <div className="lens">
-        <span />
-        <span />
-      </div>
-    </div>
-  )
-}
-export default function HeroSection({ open }) {
+
+export default function HeroSection() {
   const area = useRef(null)
-  const dial = useRef({ x: 0, y: 0 })
-  const [ready, activate] = useState(false)
-  usePortrait(area, dial)
-  useEffect(() => {
-    const start = () => activate(true)
-    window.addEventListener('keydown', start, { once: true })
-    window.addEventListener('pointermove', start, { once: true })
-    return () => {
-      window.removeEventListener('keydown', start)
-      window.removeEventListener('pointermove', start)
-    }
-  }, [])
+  usePortrait(area)
   return (
     <section
-      className="wrap hero"
+      className="hero"
       id="home"
       ref={area}
       data-component="HeroSection"
-      data-note="Two copies of one WebP share a network request. A moving mask exposes the colour layer."
+      data-note="The portrait and the gallery are separate WebP layers. GSAP moves them at different speeds without changing the shape of the face."
     >
-      <div className="hero-grid grid">
-        <div className="intro">
-          <div className="availability eyebrow">
-            <span /> Open to full-stack opportunities
-          </div>
-          <h1 aria-label="Muhammad Luqman">
-            <span>
-              <strong>Muhammad</strong>
-            </span>
-            <span>
-              <strong>
-                Luqman<i>.</i>
-              </strong>
-            </span>
-          </h1>
-          <div className="role">Full Stack Developer</div>
-          <div className="statement">
-            <p>I build software for the way people actually work.</p>
-            <p>
-              From scholarship platforms to offline clinic software, I build web and desktop applications
-              for everyday problems.
+      <div className="gallery">
+        <img
+          className="architecture"
+          alt=""
+          fetchpriority="high"
+          src="/images/gallery-1672.webp"
+          srcSet="/images/gallery-900.webp 900w, /images/gallery-1672.webp 1672w"
+          sizes="100vw"
+          width="1672"
+          height="941"
+        />
+        <div className="sunlight" aria-hidden="true" />
+        <div className="wrap hero-grid grid">
+          <div className="intro">
+            <div className="folio mono">
+              <span /> Personal portfolio <i /> 2027
+            </div>
+            <h1 aria-label="Luqman Khan">
+              <span>
+                <strong>Luqman</strong>
+              </span>
+              <span>
+                <strong>
+                  Khan<i>.</i>
+                </strong>
+              </span>
+            </h1>
+            <div className="role">Full-Stack Developer</div>
+            <p className="statement">
+              I build web and desktop applications, from the first screen to the systems behind it.
             </p>
+            <div className="actions">
+              <a href="#work" className="btn primary magnet">
+                Explore My Work <ArrowDownRight size={19} />
+              </a>
+              <a href="#contact" className="talk">
+                Let’s Talk <ArrowUpRight size={19} />
+              </a>
+            </div>
           </div>
-          <div className="actions">
-            <a href="#work" className="btn primary magnet">
-              Explore My Work <ArrowDownRight size={19} />
-            </a>
-            <button className="btn outline" onClick={() => open('resume')}>
-              View Resume <FileText size={17} />
-            </button>
-            <a href="#contact" className="text">
-              Contact Me <ArrowUpRight size={17} />
-            </a>
-          </div>
-        </div>
-        <div
-          className="visual"
-          onPointerEnter={(e) => {
-            if (e.pointerType === 'mouse') activate(true)
-          }}
-        >
-          <FocusRings ready={ready} dial={dial} />
           <div className="portrait">
             <img
               width="780"
@@ -122,40 +84,24 @@ export default function HeroSection({ open }) {
               srcSet="/images/luqman-small.webp 538w, /images/luqman.webp 780w"
               sizes="(max-width: 760px) 68vw, 40vw"
               src="/images/luqman.webp"
-              alt="Muhammad Luqman in a black sweater"
+              alt="Luqman Khan in a black sweater"
             />
-            <img
-              width="780"
-              height="1036"
-              className="natural"
-              srcSet="/images/luqman-small.webp 538w, /images/luqman.webp 780w"
-              sizes="(max-width: 760px) 68vw, 40vw"
-              src="/images/luqman.webp"
-              alt=""
-            />
-          </div>
-          <div className="caption mono" aria-hidden="true">
-            Fig. 01 <span /> Behind the interface
-          </div>
-          <div className="register" aria-hidden="true">
-            <span>+</span>
-            <span>+</span>
           </div>
         </div>
       </div>
-      <div className="hero-foot">
+      <div className="hero-foot wrap">
+        <LocalTime />
+        <a className="scroll mono" href="#work">
+          <ArrowDown size={17} />
+          Scroll to explore
+        </a>
         <div className="socials">
-          {SOCIAL_LINKS.slice(0, 2).map(({ label, href, icon: Icon }) => (
+          {SOCIAL_LINKS.slice(0, 2).map(({ label, href }) => (
             <External href={href} key={label}>
-              <Icon size={18} />
               {label}
             </External>
           ))}
         </div>
-        <a className="scroll mono" href="#work">
-          <ArrowDown size={16} /> Scroll to explore
-        </a>
-        <LocalTime />
       </div>
     </section>
   )

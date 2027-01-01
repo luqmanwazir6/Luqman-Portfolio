@@ -55,6 +55,7 @@ export default function Stack({ open }) {
                 <Viewport
                   type="map"
                   onAvailability={enable}
+                  reserveSpace={interactive}
                   selected={name}
                   linked={linked}
                   select={set}

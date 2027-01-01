@@ -21,22 +21,24 @@ export function About() {
           src="/images/muhammad-luqman-karachi-about.webp"
           srcSet="/images/muhammad-luqman-karachi-about-480.webp 480w, /images/muhammad-luqman-karachi-about-800.webp 800w, /images/muhammad-luqman-karachi-about.webp 1122w"
           sizes="(max-width:760px) 89vw, (max-width:1900px) 37vw, 690px"
-          alt="Muhammad Luqman seated by a sunlit window overlooking the Karachi coastline"
+          alt="Luqman Khan seated by a sunlit window overlooking the Karachi coastline"
         />
       </div>
       <div className="bio">
         <SectionHead number="02" label="About me">
-          The person behind the interface
+          From design to development
         </SectionHead>
-        <p>
-          I split my time between Karachi and Dera Ismail Khan. Before writing software, I worked in
-          graphic design and video editing. I still think about where someone will look first and what
-          they need to see next.
+        <p className="lead">
+          I’m Luqman, a developer and teacher based between Karachi and Dera Ismail Khan.
         </p>
         <p>
-          I teach full-stack development at Saylani. My projects often start with a question from daily
-          life. Can a student pause a scholarship application on their phone without losing their work?
-          Can a clinic issue a bill when the internet goes down?
+          I started in graphic design and video editing. Writing software gave me a new question to ask
+          about each screen. What should happen after someone clicks?
+        </p>
+        <p>
+          At Saylani, I teach students how to follow a request from a form to a database. I use the same
+          approach in my own work, whether I’m saving a student’s unfinished application or keeping a
+          clinic running offline. I want to build more tools that people can rely on every day.
         </p>
         <div id="services">
           {SERVICES.map((s) => (

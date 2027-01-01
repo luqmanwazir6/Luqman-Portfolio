@@ -22,20 +22,24 @@ const jump = (page, id) => page.locator(id).evaluate((el) => el.scrollIntoView()
 
 test('portrait, command navigation, theme, grid and recruiter resume', async ({ page }) => {
   await expect(page.locator('h1 strong').first()).toHaveCSS('transform', 'none')
-  await page.locator('.portrait').hover()
-  await expect(page.locator('.natural')).toHaveCSS('opacity', '1')
-  await expect(page.locator('.dial canvas')).toBeVisible({ timeout: 15000 })
+  await expect(page.getByRole('heading', { name: 'Luqman Khan' })).toBeVisible()
+  for (const image of ['.portrait img', '.architecture'])
+    await expect.poll(() => page.locator(image).evaluate((el) => el.naturalWidth)).toBeGreaterThan(0)
   await page.keyboard.press('Control+k')
   await page.getByRole('combobox', { name: 'Search commands' }).fill('theme')
   await page.keyboard.press('Enter')
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
   await page.reload()
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
-  await press(page, 'Engineering mode')
+  await press(page, 'Behind the Build')
   await expect(page.locator('.inspector')).toContainText('HeroSection')
   await expect(page.locator('.inspector')).toContainText('12 cols')
+  await page.getByRole('link', { name: 'Explore My Work' }).focus()
+  await expect(page.locator('.coords')).toContainText('A · X')
+  await expect(page.locator('.token-row')).toContainText('signal')
   await press(page, 'Exit engineering mode')
-  await page.locator('.recruit').click()
+  await press(page, 'Open menu')
+  await press(page, 'Recruiter View')
   await expect(page.locator('.record')).toHaveCount(10)
   await press(page, 'Preview resume')
   await expect(page.locator('.cv-pdf-page-canvas').first()).toBeVisible({ timeout: 18000 })
@@ -264,7 +268,8 @@ test('direct hashes, reloads and resize respect the measured header', async ({ p
   }
   await page.goto('/#about')
   await aligned(page, 'about')
-  await page.locator('.tools .recruit').click()
+  await press(page, 'Open menu')
+  await press(page, 'Recruiter View')
   await expect(page.locator('.record')).toHaveCount(10)
   await close(page)
   await page.setViewportSize({ width: 390, height: 844 })
@@ -286,4 +291,40 @@ test('interrupt, repeat and traverse section links', async ({ page }) => {
   await aligned(page, 'stack')
   await link('home')
   await aligned(page, 'home')
+})
+
+test('LK separates and reconstructs with synchronized controls', async ({ page }) => {
+  await jump(page, '#assembly')
+  const figure = page.locator('.sculpture canvas')
+  await expect(figure).toBeVisible({ timeout: 15000 })
+  const model = page.locator('.model')
+  await press(page, 'Assemble')
+  await expect(model).toHaveCSS('--spread', '0')
+  await page.locator('.part-list button').nth(2).click()
+  await expect(model).toHaveCSS('--spread', '1')
+  await expect(page.locator('.assembly-text p')).toContainText('invoices')
+  await press(page, 'Scroll')
+  await expect(page.getByRole('button', { name: 'Scroll', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(page.locator('.model-flat')).toBeVisible()
+  await press(page, 'Assemble')
+  await expect(model).toHaveCSS('--spread', '0')
+  await press(page, 'Separate')
+  await expect(model).toHaveCSS('--spread', '1')
+})
+
+test('a late resize below an anchor preserves native scroll position', async ({ page }) => {
+  await page.goto('/#stack')
+  await aligned(page, 'stack')
+  await page.locator('#assembly').evaluate((el) => el.scrollIntoView({ block: 'center' }))
+  await page.evaluate(async () => {
+    document.querySelector('#certificates').style.paddingBottom = '200px'
+    await new Promise((resolve) =>
+      requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+    )
+  })
+  await expect(page.locator('.part-list')).toBeInViewport({ ratio: 0.9 })
 })

@@ -94,7 +94,7 @@ function Screen({ index }) {
 }
 
 // Small procedural studio panorama for view-dependent aluminum highlights.
-function Studio() {
+export function Studio() {
   const { scene, invalidate } = useThree()
   useLayoutEffect(() => {
     const canvas = document.createElement('canvas')

@@ -1,12 +1,12 @@
 {
-  "name": "Muhammad Luqman — Full Stack Web Developer Portfolio",
-  "short_name": "Muhammad Luqman",
-  "description": "Official portfolio of Muhammad Luqman (Luqman Wazir / Luqman Khan) — Full Stack Web Developer specializing in React.js, Next.js, Node.js, and MongoDB.",
+  "name": "Luqman Khan — Full Stack Web Developer Portfolio",
+  "short_name": "Luqman Khan",
+  "description": "Official portfolio of Luqman Khan — Full Stack Web Developer specializing in React.js, Next.js, Node.js, and MongoDB.",
   "lang": "en",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F5F3EE",
-  "theme_color": "#F5F3EE",
+  "background_color": "#F3F0E9",
+  "theme_color": "#F3F0E9",
   "categories": ["portfolio", "developer", "technology"],
   "icons": [
     {

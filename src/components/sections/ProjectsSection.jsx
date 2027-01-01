@@ -7,7 +7,7 @@ import { Diagram, External, num, SectionHead } from '../common/UI'
 import { gsap, motionQuery, ScrollTrigger } from '../../motion'
 import Viewport from '../three/Viewport'
 
-const colours = ['#d4dce3', '#b7c9b6', '#ddc6ac']
+const colours = ['#dad6cb', '#c2ccba', '#e0c3a8']
 function Exhibition({ open, engineering, request }) {
   const [index, setIndex] = useState(0)
   const stage = useRef(null)
@@ -78,6 +78,7 @@ function Exhibition({ open, engineering, request }) {
     <div className="track" ref={stage}>
       <div
         className="exhibition"
+        data-project={project.id}
         role="region"
         aria-label="Featured projects"
         tabIndex={0}
@@ -133,6 +134,15 @@ function Exhibition({ open, engineering, request }) {
             </button>
           </div>
           <div className="project-copy" aria-live="polite">
+            <span className="mono">
+              {
+                [
+                  'Education / Application portal',
+                  'Community / Food distribution',
+                  'Hospitality / Kitchen operations',
+                ][index]
+              }
+            </span>
             <div className="mask">
               <h3>{project.shortTitle}</h3>
             </div>
@@ -170,8 +180,8 @@ export default function ProjectsSection({ open, engineering, request }) {
       data-component="ProjectsSection"
       data-note="ScrollTrigger updates camera position and the active project. The archive shares the case study records."
     >
-      <SectionHead number="01" label="Selected work">
-        Software in use
+      <SectionHead number="01" label="Case studies">
+        Selected work
       </SectionHead>
       <Exhibition request={request} open={open} engineering={engineering} />
       <div className="index-top">

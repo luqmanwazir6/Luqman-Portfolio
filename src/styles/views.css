@@ -665,3 +665,109 @@
   content: '•';
   float: right;
 }
+
+.inspector {
+  width: min(430px, 94vw);
+  background: #181915;
+  color: #f3f0e9;
+  border-color: #ca673f;
+}
+.inspector b,
+.inspector a {
+  color: #ff9774;
+}
+.inspector .token-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 12px 0;
+  padding-block: 10px;
+  border-block: 1px solid #595950;
+}
+.token-row i {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  box-shadow: 0 0 0 1px #888;
+  vertical-align: middle;
+  margin-right: 7px;
+}
+.inspector .coords {
+  color: #fdac91;
+}
+.inspector small {
+  color: #bcbeb6;
+  font-size: 11px;
+}
+.guides span {
+  animation: drawGrid 0.6s ease-out both;
+  transform-origin: top;
+}
+@keyframes drawGrid {
+  from {
+    transform: scaleY(0);
+  }
+}
+.dialog.project {
+  width: min(1120px, 96vw);
+}
+.case .shot {
+  animation: uncover 0.65s cubic-bezier(0.23, 0.71, 0.2, 1);
+}
+@keyframes uncover {
+  from {
+    clip-path: inset(0 0 16%);
+    opacity: 0.25;
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.case[data-project='milbaant'] h2 {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+}
+.case[data-project='restaurant-pos'] h2 {
+  font-stretch: 75%;
+  text-transform: uppercase;
+}
+.dialog.menu .pad {
+  max-width: 1240px;
+  margin: auto;
+}
+.dialog.menu .pad button small {
+  float: right;
+}
+@media (min-width: 761px) {
+  .dialog.menu .pad {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    column-gap: 8vw;
+  }
+  .dialog.menu nav {
+    grid-row: span 4;
+  }
+  .menu nav a {
+    padding-block: 9px;
+    font-size: clamp(30px, 5vh, 60px);
+  }
+  .dialog.menu .pad > button {
+    font-size: 24px;
+  }
+}
+@media (max-width: 760px) {
+  .dialog.project {
+    width: 100%;
+  }
+  .menu nav a,
+  .menu .pad > button {
+    padding: 11px 0;
+  }
+  .inspector {
+    font-size: 11px;
+  }
+  .inspector button.between {
+    font-size: 11px;
+  }
+}

@@ -369,7 +369,7 @@ details[open] summary svg {
   font-size: 0.95em;
 }
 .history > div:first-child,
-.contact > div:first-child {
+.contact .grid > div:first-child {
   grid-column: 1/6;
 }
 .history .section-head {
@@ -451,6 +451,8 @@ details[open] summary svg {
   color: var(--accent);
 }
 .cert-list img {
+  aspect-ratio: 4/3;
+  object-fit: contain;
   width: 23%;
   transition: transform 0.25s;
 }
@@ -467,7 +469,7 @@ details[open] summary svg {
   font-size: clamp(18px, 1.5vw, 30px);
 }
 .contact .section-head h2 {
-  max-width: 8.4em;
+  max-width: 7.2em;
   text-wrap: balance;
 }
 .contact form {
@@ -585,7 +587,7 @@ footer small {
   .stack-content,
   .cert-list,
   .history,
-  .contact,
+  .contact .grid,
   .about {
     display: block;
   }
@@ -691,20 +693,6 @@ footer small {
   .form-buttons .btn {
     flex: 1;
     white-space: nowrap;
-  }
-}
-
-.dial {
-  pointer-events: none;
-  position: absolute;
-  inset: -1%;
-  height: 102%;
-  width: 102%;
-  animation: enamel 0.5s ease;
-}
-@keyframes enamel {
-  from {
-    opacity: 0;
   }
 }
 
@@ -838,4 +826,318 @@ footer small {
 .terminal img {
   animation: enter 0.32s;
   width: 100%;
+}
+
+/* Project plates */
+.section-head .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-head .eyebrow:before {
+  content: '';
+  display: inline-block;
+  background: var(--signal);
+  width: 7px;
+  height: 7px;
+}
+.project-copy .mask {
+  margin-top: 14px;
+}
+.project-copy .mask h3 {
+  padding-bottom: 0.07em;
+}
+.exhibition:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background: linear-gradient(124deg, #ffffffad, transparent 47%, #3f382715);
+}
+.exhibition[data-project='milbaant']:before {
+  background: radial-gradient(circle at 30% 50%, #fff9ed97 0 28%, transparent 28.15%);
+}
+.exhibition[data-project='restaurant-pos']:before {
+  background: repeating-linear-gradient(-45deg, transparent 0 20px, #7c46212a 20px 21px);
+  mask-image: linear-gradient(to right, black, transparent 58%);
+}
+[data-project='milbaant'] .project-copy h3 {
+  font: italic clamp(46px, 5vw, 102px)/1 var(--serif);
+}
+[data-project='restaurant-pos'] .project-copy h3 {
+  font-stretch: 75%;
+  text-transform: uppercase;
+}
+.project-copy .mono:first-child {
+  font-size: clamp(10px, 0.8vw, 13px);
+}
+.project-info {
+  position: relative;
+}
+.index-title {
+  font-weight: 510;
+}
+.index li {
+  transition: background 0.24s;
+}
+.index li:hover {
+  background: var(--faint);
+}
+.index li {
+  animation: enter 0.38s;
+}
+.bio .lead {
+  font: italic clamp(26px, 2.3vw, 42px)/1.16 var(--serif);
+  letter-spacing: -0.012em;
+  color: var(--ink);
+  margin-bottom: 0.72em;
+}
+.stack {
+  background: #1b1f19;
+}
+.stack .eyebrow:before {
+  background: #fb805a;
+}
+.map-info select {
+  background: #1b1f19;
+}
+@media (min-width: 800px) and (max-width: 1000px) {
+  .map-space:not(:has(.layer-list)) {
+    height: 450px;
+  }
+}
+
+.map-info p.connections {
+  color: #ffae90;
+}
+.layer-list > div {
+  padding-block: 8px;
+}
+.layer-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 14px;
+}
+.layer-list > div:first-child,
+.layer-list > div:last-child {
+  grid-column: 1/-1;
+}
+.layer-list .mono {
+  font-size: 11px;
+}
+.assembly {
+  background: #ddd8ce;
+  color: #151513;
+  position: relative;
+}
+.assembly-body {
+  align-items: center;
+  padding-block: clamp(42px, 5vw, 90px);
+}
+.assembly-text {
+  grid-column: 1/6;
+}
+.assembly-text .eyebrow {
+  color: #853117;
+}
+.assembly h2 {
+  margin: 16px 0 32px;
+  text-wrap: balance;
+  font-size: clamp(44px, 5vw, 84px);
+}
+.assembly em {
+  font: italic 1.1em/1 var(--serif);
+  letter-spacing: -0.03em;
+}
+.part-list button {
+  border-top: 1px solid #15151340;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  width: 100%;
+  min-height: clamp(48px, 4.3vw, 68px);
+  text-align: left;
+  font-weight: 530;
+  font-size: clamp(17px, 1.4vw, 24px);
+}
+.part-list button[aria-pressed='true'],
+.part-list button:hover {
+  color: #91351d;
+}
+.part-list button[aria-pressed='true'] .mono {
+  background: #a53718;
+  color: white;
+}
+.part-list small {
+  margin-left: auto;
+  color: #49483f;
+  font-size: 14px;
+}
+.part-list .mono {
+  padding: 3px 5px;
+  transition: background 0.2s;
+}
+.assembly p {
+  margin-top: 18px;
+  min-height: 5em;
+  max-width: 46ch;
+  color: #46433c;
+}
+.model {
+  grid-column: 6/-1;
+  height: clamp(450px, 43vw, 740px);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.sculpture {
+  flex: 1;
+  min-height: 0;
+  cursor: pointer;
+}
+.model-flat {
+  width: 100%;
+  height: 100%;
+  max-height: 450px;
+  filter: drop-shadow(8px 18px 12px #261c1226);
+}
+.model-flat path {
+  transform: translate(calc(var(--spread, 0) * var(--dx, 0px)), calc(var(--spread, 0) * var(--dy, 0px)));
+  transition:
+    fill 0.35s,
+    transform 0.18s ease-out;
+}
+.model-controls {
+  display: flex;
+  gap: 22px;
+  font-size: 14px;
+}
+.model-controls button {
+  min-height: 44px;
+  border-bottom: 2px solid transparent;
+}
+.model-controls button[aria-pressed='true'],
+.model-controls button:hover {
+  border-color: #c74727;
+}
+.model-controls button:first-child {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .model-controls button:first-child {
+    display: block;
+  }
+}
+.contact,
+.closing {
+  --paper: #151513;
+  --ink: #f3f0e9;
+  --muted: #c3bfb6;
+  --faint: #373631;
+  --line: #57534f;
+  --accent: #ff9879;
+  --signal: #fc774b;
+  color: var(--ink);
+  background: #151513;
+  color-scheme: dark;
+}
+.contact {
+  border: 0;
+  background: linear-gradient(115deg, #171713 0%, #151513 60%, #26271f);
+}
+.contact .grid > div:first-child {
+  grid-column: 1/7;
+}
+.contact .section-head h2 {
+  text-transform: uppercase;
+  font-stretch: 78%;
+  font-size: clamp(42px, 5.3vw, 110px);
+  line-height: 1;
+}
+.contact .section-head {
+  margin-bottom: clamp(24px, 3.2vw, 66px);
+}
+.contact form {
+  align-self: center;
+}
+.contact .socials {
+  gap: 0 18px;
+}
+.closing footer {
+  border-top: 1px solid var(--line);
+  min-height: 108px;
+}
+.closing .clock {
+  margin-right: auto;
+}
+@media (max-width: 1100px) {
+  .closing .clock {
+    display: none;
+  }
+  .model {
+    height: 420px;
+  }
+  .contact .section-head h2 {
+    font-size: 4.7vw;
+  }
+  .contact .form-buttons .btn {
+    padding-inline: 13px;
+    gap: 7px;
+  }
+  .part-list button {
+    gap: 8px;
+  }
+}
+@media (max-width: 760px) {
+  .contact .grid,
+  .assembly-body {
+    display: block;
+  }
+  .contact .section-head h2 {
+    font-size: 12vw;
+  }
+  .contact .grid .socials {
+    gap: 0 13px;
+  }
+  .assembly h2 {
+    font-size: clamp(36px, 10vw, 62px);
+    margin-block: 10px 18px;
+  }
+  .assembly p {
+    min-height: 4.92em;
+    margin: 16px 0 0;
+  }
+  .model {
+    height: clamp(252px, 74vw, 420px);
+  }
+  .layer-list button {
+    font-size: 14px;
+    margin-right: 10px;
+  }
+  .layer-list {
+    padding: 12px;
+    gap: 0 8px;
+  }
+  .layer-list .mono {
+    letter-spacing: 0;
+    font-size: 10px;
+  }
+  footer small {
+    flex: 1;
+    min-width: 65%;
+  }
+  .closing footer {
+    gap: 10px 14px;
+    font-size: 14px;
+  }
+  .closing .clock {
+    display: flex;
+    width: 100%;
+    order: 3;
+  }
+  .project-copy .mask {
+    margin-top: 10px;
+  }
 }

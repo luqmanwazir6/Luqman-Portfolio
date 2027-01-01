@@ -4,15 +4,9 @@ import { gsap, motionQuery } from '../../motion'
 export const num = (i) => String(i).padStart(2, '0')
 export function Monogram() {
   return (
-    <svg className="mark" viewBox="0 0 76 40" aria-hidden="true">
-      <path
-        pathLength="1"
-        d="M5 39V6H7L20 24L33 6H35V39M48 1V34H65"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="9"
-      />
-      <path fill="var(--signal)" d="M68 30H76V39H68Z" />
+    <svg className="mark" viewBox="0 0 69 42" aria-hidden="true">
+      <path d="M0 0H10V32H26V42H0ZM29 0H39V18L55 0H68L49 21L69 42H55L39 24V42H29Z" fill="currentColor" />
+      <path d="M57 15H66V24H57Z" fill="var(--signal)" />
     </svg>
   )
 }

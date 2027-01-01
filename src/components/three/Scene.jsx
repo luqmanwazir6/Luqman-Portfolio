@@ -1,12 +1,10 @@
 import { Canvas, useThree, useFrame } from '@react-three/fiber'
-import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
+import { useEffect, useLayoutEffect, useMemo } from 'react'
 import {
   CanvasTexture,
-  Shape,
   CubicBezierCurve3,
   SRGBColorSpace,
   Vector3,
-  MathUtils,
   BufferGeometry,
   LineBasicMaterial,
   Line,
@@ -15,94 +13,7 @@ import { RoundedBox } from '@react-three/drei/core/RoundedBox'
 import { layers } from '../../data/layers'
 import { gsap } from '../../motion'
 import Device from './Device'
-
-function letter(vertices) {
-  const shape = new Shape()
-  vertices.forEach(([x, y], i) => shape[i ? 'lineTo' : 'moveTo'](x - 38, y - 20))
-  shape.closePath()
-  return shape
-}
-const initials = [
-  letter([
-    [0, 0],
-    [0, 39],
-    [9, 39],
-    [20, 23],
-    [31, 39],
-    [40, 39],
-    [40, 0],
-    [31, 0],
-    [31, 24],
-    [20, 8],
-    [9, 24],
-    [9, 0],
-  ]),
-  letter([
-    [45, 0],
-    [45, 39],
-    [54, 39],
-    [54, 9],
-    [65, 9],
-    [65, 0],
-  ]),
-]
-const bevel = { depth: 6, bevelSize: 0.7, bevelThickness: 0.7, bevelSegments: 2 }
-function Initials() {
-  return (
-    <group position={[-0.694, 0.295, 0.11]} rotation={[0.12, -0.18, 0.04]} scale={0.00365}>
-      <mesh>
-        <extrudeGeometry args={[initials, bevel]} />
-        <meshStandardMaterial attach="material-0" color="#252526" roughness={0.73} metalness={0.2} />
-        <meshStandardMaterial attach="material-1" color="#888680" roughness={0.35} metalness={0.64} />
-      </mesh>
-      <mesh position={[34, -15, 4]}>
-        <boxGeometry args={[8, 9, 8]} />
-        <meshStandardMaterial color="#ffad42" metalness={0.28} />
-      </mesh>
-    </group>
-  )
-}
-
-// An enamel dial on a bevelled rim follows the camera independently of the face.
-function Dial({ view }) {
-  const dial = useRef(null)
-  const { invalidate, camera, size } = useThree()
-  useLayoutEffect(() => {
-    const current = view.current
-    current.draw = invalidate
-    camera.position.set(0, 0, 10)
-    camera.zoom = size.width / 2.07
-    camera.updateProjectionMatrix()
-    invalidate()
-    return () => {
-      delete current.draw
-    }
-  }, [view, invalidate, camera, size])
-  useFrame((_, dt) => {
-    const { x, y } = view.current
-    const r = dial.current.rotation
-    r.x = MathUtils.damp(r.x, y * 0.3, 6, Math.min(dt, 0.05))
-    r.y = MathUtils.damp(r.y, x * 0.3, 6, Math.min(dt, 0.05))
-    if (Math.abs(r.x - y * 0.3) + Math.abs(r.y - x * 0.3) > 0.001) invalidate()
-  })
-  return (
-    <group ref={dial}>
-      <Initials />
-      <mesh rotation={[Math.PI / 2, 0, 0]}>
-        <cylinderGeometry args={[0.996, 1, 0.065, 128]} />
-        <meshStandardMaterial color="#b53d20" roughness={0.48} metalness={0.3} />
-      </mesh>
-      <mesh position={[0, 0, 0.035]}>
-        <circleGeometry args={[0.992, 128]} />
-        <meshBasicMaterial color="#ff4b23" toneMapped={false} />
-      </mesh>
-      <mesh position={[0, 0, 0.032]}>
-        <torusGeometry args={[0.994, 0.008, 8, 128]} />
-        <meshStandardMaterial color="#ec542c" roughness={0.28} metalness={0.32} />
-      </mesh>
-    </group>
-  )
-}
+import Sculpture from './Sculpture'
 
 // Label textures keep raycast targets and text on the same plane.
 function Label({ text, active, position, width }) {
@@ -127,12 +38,30 @@ function Label({ text, active, position, width }) {
   )
 }
 
-const rows = layers.map(([title, group], i) => ({
-  title,
-  y: 3.35 - i * 1.68,
-  z: (i - 2) * 0.6,
-  nodes: Object.keys(group).map((name, j, arr) => ({ name, x: (j - (arr.length - 1) / 2) * 1.98 })),
-}))
+// Separate platforms share elevations where technologies work alongside each other.
+const levels = {
+  Frontend: [0, 0],
+  Backend: [1, -1.48],
+  APIs: [1, 2.14],
+  Databases: [2, 0],
+  Desktop: [3, 0],
+  Infrastructure: [3, -3.2],
+  Deployment: [3, 3.2],
+  'Development tools': [4, 0],
+}
+const rows = layers.map(([title, group]) => {
+  const [level, center] = levels[title]
+  return {
+    title,
+    center,
+    y: 3.35 - level * 1.68,
+    z: (level - 2) * 0.6,
+    nodes: Object.keys(group).map((name, j, arr) => ({
+      name,
+      x: center + (j - (arr.length - 1) / 2) * 1.98,
+    })),
+  }
+})
 const nodesByName = new Map(
   rows.flatMap(({ nodes, y, z }) => nodes.map(({ name, x }) => [name, new Vector3(x, y, z + 0.16)])),
 )
@@ -201,11 +130,11 @@ function Architecture({ selected, linked, select, zoom }) {
   return (
     <group rotation={[0.16, -0.12, 0]}>
       <Routes selected={selected} linked={linked} />
-      {rows.map(({ title, y, z, nodes }) => (
+      {rows.map(({ title, center, y, z, nodes }) => (
         <group key={title} position={[0, y, z]}>
           <RoundedBox
             args={[nodes.length * 1.98 + 0.25, 0.11, 1.95]}
-            position={[0, -0.41, 0]}
+            position={[center, -0.41, 0]}
             radius={0.05}
           >
             <meshStandardMaterial
@@ -214,7 +143,11 @@ function Architecture({ selected, linked, select, zoom }) {
               metalness={0.38}
             />
           </RoundedBox>
-          <Label text={title.toUpperCase()} position={[0, 0.64, 0]} width={1.62} />
+          <Label
+            text={title.toUpperCase()}
+            position={[center, 0.7, 0]}
+            width={title.length > 10 ? 2.52 : 1.85}
+          />
           {nodes.map(({ name, x }) => (
             <group
               key={name}
@@ -267,22 +200,22 @@ function Recovery({ setLost }) {
 }
 export default function Scene({ type, lost, setLost, ...props }) {
   const map = type === 'map'
-  const dial = type === 'dial'
+  const sculpture = type === 'sculpture'
   return (
     <Canvas
       aria-hidden="true"
       style={lost ? { position: 'absolute', inset: 0, visibility: 'hidden' } : undefined}
       frameloop="demand"
       dpr={[1, navigator.hardwareConcurrency <= 4 ? 1 : 1.65]}
-      orthographic={map || dial}
-      camera={map || dial ? { position: [0, 0, 16], zoom: 45 } : { position: [0, 1, 8], fov: 40 }}
+      orthographic={map}
+      camera={map ? { position: [0, 0, 16], zoom: 45 } : { position: [0, 1, 8], fov: 40 }}
       gl={{ alpha: true, antialias: true, powerPreference: 'low-power' }}
     >
       <Recovery setLost={setLost} />
       <hemisphereLight intensity={1.55} groundColor="#7f8287" />
       <directionalLight position={[4, 6, 4]} intensity={2.4} />
       <directionalLight position={[-6, 1, -2]} intensity={1.7} />
-      {dial ? <Dial {...props} /> : map ? <Architecture {...props} /> : <Device {...props} />}
+      {sculpture ? <Sculpture {...props} /> : map ? <Architecture {...props} /> : <Device {...props} />}
     </Canvas>
   )
 }

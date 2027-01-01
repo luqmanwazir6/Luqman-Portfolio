@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowUpRight, Moon, Sun, Menu, CodeXml, Command, ScanLine } from 'lucide-react'
+import { ArrowUpRight, Moon, Sun, Menu, Box, ScanLine } from 'lucide-react'
 import { NAV_ITEMS } from '../../data/navigation'
 import { Monogram } from '../common/UI'
 export function Links({ close, active }) {
@@ -36,7 +36,9 @@ export default function Navbar({ open, dark, theme, engineering, inspect }) {
     const items = NAV_ITEMS.map((n) => document.getElementById(n.id))
     const header = document.querySelector('.top')
     let last
+    const progress = () => header.toggleAttribute('data-scrolled', scrollY > 12)
     const check = () => {
+      progress()
       header.style.setProperty(
         '--read',
         Math.max(
@@ -74,7 +76,7 @@ export default function Navbar({ open, dark, theme, engineering, inspect }) {
           className="brand"
           aria-current={active === 'home' ? 'location' : undefined}
           href="#home"
-          aria-label="Muhammad Luqman home"
+          aria-label="Luqman Khan home"
         >
           <Monogram />
         </a>
@@ -83,14 +85,9 @@ export default function Navbar({ open, dark, theme, engineering, inspect }) {
           <button className="text resume" onClick={() => open('resume')}>
             Resume <ArrowUpRight size={16} />
           </button>
-          <button
-            className="icon engineer"
-            aria-label="Engineering mode"
-            data-tip={engineering ? 'Design mode' : 'Engineering mode'}
-            aria-pressed={engineering}
-            onClick={inspect}
-          >
-            {engineering ? <ScanLine /> : <CodeXml />}
+          <button className="engineer" aria-pressed={engineering} onClick={inspect}>
+            {engineering ? <ScanLine size={18} /> : <Box size={18} />}
+            <span>{engineering ? 'Design View' : 'Behind the Build'}</span>
           </button>
           <button
             className="icon"
@@ -100,18 +97,13 @@ export default function Navbar({ open, dark, theme, engineering, inspect }) {
           >
             {dark ? <Sun /> : <Moon />}
           </button>
+
           <button
-            className="icon finder"
-            data-tip="Commands (Ctrl / ⌘ K)"
-            aria-label="Open command palette"
-            onClick={() => open('commands')}
+            className="icon hamburger"
+            aria-haspopup="dialog"
+            aria-label="Open menu"
+            onClick={() => open('menu', active)}
           >
-            <Command />
-          </button>
-          <button className="recruit" onClick={() => open('recruit')}>
-            Recruiter View <ArrowUpRight size={15} />
-          </button>
-          <button className="icon hamburger" aria-label="Open menu" onClick={() => open('menu', active)}>
             <Menu />
           </button>
         </div>

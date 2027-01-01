@@ -1,13 +1,21 @@
 import { useLayoutEffect, useState, useRef } from 'react'
 import { X, ChevronDown } from 'lucide-react'
 import { Flip, motionQuery } from '../motion'
-export default function Inspector({ exit }) {
+export default function Inspector({ exit, dark }) {
   const [info, set] = useState({})
   const [folded, fold] = useState(() => matchMedia('(max-width:760px)').matches)
   const panel = useRef(null)
   useLayoutEffect(() => {
     const regions = [...document.querySelectorAll('[data-component]')]
-    let frame, selected, previous
+    let frame, selected, previous, control
+    const inspectControl = (e) => {
+      const el = e.target.closest(
+        'main :is(button,a,input,select,textarea,summary),header button,header a',
+      )
+      if (!el) return
+      control = el
+      schedule()
+    }
     const update = () => {
       const region =
         regions.filter((node) => node.getBoundingClientRect().top < innerHeight * 0.42).at(-1) ||
@@ -24,7 +32,21 @@ export default function Inspector({ exit }) {
         grid.columnGap + ' gap',
         spacing.paddingTop + ' top padding',
       ].join(' · ')
+      const node =
+        control?.isConnected && (region.contains(control) || control.closest('header'))
+          ? control
+          : region.querySelector('button,a,summary,select')
+      const box = node?.getBoundingClientRect()
+      const point = box
+        ? [node.tagName, ...[box.left, box.top, box.width, box.height].map(Math.round)]
+        : null
+      const tokens = ['--paper', '--ink', '--signal'].map((name) => [
+        name,
+        spacing.getPropertyValue(name).trim(),
+      ])
       const id = [
+        point,
+        tokens,
         text,
         region.dataset.component,
         style.fontSize,
@@ -34,6 +56,8 @@ export default function Inspector({ exit }) {
       if (previous === id) return
       previous = id
       set({
+        point,
+        tokens,
         col: parseFloat(grid.gridTemplateColumns),
         gap: parseFloat(grid.columnGap),
         text,
@@ -60,15 +84,19 @@ export default function Inspector({ exit }) {
     }
     const ro = new ResizeObserver(schedule)
     regions.forEach((el) => ro.observe(el))
+    document.addEventListener('pointerover', inspectControl)
+    document.addEventListener('focusin', inspectControl)
     window.addEventListener('scroll', schedule, { passive: true })
     update()
     return () => {
       cancelAnimationFrame(frame)
       ro.disconnect()
       selected?.removeAttribute('data-active')
+      document.removeEventListener('pointerover', inspectControl)
+      document.removeEventListener('focusin', inspectControl)
       window.removeEventListener('scroll', schedule)
     }
-  }, [])
+  }, [dark])
   useLayoutEffect(() => {
     if (!motionQuery.matches) return
     const el = panel.current
@@ -96,7 +124,7 @@ export default function Inspector({ exit }) {
       <aside className="inspector mono" ref={panel}>
         <div className="between">
           <button className="between" aria-expanded={!folded} onClick={() => fold((v) => !v)}>
-            <b>Engineering / {info.name}</b>
+            <b>Behind the Build / {info.name}</b>
             <ChevronDown size={16} />
           </button>
           <button className="icon" onClick={exit} aria-label="Exit engineering mode">
@@ -109,6 +137,21 @@ export default function Inspector({ exit }) {
               {info.col?.toFixed(1)} px column · {info.text}
             </div>
             <div>{info.type}</div>
+            <div className="token-row">
+              {info.tokens?.map(([key, value]) => (
+                <span key={key}>
+                  <i style={{ background: value }} />
+                  {key.slice(2)} {value}
+                </span>
+              ))}
+            </div>
+            {info.point && (
+              <div className="coords">
+                {info.point[0]} · X {info.point[1]} Y {info.point[2]} · {info.point[3]} × {info.point[4]}{' '}
+                px
+              </div>
+            )}
+            <small>React / Vite / GSAP / Three.js</small>
             <p>{info.detail}</p>
             <a href="#stack">Technology map ↗</a>
           </>

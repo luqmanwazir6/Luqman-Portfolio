@@ -37,7 +37,7 @@ export default function Commands({ open, close, inspect, theme, copy }) {
     ]),
     ['Copy Email', () => copy(SITE_CONFIG.email, 'Email')],
     ['Toggle Theme', theme],
-    ['Toggle Engineering Mode', inspect],
+    ['Behind the Build · Toggle engineering view', inspect],
     ['Open Recruiter View', () => open('recruit')],
     ['Contact Luqman', go('contact')],
   ].filter(([s]) => s.toLowerCase().includes(query.trim().toLowerCase()))

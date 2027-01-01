@@ -18,6 +18,7 @@ export function useNavigation() {
       frame,
       refresh,
       target,
+      destination,
       travelling = false
     const media = gsap.matchMedia()
     media.add('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)', () => {
@@ -36,10 +37,13 @@ export function useNavigation() {
       root.style.setProperty('--header', h + 'px')
       return h
     }
-    const align = (smooth = false, y = 0) => {
-      const top = measure()
+    const offset = (top, y = 0) => {
       const end = target ? target.getBoundingClientRect().top + scrollY - top : y
-      const dest = Math.max(0, Math.min(end, root.scrollHeight - innerHeight))
+      return Math.max(0, Math.min(end, root.scrollHeight - innerHeight))
+    }
+    const align = (smooth = false, y = 0) => {
+      const dest = offset(measure(), y)
+      destination = dest
       const animate = smooth && motionQuery.matches && Math.abs(dest - scrollY) > 2
       travelling = animate
       if (lenis) {
@@ -123,9 +127,12 @@ export function useNavigation() {
     const reflow = () => {
       cancelAnimationFrame(refresh)
       refresh = requestAnimationFrame(() => {
-        measure()
+        const top = measure()
         ScrollTrigger.refresh()
-        if (target && !travelling) align()
+        if (!target || travelling) return
+        // A late image below the target can resize the document during native scrolling.
+        // Only correct the position when the destination itself moved.
+        if (Math.abs(offset(top) - destination) > 1) align()
       })
     }
     const observer = new ResizeObserver(reflow)
