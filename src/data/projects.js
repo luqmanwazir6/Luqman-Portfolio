@@ -1,6 +1,9 @@
 export const PROJECTS = [
   {
     id: 'scholar-motive',
+    github: 'https://github.com/luqmanwazir6/Edugrants-Scholarships',
+    sourceLabel: 'Full source',
+    additionalTech: ['Express', 'TypeScript', 'Tailwind CSS'],
     category: 'web',
     status: 'Live',
     platform: 'Web App',
@@ -15,8 +18,7 @@ export const PROJECTS = [
     ],
     iconKey: 'scholarship',
     tech: ['React', 'Node.js', 'MongoDB'],
-    shortDescription:
-      'Mobile-first scholarship portal for Class 9–12 students in Dera Ismail Khan.',
+    shortDescription: 'Mobile-first scholarship portal for Class 9–12 students in Dera Ismail Khan.',
     description:
       'Official mobile-first scholarship application and student support portal for Class 9, Class 10, 1st Year, and 2nd Year students in Dera Ismail Khan — featuring a 4-step auto-saving application flow, document & payment-proof verification, status tracking, and admin review.',
     highlights: [
@@ -25,7 +27,6 @@ export const PROJECTS = [
       'Online application status lookup by reference number and registered mobile number',
       'Admin review workflow for document verification and Easypaisa/JazzCash/Bank fee proofs',
     ],
-    github: 'https://github.com/luqmanwazir6',
     demo: 'https://scholarmotive.vercel.app/',
   },
   {
@@ -59,7 +60,6 @@ export const PROJECTS = [
       '5-step verified flow (Post → Accept → Match → Collect → Confirm) with pickup photo proof & optional live tracking',
       'Super-admin console for NGO/volunteer verification, audit logs, problem reports, and analytics',
     ],
-    github: 'https://github.com/luqmanwazir6',
     demo: null,
   },
   {
@@ -83,7 +83,6 @@ export const PROJECTS = [
       'Responsive multi-role interface designed for live workflow tracking',
       'Actively evolving React.js, Node.js, and MongoDB full-stack architecture',
     ],
-    github: 'https://github.com/luqmanwazir6',
     demo: 'https://cabbi-web-hub.vercel.app/',
   },
   {
@@ -107,7 +106,6 @@ export const PROJECTS = [
       'One-tap vCard export and scannable QR code sharing across devices',
       'Built in connection with Saylani Mass IT Training using React, Node.js, and MongoDB',
     ],
-    github: 'https://github.com/luqmanwazir6',
     demo: 'https://d-linkify.vercel.app/',
   },
   {
@@ -121,7 +119,8 @@ export const PROJECTS = [
     badge: 'Full Stack · Live Web App',
     image: 'health-finder.jpg',
     iconKey: 'health',
-    tech: ['React', 'Node.js'],
+    tech: ['React', 'Node.js', 'Express', 'MongoDB'],
+    github: 'https://github.com/luqmanwazir6/D.I.Khan-Health-Finder-Backend',
     shortDescription:
       'Web platform designed to help users discover healthcare services and information.',
     description:
@@ -131,23 +130,23 @@ export const PROJECTS = [
       'Quick access to emergency healthcare services and blood donor contacts',
       'Responsive web platform built with React.js and Node.js',
     ],
-    github: 'https://github.com/luqmanwazir6',
     demo: 'https://dikhan-health-finder.vercel.app/',
   },
   {
     id: 'service-finder',
+    frontend: 'https://github.com/luqmanwazir6/D.I.-Khan-Health-Finder-Frondend',
     category: 'web',
     status: 'Live',
     platform: 'Web App',
     title: 'D.I. Khan Service Finder',
     shortTitle: 'Service Finder',
+    github: 'https://github.com/luqmanwazir6/D.I.Khan-Service-Finder-Backend',
     subtitle: 'Local Services Directory & Contact Hub',
     badge: 'Full Stack · Live Web App',
     image: 'service-finder.jpg',
     iconKey: 'services',
-    tech: ['React', 'Node.js', 'MongoDB'],
-    shortDescription:
-      'Community portal for discovering verified technicians and local home services.',
+    tech: ['React', 'Node.js', 'Express', 'MongoDB'],
+    shortDescription: 'Community portal for discovering verified technicians and local home services.',
     description:
       'Full-stack community portal connecting residents with verified local technicians, medical providers, and professional home services through structured filtering.',
     highlights: [
@@ -155,7 +154,6 @@ export const PROJECTS = [
       'Direct contact hub connecting local residents with verified providers',
       'Clean responsive search experience built with React, Node.js, and MongoDB',
     ],
-    github: 'https://github.com/luqmanwazir6',
     demo: 'https://dikhan-service-finder.vercel.app/',
   },
   {
@@ -170,8 +168,7 @@ export const PROJECTS = [
     image: 'clinic-system.jpg',
     iconKey: 'clinic',
     tech: ['Electron', 'React', 'SQLite'],
-    shortDescription:
-      'Offline desktop EHR managing patient records, prescriptions, and clinic billing.',
+    shortDescription: 'Offline desktop EHR managing patient records, prescriptions, and clinic billing.',
     description:
       '100% offline desktop application engineered for healthcare clinics to securely manage patient records, visit logs, prescriptions, and automated billing.',
     highlights: [
@@ -179,7 +176,6 @@ export const PROJECTS = [
       'Patient record management, visit logs, and digital prescription workflows',
       'Automated clinic invoicing and billing built with Electron and React',
     ],
-    github: 'https://github.com/luqmanwazir6',
     demo: null,
   },
   {
@@ -194,8 +190,7 @@ export const PROJECTS = [
     image: 'restaurant-pos.jpg',
     iconKey: 'restaurant',
     tech: ['React', 'Node.js', 'SQLite'],
-    shortDescription:
-      'Multi-channel POS with live kitchen displays and thermal receipt printing.',
+    shortDescription: 'Multi-channel POS with live kitchen displays and thermal receipt printing.',
     description:
       'Multi-channel point-of-sale suite supporting dine-in, takeaway, and delivery workflows with live kitchen displays and instant thermal receipt printing.',
     highlights: [
@@ -203,7 +198,6 @@ export const PROJECTS = [
       'Real-time kitchen display queues keeping front-of-house and kitchen synced',
       'Fast thermal receipt printing backed by React, Node.js, and SQLite',
     ],
-    github: 'https://github.com/luqmanwazir6',
     demo: null,
   },
 ]

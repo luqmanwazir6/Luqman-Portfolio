@@ -1,64 +1,155 @@
-import React from 'react'
-import { ArrowUpRight } from 'lucide-react'
-import { GoogleGMark } from '../common/BrandIcons.jsx'
-import HeroProjectsCarousel from './HeroProjectsCarousel.jsx'
+import { useState, useEffect, useRef } from 'react'
+import { ArrowDown, ArrowDownRight, ArrowUpRight, FileText, Globe2 } from 'lucide-react'
+import { SOCIAL_LINKS } from '../../data/socialLinks'
+import { External } from '../common/UI'
+import Viewport from '../three/Viewport'
+import { usePortrait } from '../../motion'
 
-export default function HeroSection({ onOpenCvModal, onSelectProject }) {
+const time = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'Asia/Karachi',
+  hour: '2-digit',
+  minute: '2-digit',
+  second: '2-digit',
+  hour12: true,
+})
+function LocalTime() {
+  const [now, setNow] = useState(() => new Date())
+  useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), 1000)
+    return () => clearInterval(id)
+  }, [])
   return (
-    <section className="hero hero-minimal" id="home">
-      <div className="wrap hero-grid hero-grid-minimal">
-        <div className="hero-content hero-content-minimal">
-          <p className="hero-reveal hero-eyebrow">HELLO, I&apos;M</p>
-
-          <h1 className="hero-reveal hero-display-name">
-            <span className="hero-name-first">Muhammad</span>{' '}
-            <span className="gradient-text">Luqman</span>
-          </h1>
-
-          <h2 className="hero-reveal hero-role-subtitle">FULL STACK DEVELOPER</h2>
-
-          <div className="hero-reveal hero-accent-rule" aria-hidden="true" />
-
-          <p className="hero-reveal hero-bio hero-bio-minimal">
-            Building scalable web applications and offline desktop software with React.js,
-            Next.js, Node.js &amp; MongoDB. Passionate about clean code, responsive interfaces,
-            and delivering production-ready solutions.
-          </p>
-
-          <div className="hero-reveal hero-cta-group hero-cta-minimal">
-            <button
-              type="button"
-              onClick={onOpenCvModal}
-              className="btn btn-primary btn-pill-lg"
-              title="Preview and Download Muhammad Luqman's CV"
-            >
-              View Resume
-            </button>
+    <div className="clock mono">
+      <Globe2 size={17} />
+      Karachi, Pakistan <span>/</span> <time dateTime={now.toISOString()}>{time.format(now)}</time>
+    </div>
+  )
+}
+// Keep the tick paths in two SVG strokes, independent from the two depth planes.
+const ticks = Array.from({ length: 2 }, (_, major) =>
+  Array.from({ length: 144 }, (_, i) => {
+    if ((i % 6 === 0) !== Boolean(major)) return ''
+    const a = (i * Math.PI) / 72
+    const at = (r) => (Math.cos(a) * r).toFixed(1) + ' ' + (Math.sin(a) * r).toFixed(1)
+    return 'M' + at(238) + 'L' + at(major ? 249 : 242)
+  }).join(''),
+)
+function FocusRings({ dial, ready }) {
+  return (
+    <div className="focus" aria-hidden="true">
+      <div className="disc">{ready && <Viewport type="dial" view={dial} fallback={null} />}</div>
+      <svg className="scale" viewBox="-260 -260 520 520">
+        <circle r="230" fill="none" stroke="currentColor" opacity=".33" strokeWidth=".6" />
+        <path d={ticks[0]} stroke="currentColor" opacity=".4" strokeWidth=".6" />
+        <path d={ticks[1]} stroke="currentColor" opacity=".85" />
+      </svg>
+      <div className="lens">
+        <span />
+        <span />
+      </div>
+    </div>
+  )
+}
+export default function HeroSection({ open }) {
+  const area = useRef(null)
+  const dial = useRef({ x: 0, y: 0 })
+  const [ready, activate] = useState(false)
+  usePortrait(area, dial)
+  return (
+    <section
+      className="wrap hero"
+      id="home"
+      ref={area}
+      data-component="HeroSection"
+      data-note="Two copies of one WebP share a network request. A moving mask exposes the colour layer."
+    >
+      <div className="hero-grid grid">
+        <div className="intro">
+          <div className="availability eyebrow">
+            <span /> Open to full-stack opportunities
           </div>
-
-          <div className="hero-reveal hero-ai-credential hero-ai-credential-bottom">
-            <span className="hero-ai-badge-icon" aria-hidden="true">
-              <GoogleGMark size={16} />
+          <h1 aria-label="Muhammad Luqman">
+            <span>
+              <strong>Muhammad</strong>
             </span>
-            <div className="hero-ai-badge-text">
-              <span className="hero-ai-badge-title">Google AI Certified (Professional &amp; Essentials)</span>
-              <span className="hero-ai-badge-sub">13-Course Credentials · Coursera Verified</span>
-            </div>
-            <a
-              href="#certificates"
-              className="hero-ai-badge-link"
-              aria-label="View Google AI Professional Certificate"
-            >
-              <span>Verify</span>
-              <ArrowUpRight size={13} />
+            <span>
+              <strong>
+                Luqman<i>.</i>
+              </strong>
+            </span>
+          </h1>
+          <div className="role">Full Stack Developer</div>
+          <div className="statement">
+            <p>I build software for the way people actually work.</p>
+            <p>
+              From scholarship platforms to offline clinic software, I build web and desktop applications
+              for everyday problems.
+            </p>
+          </div>
+          <div className="actions">
+            <a href="#work" className="btn primary magnet">
+              Explore My Work <ArrowDownRight size={19} />
+            </a>
+            <button className="btn outline" onClick={() => open('resume')}>
+              View Resume <FileText size={17} />
+            </button>
+            <a href="#contact" className="text">
+              Contact Me <ArrowUpRight size={17} />
             </a>
           </div>
         </div>
-
-        {/* Right Side: Interactive 3D Perspective Projects Carousel */}
-        <div className="hero-visual">
-          <HeroProjectsCarousel onSelectProject={onSelectProject} />
+        <div
+          className="visual"
+          onPointerEnter={(e) => {
+            if (e.pointerType === 'mouse') activate(true)
+          }}
+        >
+          <FocusRings ready={ready} dial={dial} />
+          <div className="portrait">
+            <img
+              width="780"
+              height="1036"
+              fetchpriority="high"
+              srcSet="/images/luqman-small.webp 538w, /images/luqman.webp 780w"
+              sizes="(max-width: 760px) 68vw, 40vw"
+              src="/images/luqman.webp"
+              alt="Muhammad Luqman in a black sweater"
+            />
+            <img
+              width="780"
+              height="1036"
+              className="natural"
+              srcSet="/images/luqman-small.webp 538w, /images/luqman.webp 780w"
+              sizes="(max-width: 760px) 68vw, 40vw"
+              src="/images/luqman.webp"
+              alt=""
+            />
+          </div>
+          <div className="signature" lang="ur" dir="rtl">
+            محمد لقمان
+          </div>
+          <div className="caption mono" aria-hidden="true">
+            Fig. 01 <span /> Behind the interface
+          </div>
+          <div className="register" aria-hidden="true">
+            <span>+</span>
+            <span>+</span>
+          </div>
         </div>
+      </div>
+      <div className="hero-foot">
+        <div className="socials">
+          {SOCIAL_LINKS.slice(0, 2).map(({ label, href, icon: Icon }) => (
+            <External href={href} key={label}>
+              <Icon size={18} />
+              {label}
+            </External>
+          ))}
+        </div>
+        <a className="scroll mono" href="#work">
+          <ArrowDown size={16} /> Scroll to explore
+        </a>
+        <LocalTime />
       </div>
     </section>
   )

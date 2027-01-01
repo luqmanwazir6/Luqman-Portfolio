@@ -1,5 +1,5 @@
 // Site, Contact Form & WhatsApp Configuration
-export const WEB3FORMS_KEY = ''
+export const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY?.trim() || ''
 export const WHATSAPP = '923363100606'
 
 export const SITE_CONFIG = {
@@ -8,7 +8,7 @@ export const SITE_CONFIG = {
   role: 'Full Stack Web Developer',
   tagline: 'React.js · Next.js · Node.js · MongoDB',
   location: 'Dera Ismail Khan & Karachi, Pakistan',
-  availabilityLabel: 'Open to Remote Opportunities',
+  availabilityLabel: 'Open to full-stack opportunities',
   email: 'luqmandevelper@gmail.com',
   phoneDisplay: '+92 336 3100606',
   phoneLocal: '03363100606',

@@ -1,172 +1,188 @@
-import React, { useMemo, useState } from 'react'
-import { ExternalLink, ChevronRight, ArrowUpRight, Eye } from 'lucide-react'
-import { GithubIcon } from '../common/BrandIcons.jsx'
-import { PROJECTS } from '../../data/projects.js'
-import { SITE_CONFIG } from '../../config/config.js'
+import DeferredImage from '../common/DeferredImage'
+import { useLayoutEffect, useRef, useState } from 'react'
+import { ArrowUpRight, ArrowRight, ArrowLeft } from 'lucide-react'
+import { PROJECTS } from '../../data/projects'
+import { FEATURED, imageUrl, projectStory } from '../../data/stories'
+import { Diagram, External, num, SectionHead } from '../common/UI'
+import { gsap, motionQuery, ScrollTrigger } from '../../motion'
+import Viewport from '../three/Viewport'
 
-const PROJECT_FILTERS = [
-  { id: 'all', label: 'All' },
-  { id: 'web', label: 'Full Stack' },
-  { id: 'live', label: 'Live Demos' },
-  { id: 'desktop', label: 'Desktop & POS' },
-]
-
-export default function ProjectsSection({ onShowToast, onSelectProject }) {
-  const [activeFilter, setActiveFilter] = useState('all')
-
-  const filteredProjects = useMemo(() => {
-    if (activeFilter === 'all') return PROJECTS
-    if (activeFilter === 'live') return PROJECTS.filter((p) => Boolean(p.demo))
-    return PROJECTS.filter((p) => p.category === activeFilter)
-  }, [activeFilter])
-
-  const getCount = (id) => {
-    if (id === 'all') return PROJECTS.length
-    if (id === 'live') return PROJECTS.filter((p) => Boolean(p.demo)).length
-    return PROJECTS.filter((p) => p.category === id).length
-  }
-
+const colours = ['#d4dce3', '#b7c9b6', '#ddc6ac']
+function Exhibition({ open, engineering }) {
+  const [index, setIndex] = useState(0)
+  const stage = useRef(null)
+  const view = useRef({ progress: 0, step: 0 })
+  const project = FEATURED[index]
+  useLayoutEffect(() => {
+    const media = gsap.matchMedia()
+    media.add(
+      '(min-width: 960px) and (min-height: 650px) and (prefers-reduced-motion: no-preference)',
+      () => {
+        ScrollTrigger.create({
+          trigger: stage.current,
+          start: 'top 80%',
+          end: 'bottom top',
+          onUpdate: (self) => {
+            view.current.progress = self.progress
+            view.current.draw?.()
+          },
+        })
+        // The short sticky track leaves native scrolling and direct controls available.
+        ScrollTrigger.create({
+          trigger: stage.current,
+          start: 'top 18%',
+          end: 'bottom 84%',
+          onUpdate: (self) => {
+            const step = Math.min(2, Math.floor(self.progress * 3))
+            if (step !== view.current.step) {
+              view.current.step = step
+              setIndex(step)
+            }
+          },
+        })
+      },
+    )
+    return () => media.revert()
+  }, [])
+  useLayoutEffect(() => {
+    if (!motionQuery.matches) return
+    const ctx = gsap.context(() => {
+      gsap.from('.project-copy h3', {
+        yPercent: 100,
+        ease: 'power3.out',
+        duration: 0.56,
+        clearProps: 'transform',
+      })
+      gsap.from('.project-copy > :not(.mask)', {
+        opacity: 0,
+        y: 16,
+        stagger: 0.035,
+        ease: 'power3.out',
+        duration: 0.45,
+        clearProps: 'all',
+      })
+    }, stage)
+    return () => ctx.revert()
+  }, [project])
   return (
-    <section className="fade-section section-minimal" id="work">
-      <div className="wrap">
-        <div className="section-head fade-item">
-          <h2 className="section-title">
-            Selected <span className="gradient-text">Projects</span>
-          </h2>
-          <div className="filter-tabs projects-filter-tabs" role="tablist" aria-label="Filter projects">
-            {PROJECT_FILTERS.map((f) => (
-              <button
-                key={f.id}
-                type="button"
-                role="tab"
-                aria-selected={activeFilter === f.id}
-                className={`filter-tab ${activeFilter === f.id ? 'active' : ''}`}
-                onClick={() => setActiveFilter(f.id)}
-              >
-                <span>{f.label}</span>
-                <span className="filter-tab-count mono">{getCount(f.id)}</span>
-              </button>
-            ))}
+    <div className="track" ref={stage}>
+      <div className="exhibition" style={{ '--tone': colours[index] }}>
+        <div className="product">
+          <Viewport
+            type="device"
+            view={view}
+            src={imageUrl(project.image)}
+            fallback={
+              <div className="monitor">
+                <DeferredImage
+                  src={imageUrl(project.image)}
+                  alt={project.title + ' preview'}
+                  width="1200"
+                  height="670"
+                />
+              </div>
+            }
+          />
+        </div>
+        <div className="project-info">
+          <div className="slide-controls">
+            <span className="mono">
+              {num(index + 1)} / {num(FEATURED.length)}
+            </span>
+            <button
+              className="icon"
+              aria-label="Previous showcase"
+              onClick={() => setIndex((index + 2) % 3)}
+            >
+              <ArrowLeft />
+            </button>
+            <button
+              className="icon"
+              aria-label="Next showcase"
+              onClick={() => setIndex((index + 1) % 3)}
+            >
+              <ArrowRight />
+            </button>
+          </div>
+          <div className="project-copy" aria-live="polite">
+            <div className="mask">
+              <h3>{project.shortTitle}</h3>
+            </div>
+            <p>{project.shortDescription}</p>
+            {engineering ? (
+              <Diagram nodes={projectStory(project).nodes} />
+            ) : (
+              <span className="mono">{project.tech.join('  /  ')}</span>
+            )}
+            <button className="btn solid" onClick={() => open('project', project)}>
+              Explore case study <ArrowUpRight size={18} />
+            </button>
           </div>
         </div>
-
-        <div className="projects-grid projects-grid-2col fade-item">
-          {filteredProjects.map((proj, idx) => (
-            <article className="card spotlight-card project-card-clean" key={proj.id || proj.title}>
-              <div
-                className="project-img-container"
-                role="button"
-                tabIndex={0}
-                aria-label={`Inspect ${proj.title} details`}
-                onClick={() => onSelectProject?.(proj, filteredProjects, idx)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault()
-                    onSelectProject?.(proj, filteredProjects, idx)
-                  }
-                }}
-              >
-                <img
-                  src={`${import.meta.env.BASE_URL}images/projects/${proj.image}`}
-                  alt={`${proj.title} — ${proj.subtitle} built by Muhammad Luqman`}
-                  width={1200}
-                  height={670}
-                  loading="lazy"
-                  decoding="async"
-                />
-                {proj.demo && (
-                  <span className="project-live-pill">
-                    <span className="hero-card-live-dot" aria-hidden="true" />
-                    <span>Live</span>
-                  </span>
-                )}
-                <div className="cert-zoom-overlay">
-                  <Eye size={24} />
-                  <span>Inspect Project</span>
-                </div>
-              </div>
-
-              <div className="project-info-clean">
-                <div className="project-meta-row">
-                  {proj.badge && <span className="project-category-pill">{proj.badge}</span>}
-                  {(proj.period || proj.platform) && (
-                    <span className="project-platform-tag mono">{proj.period || proj.platform}</span>
-                  )}
-                </div>
-
-                <h3 className="project-clean-title">{proj.title}</h3>
-                <span className="project-clean-subtitle">{proj.subtitle}</span>
-                <p className="project-clean-desc">{proj.description}</p>
-
-                {Array.isArray(proj.tech) && proj.tech.length > 0 && (
-                  <div className="project-tech-pills" aria-label="Technologies used">
-                    {proj.tech.map((t) => (
-                      <span className="project-tech-pill" key={t}>
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                )}
-
-                <div className="project-card-actions">
-                  {proj.demo ? (
-                    <a
-                      href={proj.demo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn btn-primary btn-sm"
-                    >
-                      <span>Live Demo</span>
-                      <ExternalLink size={14} />
-                    </a>
-                  ) : (
-                    <a
-                      href="#contact"
-                      className="btn btn-primary btn-sm"
-                      aria-label={`Request demo for ${proj.title}`}
-                      onClick={() => onShowToast?.(`Inquiring about ${proj.title}`)}
-                    >
-                      <span>Inquire</span>
-                      <ChevronRight size={14} />
-                    </a>
-                  )}
-                  <button
-                    type="button"
-                    className="btn btn-secondary btn-sm"
-                    onClick={() => onSelectProject?.(proj, filteredProjects, idx)}
-                  >
-                    <Eye size={14} />
-                    <span>Details</span>
-                  </button>
-                  <a
-                    href={proj.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-outline btn-sm"
-                    aria-label={`View ${proj.title} on GitHub`}
-                  >
-                    <GithubIcon size={14} />
-                    <span>Code</span>
-                  </a>
-                </div>
-              </div>
-            </article>
+      </div>
+    </div>
+  )
+}
+export default function ProjectsSection({ open, engineering, request }) {
+  const [filter, setFilter] = useState('All')
+  return (
+    <section
+      id="work"
+      className="wrap section"
+      data-component="ProjectsSection"
+      data-note="ScrollTrigger updates camera position and the active project. The archive shares the case study records."
+    >
+      <SectionHead number="01" label="Selected work">
+        Software in use
+      </SectionHead>
+      <Exhibition open={open} engineering={engineering} />
+      <div className="index-top">
+        <h3>
+          Project index <sup>{num(PROJECTS.length)}</sup>
+        </h3>
+        <div className="tabs">
+          {['All', 'Web', 'Desktop'].map((f) => (
+            <button key={f} aria-pressed={filter === f} onClick={() => setFilter(f)}>
+              {f}
+            </button>
           ))}
         </div>
-
-        <div className="fade-item projects-footer-cta">
-          <a
-            href={SITE_CONFIG.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-secondary btn-pill-lg"
-          >
-            <GithubIcon size={17} />
-            <span>Explore Repositories on GitHub</span>
-            <ArrowUpRight size={16} />
-          </a>
-        </div>
       </div>
+      <ol className="index">
+        {PROJECTS.map((p, i) =>
+          filter !== 'All' && p.category !== filter.toLowerCase() ? null : (
+            <li key={p.id}>
+              <button className="index-link" onClick={() => open('project', p)}>
+                <span className="mono">{num(i + 1)}</span>
+                <DeferredImage
+                  width="120"
+                  height="67"
+                  src={'/images/thumbs/' + p.image.replace('.jpg', '.webp')}
+                  alt=""
+                />
+                <span className="index-title">
+                  {p.title}
+                  <small>
+                    {p.platform} / {p.status}
+                  </small>
+                </span>
+                <span className="stack-list">{p.tech.join(' · ')}</span>
+                <ArrowUpRight size={22} />
+              </button>
+              <div className="index-actions">
+                {p.demo ? (
+                  <External href={p.demo}>Live demo</External>
+                ) : (
+                  <button className="text" onClick={() => request(p)}>
+                    Request demo
+                  </button>
+                )}
+                {p.github && <External href={p.github}>{p.sourceLabel || 'Backend'}</External>}
+              </div>
+            </li>
+          ),
+        )}
+      </ol>
     </section>
   )
 }

@@ -1,134 +1,93 @@
-import React, { useEffect, useRef } from 'react'
-import { X, ExternalLink, ChevronLeft, ChevronRight, CheckCircle2 } from 'lucide-react'
+import { useState, useEffect, useRef } from 'react'
+import { ArrowLeft, ArrowRight, Minus, Plus, Maximize2, Minimize2 } from 'lucide-react'
+import { certificates } from '../sections/CertificatesSection'
+import { External, num } from '../common/UI'
 
-export default function CertificateModal({
-  cert,
-  certList,
-  certIndex,
-  onNavigate,
-  onClose,
-}) {
-  const closeBtnRef = useRef(null)
-
+export default function CertificateModal({ cert }) {
+  const [i, set] = useState(certificates.indexOf(cert))
+  const [zoom, scale] = useState(1)
+  const [full, toggle] = useState(false)
+  const area = useRef(null)
+  const count = certificates.length
+  const c = certificates[i]
   useEffect(() => {
-    if (!cert) return undefined
-
-    const prevOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    closeBtnRef.current?.focus()
-
-    const handleKey = (e) => {
-      const hasList = Array.isArray(certList) && certList.length > 1
-      if (e.key === 'ArrowLeft' && hasList && certIndex > 0) {
-        onNavigate(certIndex - 1)
-      } else if (e.key === 'ArrowRight' && hasList && certIndex < certList.length - 1) {
-        onNavigate(certIndex + 1)
-      }
+    const key = (e) => {
+      if (e.key === 'ArrowRight') set((n) => (n + 1) % count)
+      if (e.key === 'ArrowLeft') set((n) => (n + count - 1) % count)
+      if (e.key === '+') scale((z) => Math.min(3, z + 0.5))
+      if (e.key === '-') scale((z) => Math.max(1, z - 0.5))
     }
-
-    window.addEventListener('keydown', handleKey)
-    return () => {
-      document.body.style.overflow = prevOverflow
-      window.removeEventListener('keydown', handleKey)
-    }
-  }, [cert, certList, certIndex, onNavigate])
-
-  if (!cert) return null
-
-  const hasList = Array.isArray(certList) && certList.length > 1
-  const hasPrev = hasList && certIndex > 0
-  const hasNext = hasList && certIndex < certList.length - 1
-
+    window.addEventListener('keydown', key)
+    return () => window.removeEventListener('keydown', key)
+  }, [count])
+  useEffect(() => {
+    scale(1)
+    area.current.scrollTo(0, 0)
+  }, [i])
   return (
-    <div
-      className="modal-backdrop"
-      onClick={onClose}
-      role="dialog"
-      aria-modal="true"
-      aria-label={cert.title}
-    >
-      <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-        <div className="modal-drag-handle" aria-hidden="true" />
+    <div className={'viewer ' + (full ? 'full' : '')}>
+      <div className="viewer-controls">
         <button
-          ref={closeBtnRef}
-          type="button"
-          className="modal-close-btn"
-          onClick={onClose}
-          aria-label="Close Certificate Preview"
+          className="icon"
+          aria-label="Previous certificate"
+          onClick={() => set((i + count - 1) % count)}
         >
-          <X size={20} />
+          <ArrowLeft />
         </button>
-
-        <div className="modal-img-wrap">
-          <img
-            src={`${import.meta.env.BASE_URL}certificates/${cert.image}`}
-            alt={`${cert.title} certificate issued to Muhammad Luqman by ${cert.issuer}`}
-            width={cert.width || 1400}
-            height={cert.height || 1082}
-            decoding="async"
-          />
-        </div>
-
-        <div className="modal-body">
-          <div className="cert-meta" style={{ marginBottom: '8px' }}>
-            <span>{cert.categoryLabel}</span>
-            <span>{cert.completed || cert.duration || cert.year || 'Verified'}</span>
-          </div>
-
-          <h3>{cert.title}</h3>
-          <p className="cert-modal-issuer">Issued by: {cert.issuer}</p>
-          <p className="cert-desc">{cert.description}</p>
-
-          {cert.credentialNo && (
-            <p className="cert-credential-id" style={{ marginTop: '10px' }}>
-              Credential ID: {cert.credentialNo}
-            </p>
-          )}
-
-          {(cert.verifyUrl || hasList) && (
-            <div className="modal-actions-row">
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                {hasList && (
-                  <>
-                    <button
-                      type="button"
-                      className="btn btn-secondary btn-sm"
-                      disabled={!hasPrev}
-                      style={{ opacity: hasPrev ? 1 : 0.45 }}
-                      onClick={() => hasPrev && onNavigate(certIndex - 1)}
-                    >
-                      <ChevronLeft size={15} />
-                      <span>Previous</span>
-                    </button>
-                    <button
-                      type="button"
-                      className="btn btn-secondary btn-sm"
-                      disabled={!hasNext}
-                      style={{ opacity: hasNext ? 1 : 0.45 }}
-                      onClick={() => hasNext && onNavigate(certIndex + 1)}
-                    >
-                      <span>Next</span>
-                      <ChevronRight size={15} />
-                    </button>
-                  </>
-                )}
-              </div>
-
-              {cert.verifyUrl && (
-                <a
-                  href={cert.verifyUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-primary btn-sm"
-                >
-                  <CheckCircle2 size={15} />
-                  <span>Verify Credential</span>
-                  <ExternalLink size={13} />
-                </a>
-              )}
-            </div>
-          )}
-        </div>
+        <span className="mono">
+          {num(i + 1)} / {count}
+        </span>
+        <button className="icon" aria-label="Next certificate" onClick={() => set((i + 1) % count)}>
+          <ArrowRight />
+        </button>
+        <button
+          className="icon"
+          aria-label="Zoom out"
+          disabled={zoom === 1}
+          onClick={() => scale(zoom - 0.5)}
+        >
+          <Minus />
+        </button>
+        <button className="mono" aria-label={'Reset zoom ' + zoom * 100 + '%'} onClick={() => scale(1)}>
+          {zoom * 100}%
+        </button>
+        <button
+          className="icon"
+          aria-label="Zoom in"
+          disabled={zoom === 3}
+          onClick={() => scale(zoom + 0.5)}
+        >
+          <Plus />
+        </button>
+        <button
+          className="icon"
+          aria-label="Fullscreen preview"
+          aria-pressed={full}
+          onClick={() => toggle(!full)}
+        >
+          {full ? <Minimize2 /> : <Maximize2 />}
+        </button>
+      </div>
+      <div className="scan" tabIndex={0} ref={area}>
+        <img
+          key={c.id}
+          style={{ width: zoom * 100 + '%', height: zoom * 100 + '%' }}
+          src={'/certificates/' + c.image}
+          alt={c.title + ' issued by ' + c.issuer}
+        />
+      </div>
+      <div className="pad" aria-live="polite">
+        <h2>{c.title}</h2>
+        <p>
+          {c.issuer} · {c.completed || c.duration || c.year}
+        </p>
+        {c.credentialNo && <p>{c.credentialNo}</p>}
+        <p>{c.description}</p>
+        {c.verifyUrl && (
+          <External className="btn primary" href={c.verifyUrl}>
+            Verify credential
+          </External>
+        )}
       </div>
     </div>
   )

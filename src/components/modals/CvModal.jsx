@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { ExternalLink, Download, X, Copy, FileText } from 'lucide-react'
+import { ExternalLink, Download, Copy, FileText } from 'lucide-react'
 import { CV_FILENAME, getCvPdfBytes, getCvPdfUrl } from '../../utils/cv.js'
 
-export default function CvModal({ isOpen, onClose, copyToClipboard, onShowToast }) {
+export default function CvModal({ isOpen, copyToClipboard, onShowToast }) {
   const pagesContainerRef = useRef(null)
   const [status, setStatus] = useState('idle') // 'idle' | 'loading' | 'ready' | 'fallback'
   const [pageCount, setPageCount] = useState(0)
@@ -96,13 +96,7 @@ export default function CvModal({ isOpen, onClose, copyToClipboard, onShowToast 
   if (!isOpen) return null
 
   return (
-    <div
-      className="modal-backdrop cv-modal-backdrop"
-      onClick={onClose}
-      role="dialog"
-      aria-modal="true"
-      aria-label="Muhammad Luqman Curriculum Vitae"
-    >
+    <div className="pad">
       <div className="modal-content cv-modal-content" onClick={(e) => e.stopPropagation()}>
         <div className="modal-drag-handle" aria-hidden="true" />
         <div className="cv-modal-header">
@@ -113,7 +107,8 @@ export default function CvModal({ isOpen, onClose, copyToClipboard, onShowToast 
             <div>
               <h3 className="cv-modal-title">Muhammad Luqman — Curriculum Vitae</h3>
               <small className="cv-modal-subtitle">
-                Full Stack Web Developer{pageCount > 0 ? ` · ${pageCount} ${pageCount === 1 ? 'Page' : 'Pages'}` : ''}
+                Full Stack Web Developer
+                {pageCount > 0 ? ` · ${pageCount} ${pageCount === 1 ? 'Page' : 'Pages'}` : ''}
               </small>
             </div>
           </div>
@@ -122,7 +117,7 @@ export default function CvModal({ isOpen, onClose, copyToClipboard, onShowToast 
               href={cvUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-primary btn-sm"
+              className="btn primary btn-sm"
               title="Open Muhammad Luqman's CV in new tab"
             >
               <ExternalLink size={15} />
@@ -132,20 +127,12 @@ export default function CvModal({ isOpen, onClose, copyToClipboard, onShowToast 
               href={cvUrl}
               download={CV_FILENAME}
               onClick={() => onShowToast?.(`Downloading ${CV_FILENAME}...`)}
-              className="btn btn-secondary btn-sm"
+              className="btn outline btn-sm"
               title={`Download ${CV_FILENAME}`}
             >
               <Download size={14} />
               <span>Download</span>
             </a>
-            <button
-              type="button"
-              className="cv-close-btn"
-              onClick={onClose}
-              aria-label="Close CV Preview"
-            >
-              <X size={18} />
-            </button>
           </div>
         </div>
 
@@ -184,7 +171,7 @@ export default function CvModal({ isOpen, onClose, copyToClipboard, onShowToast 
           <div className="cv-footer-btns">
             <button
               type="button"
-              className="btn btn-outline btn-sm"
+              className="btn outline btn-sm"
               onClick={() => copyToClipboard('luqmandevelper@gmail.com', 'Developer Email')}
             >
               <Copy size={13} />
@@ -194,7 +181,7 @@ export default function CvModal({ isOpen, onClose, copyToClipboard, onShowToast 
               href={cvUrl}
               download={CV_FILENAME}
               onClick={() => onShowToast?.(`Downloading ${CV_FILENAME}...`)}
-              className="btn btn-primary btn-sm"
+              className="btn primary btn-sm"
             >
               <Download size={14} />
               <span>Download CV</span>

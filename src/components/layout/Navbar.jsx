@@ -1,159 +1,91 @@
-import React, { useEffect, useState } from 'react'
-import { FileText, Mail, MessageCircle, Moon, Sun, Menu, X } from 'lucide-react'
-import { GithubIcon, LinkedinIcon } from '../common/BrandIcons.jsx'
-import { NAV_ITEMS } from '../../data/navigation.js'
-import { SITE_CONFIG } from '../../config/config.js'
-
-const HEADER_SOCIALS = [
-  { label: 'GitHub', href: SITE_CONFIG.githubUrl, icon: GithubIcon, external: true },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/luqmanwazir06', icon: LinkedinIcon, external: true },
-  { label: 'WhatsApp', href: SITE_CONFIG.whatsappUrl, icon: MessageCircle, external: true },
-  { label: 'Email', href: `mailto:${SITE_CONFIG.email}`, icon: Mail, external: false },
-]
-
-export default function Navbar({
-  navOpen,
-  setNavOpen,
-  activeNav,
-  theme,
-  toggleTheme,
-  onOpenCvModal,
-}) {
-  const [scrolled, setScrolled] = useState(false)
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
+import { useEffect, useState } from 'react'
+import { ArrowUpRight, Moon, Sun, Menu, CodeXml, Command, ScanLine } from 'lucide-react'
+import { NAV_ITEMS } from '../../data/navigation'
+import { Monogram } from '../common/UI'
+export function Links({ close, active }) {
   return (
-    <>
-      <header>
-        <nav
-          className={`navbar navbar-minimal ${scrolled ? 'scrolled' : ''} ${navOpen ? 'open-mobile' : ''}`}
-          aria-label="Main navigation"
+    <nav aria-label="Main navigation">
+      {NAV_ITEMS.map((item) => (
+        <a
+          key={item.id}
+          href={'#' + item.id}
+          onClick={close}
+          aria-current={active === item.id ? 'location' : undefined}
+          onPointerEnter={(e) => {
+            const box = e.currentTarget.getBoundingClientRect()
+            e.currentTarget.style.setProperty(
+              '--from',
+              e.clientX < box.x + box.width / 2 ? 'left' : 'right',
+            )
+          }}
         >
-          <div className="navbar-inner">
-            <a
-              href="#home"
-              className="nav-brand"
-              aria-label="Muhammad Luqman — Home"
-              onClick={() => setNavOpen(false)}
-            >
-              <img
-                src={`${import.meta.env.BASE_URL}logo.png`}
-                alt="Muhammad Luqman"
-                width={44}
-                height={30}
-                className="brand-logo-img"
-                decoding="async"
-              />
-            </a>
-
-            <ul className="nav-links nav-links-minimal">
-              {NAV_ITEMS.map((item) => {
-                const isActive = activeNav === item.id
-                return (
-                  <li key={item.id}>
-                    <a
-                      href={`#${item.id}`}
-                      className={isActive ? 'active' : undefined}
-                      aria-current={isActive ? 'true' : undefined}
-                      onClick={() => setNavOpen(false)}
-                    >
-                      {item.label}
-                    </a>
-                  </li>
-                )
-              })}
-              <li className="nav-mobile-cv-item">
-                <button
-                  type="button"
-                  className="nav-mobile-cv-btn"
-                  onClick={() => {
-                    setNavOpen(false)
-                    onOpenCvModal()
-                  }}
-                >
-                  <FileText size={15} />
-                  <span>View Resume</span>
-                </button>
-              </li>
-              <li className="nav-mobile-socials-item">
-                <div className="nav-mobile-socials">
-                  {HEADER_SOCIALS.map((soc) => {
-                    const Icon = soc.icon
-                    return (
-                      <a
-                        key={soc.label}
-                        href={soc.href}
-                        target={soc.external ? '_blank' : undefined}
-                        rel={soc.external ? 'noopener noreferrer' : undefined}
-                        aria-label={soc.label}
-                        title={soc.label}
-                        onClick={() => setNavOpen(false)}
-                      >
-                        <Icon size={18} />
-                      </a>
-                    )
-                  })}
-                </div>
-              </li>
-            </ul>
-
-            <div className="nav-actions nav-actions-minimal">
-              <div className="nav-social-icons" aria-label="Quick social links">
-                {HEADER_SOCIALS.map((soc) => {
-                  const Icon = soc.icon
-                  return (
-                    <a
-                      key={soc.label}
-                      href={soc.href}
-                      target={soc.external ? '_blank' : undefined}
-                      rel={soc.external ? 'noopener noreferrer' : undefined}
-                      className="nav-icon-link"
-                      aria-label={soc.label}
-                      title={soc.label}
-                    >
-                      <Icon size={18} />
-                    </a>
-                  )
-                })}
-              </div>
-
-              <button
-                className="theme-toggle-btn theme-toggle-minimal"
-                type="button"
-                onClick={toggleTheme}
-                aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
-                title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
-              >
-                {theme === 'light' ? <Moon size={17} /> : <Sun size={17} />}
-              </button>
-
-              <button
-                className="nav-burger"
-                type="button"
-                aria-label="Toggle navigation menu"
-                aria-expanded={navOpen}
-                onClick={() => setNavOpen(!navOpen)}
-              >
-                {navOpen ? <X size={20} /> : <Menu size={20} />}
-              </button>
-            </div>
-          </div>
-        </nav>
-      </header>
-
-      {navOpen && (
-        <div
-          className="mobile-backdrop"
-          onClick={() => setNavOpen(false)}
-          aria-hidden="true"
-        />
-      )}
-    </>
+          {item.label}
+        </a>
+      ))}
+    </nav>
+  )
+}
+export default function Navbar({ open, dark, theme, engineering, inspect }) {
+  const [active, setActive] = useState('')
+  useEffect(() => {
+    const items = NAV_ITEMS.map((n) => document.getElementById(n.id))
+    const check = () => {
+      const current = items
+        .filter((el) => el.getBoundingClientRect().top <= window.innerHeight * 0.4)
+        .at(-1)
+      setActive(
+        window.scrollY + innerHeight >= document.documentElement.scrollHeight - 3
+          ? 'contact'
+          : current?.id,
+      )
+    }
+    check()
+    window.addEventListener('scroll', check, { passive: true })
+    return () => window.removeEventListener('scroll', check)
+  }, [])
+  return (
+    <header className="top">
+      <div className="wrap toolbar">
+        <a className="brand" href="#home" aria-label="Muhammad Luqman home">
+          <Monogram />
+        </a>
+        <Links active={active} />
+        <div className="tools">
+          <button className="text resume" onClick={() => open('resume')}>
+            Resume <ArrowUpRight size={16} />
+          </button>
+          <button
+            className="icon engineer"
+            aria-label="Engineering mode"
+            title="Design / Engineering"
+            aria-pressed={engineering}
+            onClick={inspect}
+          >
+            {engineering ? <ScanLine /> : <CodeXml />}
+          </button>
+          <button
+            className="icon"
+            onClick={theme}
+            aria-label={'Switch to ' + (dark ? 'light' : 'dark') + ' mode'}
+          >
+            {dark ? <Sun /> : <Moon />}
+          </button>
+          <button
+            className="icon finder"
+            title="Commands (Ctrl / ⌘ K)"
+            aria-label="Open command palette"
+            onClick={() => open('commands')}
+          >
+            <Command />
+          </button>
+          <button className="recruit" onClick={() => open('recruit')}>
+            Recruiter View <ArrowUpRight size={15} />
+          </button>
+          <button className="icon hamburger" aria-label="Open menu" onClick={() => open('menu')}>
+            <Menu />
+          </button>
+        </div>
+      </div>
+    </header>
   )
 }

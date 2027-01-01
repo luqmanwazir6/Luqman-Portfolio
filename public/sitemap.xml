@@ -3,7 +3,8 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://luqman-khan.vercel.app/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
+    <image:image><image:loc>https://luqman-khan.vercel.app/images/luqman.webp</image:loc></image:image>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>

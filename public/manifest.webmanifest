@@ -5,8 +5,8 @@
   "lang": "en",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#040D1A",
-  "theme_color": "#0D47A1",
+  "background_color": "#F5F3EE",
+  "theme_color": "#F5F3EE",
   "categories": ["portfolio", "developer", "technology"],
   "icons": [
     {

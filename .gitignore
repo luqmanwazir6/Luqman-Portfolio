@@ -49,3 +49,9 @@ Thumbs.db
 .stylelintcache
 .turbo/
 .parcel-cache/
+
+
+# Browser reports and private source material
+playwright-report/
+test-results/
+*.zip
